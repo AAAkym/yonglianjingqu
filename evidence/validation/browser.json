@@ -1,0 +1,118 @@
+{
+  "success": true,
+  "entry": "打开离线导览.html",
+  "protocol": "file://",
+  "offline": true,
+  "channel": "chrome",
+  "scope": "桌面浏览器，离线预渲染导览、站点全景和链接。未测试 Blender 实时漫游，未访问外部网站。",
+  "checks": {
+    "home": "永联农耕园 · 三维导览与实景对照",
+    "guide": true,
+    "manual": {
+      "title": "永联农耕园 · 三维漫游项目手册",
+      "refs": 128,
+      "decoded": 0
+    },
+    "album": {
+      "title": "航拍对照图册 · 苏州江南农耕文化园",
+      "spots": 12,
+      "decoded": 65
+    },
+    "film": 32,
+    "flight": 381.3,
+    "seek": 381.3,
+    "spots": {
+      "map_points": 12,
+      "still_views": 36
+    },
+    "comparison": 12,
+    "panoramas": {
+      "distinct_frames": 12,
+      "drag": true,
+      "zoom": true
+    },
+    "extra": 24
+  },
+  "errors": [],
+  "console_errors": [],
+  "network_failures": [],
+  "missing_links": [],
+  "warnings": [
+    "打开离线导览.html [.WebGL-0x5bfc0062b400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "打开离线导览.html [.WebGL-0x5bfc0062b400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "media_cancellations": [
+    "media 永联农耕园·漫游.mp4 net::ERR_ABORTED",
+    "media evidence/flight/原片.mp4 net::ERR_ABORTED"
+  ],
+  "external_links_skipped": [
+    "https://www.zjg.gov.cn/zjg/aboutajjq/202308/342dee1d73434e5687c71b9812e9b65e.shtml",
+    "https://www.yong-lian.cn/index.php?c=show&id=2618",
+    "https://zhuanti.mct.gov.cn/dhxlsfn2022/jiangsu/detail/2436.html",
+    "https://www.yong-lian.cn/index.php?c=category&id=111",
+    "https://www.720yun.com/t/abajrpuaOO6?scene_id=25910190",
+    "https://www.suzhou.gov.cn/szsrmzf/tpxw/202504/1cd8c013f5e044b99d413f2422bd6dd6.shtml",
+    "https://www.zjg.gov.cn/zjg/whjy_lyzx/202510/9bfadc1c52ed40bab50b6d7a9b8b6b5d.shtml",
+    "https://visitsz.wglj.suzhou.com.cn/news-detail.aspx?id=2863",
+    "https://polyhaven.com/license",
+    "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans",
+    "https://polyhaven.com/our-api",
+    "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+    "https://polyhaven.com/a/leafy_grass",
+    "https://polyhaven.com/a/aerial_grass_rock",
+    "https://polyhaven.com/a/forest_ground_04",
+    "https://polyhaven.com/a/slate_floor",
+    "https://polyhaven.com/a/concrete_pavers",
+    "https://polyhaven.com/a/rock_wall_03",
+    "https://polyhaven.com/a/grey_plaster",
+    "https://polyhaven.com/a/roof_tiles_14",
+    "https://polyhaven.com/a/dark_wood",
+    "https://polyhaven.com/a/wood_table_001",
+    "https://polyhaven.com/a/asphalt_02",
+    "https://polyhaven.com/a/grass_path_2",
+    "https://polyhaven.com/a/coast_sand_rocks_02",
+    "https://polyhaven.com/a/grass_medium_01",
+    "https://polyhaven.com/a/shrub_03",
+    "https://github.com/blender/blender",
+    "https://github.com/blender/blender/blob/main/COPYING",
+    "https://github.com/pymupdf/PyMuPDF",
+    "https://poppler.freedesktop.org/",
+    "https://github.com/shapely/shapely",
+    "https://github.com/numpy/numpy",
+    "https://github.com/opencv/opencv",
+    "https://github.com/python-pillow/Pillow",
+    "https://github.com/colmap/colmap",
+    "https://github.com/psf/requests"
+  ],
+  "videos": {
+    "#film": {
+      "src": "永联农耕园·漫游.mp4",
+      "duration": 32,
+      "width": 1920,
+      "height": 1080,
+      "position": 0.2028,
+      "error": null,
+      "frames": 8
+    },
+    "#flight": {
+      "src": "evidence/flight/原片.mp4",
+      "duration": 381.304348,
+      "width": 967,
+      "height": 544,
+      "position": 0.177,
+      "error": null,
+      "frames": 9
+    },
+    "#jumpvid": {
+      "src": "evidence/flight/原片.mp4",
+      "duration": 381.304348,
+      "width": 967,
+      "height": 544,
+      "position": 38.1235,
+      "error": null,
+      "frames": 279
+    }
+  },
+  "browser_version": "159.0.8154.58",
+  "unique_local_targets": 167
+}

@@ -1,0 +1,416 @@
+{
+  "routes": [
+    {
+      "id": 0,
+      "samples": 18193,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 1804.581
+    },
+    {
+      "id": 1,
+      "samples": 1207,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 120.062
+    },
+    {
+      "id": 2,
+      "samples": 2423,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 240.418
+    },
+    {
+      "id": 3,
+      "samples": 3831,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 380.502
+    },
+    {
+      "id": 4,
+      "samples": 2113,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 210.783
+    },
+    {
+      "id": 5,
+      "samples": 989,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 98.567
+    },
+    {
+      "id": 6,
+      "samples": 6106,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 608.047
+    },
+    {
+      "id": 7,
+      "samples": 297,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 29.417
+    },
+    {
+      "id": 8,
+      "samples": 1823,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 181.617
+    },
+    {
+      "id": 9,
+      "samples": 1044,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 104.069
+    },
+    {
+      "id": 10,
+      "samples": 1368,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 136.476
+    },
+    {
+      "id": 11,
+      "samples": 208,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 20.619
+    },
+    {
+      "id": 12,
+      "samples": 885,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 88.103
+    },
+    {
+      "id": 13,
+      "samples": 1104,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 109.706
+    },
+    {
+      "id": 14,
+      "samples": 755,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 75.127
+    },
+    {
+      "id": 15,
+      "samples": 893,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 87.933
+    },
+    {
+      "id": 16,
+      "samples": 194,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 19.164
+    },
+    {
+      "id": 17,
+      "samples": 767,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 76.463
+    },
+    {
+      "id": 18,
+      "samples": 1100,
+      "blocked": 0,
+      "gap": 0,
+      "first": [],
+      "last": [],
+      "model_metres": 109.391
+    }
+  ],
+  "bridges": [
+    {
+      "id": 0,
+      "length": 35.56,
+      "rise": 3.38,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 1,
+      "length": 38.61,
+      "rise": 0.68,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 2,
+      "length": 42.83,
+      "rise": 1.95,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 3,
+      "length": 43.56,
+      "rise": 1.36,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 4,
+      "length": 32.11,
+      "rise": 1.12,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 5,
+      "length": 47.04,
+      "rise": 1.4,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.0
+    },
+    {
+      "id": 6,
+      "length": 43.99,
+      "rise": 1.34,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.0
+    },
+    {
+      "id": 7,
+      "length": 37.09,
+      "rise": 0.75,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 8,
+      "length": 60.77,
+      "rise": 0.82,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.0
+    },
+    {
+      "id": 9,
+      "length": 58.02,
+      "rise": 0.9,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    },
+    {
+      "id": 10,
+      "length": 26.85,
+      "rise": 0.83,
+      "clear": true,
+      "edge": true,
+      "maxerr_m": 0.036
+    }
+  ],
+  "landings": [
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 0,
+      "label": "牛岛白拱桥",
+      "paper": [
+        701.0,
+        591.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 1,
+      "label": "北门游客中心",
+      "paper": [
+        782.0,
+        349.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 4.51,
+      "id": 2,
+      "label": "摩天轮",
+      "paper": [
+        464.0,
+        593.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 3,
+      "label": "临水作坊街",
+      "paper": [
+        1033.0,
+        948.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 4,
+      "label": "文体馆",
+      "paper": [
+        716.0,
+        524.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 5,
+      "label": "水上乐园",
+      "paper": [
+        1060.0,
+        471.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 6,
+      "label": "阳光草坪",
+      "paper": [
+        914.0,
+        792.0
+      ],
+      "connected": true,
+      "clear_directions": 7,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 7,
+      "label": "西门码头",
+      "paper": [
+        425.0,
+        657.0
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 8,
+      "label": "紫藤长廊",
+      "paper": [
+        424.0,
+        1034.5
+      ],
+      "connected": true,
+      "clear_directions": 8,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 9,
+      "label": "百鸟园",
+      "paper": [
+        520.0,
+        1287.0
+      ],
+      "connected": true,
+      "clear_directions": 7,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 10,
+      "label": "萌宠乐园",
+      "paper": [
+        671.0,
+        1139.0
+      ],
+      "connected": true,
+      "clear_directions": 4,
+      "displacement_m": 0.0
+    },
+    {
+      "forward_in_first_5m": 5.0,
+      "id": 11,
+      "label": "小森林营地",
+      "paper": [
+        850.0,
+        1510.0
+      ],
+      "connected": true,
+      "clear_directions": 7,
+      "displacement_m": 0.0
+    }
+  ],
+  "colliders": 277,
+  "connected_cells": 320867,
+  "samples": 45300,
+  "success": true,
+  "elapsed": 2.08
+}

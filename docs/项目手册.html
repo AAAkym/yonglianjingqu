@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>永联农耕园 · 三维漫游项目手册</title>
+<style>
+:root{color-scheme:light;--ink:#183b32;--line:#d6ded5;--bg:#faf9f4}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{font:16px/1.86 "Microsoft YaHei","PingFang SC",sans-serif;color:#293d38;background:var(--bg);margin:0}
+a{color:#00695b;text-underline-offset:4px}a:hover{color:#a74c2a}header{background:linear-gradient(90deg,#102e28e8 0,#102e28aa 36%,#102e280e),url('../renders/final/A00.png') center 53%/cover;min-height:310px;color:white;display:flex;align-items:center}
+header>div,nav>div,main{width:min(1080px,92vw);margin:auto}header h1{color:white;font-size:clamp(32px,4vw,52px);margin:.18em 0}header a{color:#fff;text-decoration:none;display:inline-block;border-bottom:1px solid #fff;margin-right:20px}header a:hover{color:#ffe1a1}
+nav{background:#fff;position:sticky;top:0;border-bottom:1px solid var(--line);box-shadow:0 6px 22px #173a3010}nav>div{display:flex;gap:clamp(16px,4vw,48px);white-space:nowrap;overflow:auto}nav a{text-decoration:none;padding:15px 0;font-weight:600}
+section{padding:48px 0 20px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}small{letter-spacing:.12em;color:#91603c;font-weight:bold}h1,h2,h3{color:var(--ink);line-height:1.45}h1{font-size:30px;margin:10px 0 24px}h2{font-size:23px;margin-top:36px}li{margin:8px 0}code{font: .92em Consolas,monospace;background:#e7eee7;padding:.16em .38em;border-radius:4px}
+.grid{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:22px}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.7;background:white}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e3e9df;vertical-align:top}th{background:#e1ebe2;color:var(--ink)}tr:last-child td{border:0}td:first-child{min-width:105px}blockquote{background:#eef2e8;margin:18px 0;border-left:4px solid #366f59;padding:4px 22px}
+footer{padding:30px 0 60px}img{max-width:100%}@media(max-width:650px){body,nav a{font-size:14px}header{min-height:250px}h1{font-size:25px}h2{font-size:20px}section{padding-top:30px}blockquote{padding:2px 14px}}
+@media print{nav{display:none}header{background:white;color:var(--ink);min-height:0}header h1,header a{color:inherit}section+section{break-before:page}table{min-width:0;font-size:10pt}tr{break-inside:avoid}.grid{overflow:visible}}
+</style></head><body id="top">
+<header><div>苏州江南农耕文化园　 /　 BLENDER 4.5 LTS<h1>永联 · 三维漫游手册</h1>
+<a href="../打开离线导览.html">离线导览 ↗</a><a href="航拍对照图册.html">航拍图册 ↗</a><a href="模型资产对照.csv">资产对照表 ↗</a></div></header>
+<nav><div><a href="#walk">漫游与下一步</a><a href="#prd">产品需求</a><a href="#survey">实景调研</a><a href="#credits">素材记录</a><a href="#top">回到顶部 ↑</a></div></nav><main><section id="walk"><small>01　/　漫游与下一步</small><h1>从北门走到作坊街</h1>
+<p><strong>先试一次真实操作。</strong> 双击项目根目录的「启动三维漫游.cmd」。开场看见牛岛和摩天轮后按 <code>2</code>，游客会出现在白拱桥前。按住 <code>W</code>，上桥后松开，在桥上按 <code>1</code> 环顾，再按 <code>2</code> 继续走。用鼠标左键拖动转身，沿原路返回。打开 <code>M</code> 可以直接换地点，验收走路时请先关闭地图。</p>
+<h2>现在能验收什么</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本版实测和限制</th>
+<th>复核依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续世界</td>
+<td>Blender 主场景有水岸、地形、桥面、建筑和人物。地面一、三人称共用位置。实际窗口测试用模拟按键走过白拱桥，并检查了 12 个点各 3 种视角。</td>
+<td><a href="../evidence/validation/native.json">窗口测试</a> · <a href="../evidence/validation/master.json">主工程结构</a></td>
+</tr>
+<tr>
+<td>通行</td>
+<td>在模型中检查了 19 条路、11 处桥及 12 个落点。测试程序逐步回放移动，能串起 12 个地点并回到北门。没有完成全程真人操作录屏，也未核实园内实际开放路线。</td>
+<td><a href="../evidence/validation/routes.json">通行检查</a> · <a href="../evidence/validation/continuous-route.json">闭环测试</a></td>
+</tr>
+<tr>
+<td>景点和视角</td>
+<td>可手动步行，切跟随，切景点航拍，拉高看全园。地图提供固定落点跳转。走远后按 3 会切到所选景点的机位，可能离脚下位置有距离。</td>
+<td><a href="../blender/motion.py">角色与相机</a> · <a href="../blender/walk.py">交互入口</a></td>
+</tr>
+<tr>
+<td>还原依据</td>
+<td>地图编号可查到模型处理方式。摩天轮和作坊两处稀疏点云共 25,638 个点，保留抽帧和估计相机。局部数据尚未按实测尺寸统一配准。</td>
+<td><a href="模型资产对照.csv">资产表</a> · <a href="../evidence/validation/sfm.json">点云检查</a></td>
+</tr>
+<tr>
+<td>演示画面</td>
+<td>HTML 可看 60 个渲染机位和 12 处定点全景，支持地图、原片和对照。浏览器不运行实时人物控制器。静帧和全景来自不同轮次，局部细节可能与当前模型有差异。</td>
+<td><a href="../打开离线导览.html">离线导览</a> · <a href="航拍对照图册.html">航拍图册</a></td>
+</tr>
+<tr>
+<td>动画</td>
+<td>现有 MP4 为 32 秒、9 镜头、24 fps 的无声样片。另有 50 秒、16 镜头、1,200 帧的可编辑工程，尚未完整输出新版视频。两者均为分镜。</td>
+<td><a href="../renders/样片镜头表.json">样片镜头</a> · <a href="../renders/镜头表.json">新版镜头</a> · <a href="../evidence/validation/film-project.json">时间轴校验</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>下一阶段可直接使用的开发要求</h2>
+<blockquote>
+<p>沿用仓库里的《永联农耕园.blend》，在同一个可编辑的三维园区里做连续、可交互的实景漫游。建模、渲染和本机交互都用 Blender，禁止引入 Three.js。先交付一条能反复实走的主线。游客从北门出发，经白拱桥上牛岛，过桥返回，再沿可通行的道路前往摩天轮和临水作坊。中途允许自由停下、转身看四周、绕行和原路返回。全程保留同一个人物和场景，不靠固定图切换、瞬移或预录影片完成路线。</p>
+<p>第三人称显示完整游客，跟随镜头遇到墙、树或桥栏时自动避让。人物的脚跟随坡道和桥面，停走转向自然，避免滑步、悬空、穿墙和踏入水面。第一和第三人称在原地切换，保持位置与朝向。上帝视角围绕人物当前位置平滑升降，落回切换前的站位，另保留全园总览。</p>
+<p>地图分别提供「沿路走到这里」和「立即跳转」。前者显示路线，人物沿可通行路网实际行走，按方向键能随时接管。遇到不可达位置要给出提示。后者只在主动点击时改变人物坐标。把「到达某地点」和「编辑建筑位置」分开处理，游客模式固定建筑。</p>
+<p>以航拍、原照片和地图约束水岸、桥、摩天轮、风车和作坊的相互位置。补齐实走时暴露的背面、转角、栏杆、门脸和植被。缺少证据的构件列出推定依据和补拍需求。比较同一位置的实时画面、Cycles 渲染和原始影像。</p>
+<p>交付可运行工程、源码、启动入口、操作说明、测试记录，以及从北门到作坊的无剪辑实操录屏。验收时由我临时指定停留点、转身方向和目的地，以验证实时控制。记录测试硬件、分辨率、实际帧耗时、明显卡顿和穿模位置。先验收主线，再覆盖其余分区。</p>
+</blockquote>
+<h2>建议的验收顺序</h2>
+<ol>
+<li><strong>手动走完主线。</strong> 关闭地图，全程不用跳转。途中倒走一次，桥顶暂停，再切回第一人称。检查脚底、栏杆、转角和人物遮挡。拍摄一段包含按键显示的连续操作记录。</li>
+<li><strong>任意位置切换视角。</strong> 选择远离落点的岔路。上升俯视，绕人物一圈，返回地面。人物脚下、方向和当前目标都应保持。沿岸和桥面各重复一次。</li>
+<li><strong>点选和中断。</strong> 选作坊街并要求沿路到达。在路口按键接管，改选摩天轮。测试不可达水面、目标已在附近、起点在桥上等情况。保留「立即跳转」供展示使用。</li>
+<li><strong>近景和流畅度。</strong> 在北门、桥头、轮架下、作坊转角做同机位校核。行走模式以 1080p 约 30 帧/秒为目标，单独记录热身后各段表现、低帧和卡顿。已有窗口回调计数无法证明全程渲染帧率。</li>
+<li><strong>推广前复核。</strong> 请园方复核实际可通行路线、区域名称、设施现状与尺寸。把现场核验、影片输出和运营接口分别验收。当前没有接入实时客流、设备状态或票务。</li>
+</ol>
+<h2>仍需补充的现场资料</h2>
+<p>优先补拍同日地面连续步行视频，经过北门正反面、白桥两端与桥顶、牛岛围栏、轮架基座和临水店面。路口停留转一圈，画面保留前后相邻地标。另补一段已量测长度、桥宽或有尺寸的总平图，配合更多分布在不同方位的实测点校正位置。详见<a href="#survey">实景调研与补拍清单</a>。</p></section>
+<section id="prd"><small>02　/　产品需求</small><h1>永联 · 苏州江南农耕文化园三维漫游</h1>
+<p><strong>PRD 1.1　2026 年 12 月 16 日　两轮 Grill Me 访谈及 Blender 变更确认版</strong></p>
+<blockquote>
+<p>本地演示范围包括可编辑的 Blender 全园工程、三视角交互、Cycles 高质量渲染、离线对照与实景资料。优先验收内容是园区空间和游客体验。后续现场核验独立记录。</p>
+</blockquote>
+<h2>1　要解决的具体问题</h2>
+<p>游客在图上知道摩天轮的编号，但从桥头能否看见它、从哪座桥能走到岛上，单张导览图难以回答。线上推介人员需要从空中介绍园区结构，再切到游客高度展示沿途体验。园方需要能把模型同实拍画面逐处核对，日后再把业务状态与空间位置关联。</p>
+<p>首版目标是在指定 Windows 电脑断网运行。打开就能认出牛岛、白拱桥、风车、摩天轮及其间的水道。使用者能拉高看全园，也能落地步行并切换到跟随游客视角。用同一份空间数据生成三个视角。项目中所有机会、诊断与运营用途均不代表已接入业务系统。</p>
+<h3>使用情境</h3>
+<ul>
+<li>初次到访者从牛岛看向摩天轮，辨认自己、湖面、岛和入口的关系，在地图上挑选目的地。到达后可以走几步看道路、桥和建筑，也可切换到跟随游客。</li>
+<li>推介人员先播放无须联网的短片，再按观众兴趣选择地点，放大建筑细部、查看原始航拍和全园俯瞰。画面保持干净，文案不代替实景。</li>
+<li>园方校核人员从同景照片追溯建模依据，给出方位、构件或场景状态的更正。建模者能在单独集合内替换该区域，并复查相邻镜头和通行。</li>
+</ul>
+<h2>2　两轮访谈的决策记录</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>已确认的决定</th>
+<th>对交付的约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>全园可漫游，主地标精做，附原片</td>
+<td>资料缺口可近似表达，须保留来源清单</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>PDF 内农耕园全域</td>
+<td>园外住宅、河道、厂区只构成远景，不制作整个永联村</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>优先看园区和三视角</td>
+<td>不叠加运营大屏，不显示假客流、天气或设备状态</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>本机浏览器，离线演示</td>
+<td>运行不请求外部服务，资源随本机文件交付</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>现有素材先做，继续补充网上资料</td>
+<td>原片与公示资料分开记录，补拍按点位列清</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>以航拍向摩天轮看为开场</td>
+<td>保留全园和实景对照入口</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>北门、牛岛白拱桥、摩天轮、临水作坊优先</td>
+<td>其他区域用有辨识度的外景和可达点串联</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>沿路行走、角色跟随、过桥和景点跳转</td>
+<td>共用行走位置和方向，限制进入水域和主要建筑</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>晴日景观，外观按实拍，路网按图</td>
+<td>牛岛疑似施工构架简化，保留变更记录</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>直接按以上决策开发</td>
+<td>界面和技术细节由开发方选择，补拍清单独立维护</td>
+</tr>
+</tbody>
+</table></div>
+<h3>技术变更与优先级</h3>
+<p>用户在两轮确认后指定整个项目用 Blender 建模和写实渲染。以这一条为当前技术决策。<strong>原生 .blend 是唯一的三维场景源文件</strong>。本机运行 Blender，首选 NVIDIA OptiX 加速 Cycles。快速预览使用 Blender 自带的 GPU 接口，直接读取当前场景的网格、材质和姿态。</p>
+<p>保留 Q4 的离线浏览需求。浏览器用于查看同一工程渲染的三视角画面、全景、影片、实拍和地图。自由步行、跟随、跨桥、环绕、材质编辑与重新渲染都在 Blender 内完成。浏览器没有另一套地形或对象坐标。没有网络依赖。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>验收项</th>
+<th>交付依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>可复用模型、全园布局、三视角、可达、主要地标、同景对照</td>
+<td>主工程、启动脚本、地面测试、机位表</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>晴日材质、重点 4K 图、实拍回看、原生动画、可离线展示</td>
+<td>渲染记录、逐帧影片与镜头表、离线导览</td>
+</tr>
+<tr>
+<td>后续</td>
+<td>模型测绘校准、园方运营授权、现场开放状态、多端部署</td>
+<td>独立需求、补拍与接口授权后评估</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3　场景边界和证据</h2>
+<p>图上北临永钢大道、西临妙丰公路、东邻六干河、南邻永南河。地形使用地图中的湖岸、内岛、铺装和推荐线索。水上乐园、游乐区、农家乐园、作坊区、两片同名萌宠乐园、小森林营地与阳光草坪均纳入。地图有 7 组共 106 条编号，包含设施、动物、管理用房与出入口，编号索引与实体模型分开验收。未核实开放的物流通道不设为游客入口。内部导览不得用于线下通行承诺、工程测量或应急指挥。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>用法</th>
+<th>达标边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF 第 1 页</td>
+<td>提取水陆轮廓、道路与 POI，保留原图编号</td>
+<td>对照每片岛、方向和连接关系，不声称米级精度</td>
+</tr>
+<tr>
+<td>用户航拍与近景图</td>
+<td>约束相机、体量、遮挡、轮廓、配色和材质</td>
+<td>以可辨认视线为准，参考图与视频属于高度相近视角</td>
+</tr>
+<tr>
+<td>政府、运营方的公开介绍及历史全景</td>
+<td>交叉核查地点、用途、版本和改造差异</td>
+<td>记录页面时间，不据此直接判定设施运营中</td>
+</tr>
+<tr>
+<td>暂无实拍覆盖的地面区域</td>
+<td>按同区可见材料、建筑形式估算</td>
+<td>地面细节、朝向与尺度可被后续实景替换</td>
+</tr>
+</tbody>
+</table></div>
+<p>坐标换算暂用整页宽 1600 的图纸单位，向右为 +X，向上为 +Y，竖直为 +Z。图面坐标 (u, v) 对应 Blender 的 ((u−800)×0.54, (900−v)×0.54, h)。暂按每图纸单位 0.54 米生成浏览尺度。此数由约 500 亩的园区面积量级和图示包络估定，只用于统一人、建筑和相机的相对尺寸。实测尺寸优先。高度、桥拱、树木分布与建筑背面都含推定。</p>
+<h2>4　交互与状态</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>可复查结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>直接打开进入航拍方向的真实三维场景</td>
+<td>拖动能改变视差，滚轮缩放，能回到初始机位</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>上帝视角可环绕、平移和俯瞰全园</td>
+<td>北门至南端、东西边界可同时入画</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>第一人称进行地面步行</td>
+<td>相对路面眼高约 1.66 米，拖动看向，WASD 或方向键移动，Shift 快走</td>
+</tr>
+<tr>
+<td>V04</td>
+<td>第三人称跟随可见游客</td>
+<td>保留当前脚下位置和朝向，行走时角色有步态，停下后跟随平稳</td>
+</tr>
+<tr>
+<td>V05</td>
+<td>通过景点索引跳转和识别当前位置</td>
+<td>至少包含重点地标和各分区，落点在相应道路或平台</td>
+</tr>
+<tr>
+<td>V06</td>
+<td>桥面与步道高度联动</td>
+<td>到桥头可连续上桥与下桥，走出桥侧不能直接踏入湖中</td>
+</tr>
+<tr>
+<td>V07</td>
+<td>以实拍对照推定场景</td>
+<td>实拍与渲染可区分，给出拍摄时间码或参考照片，能退出对照</td>
+</tr>
+<tr>
+<td>V08</td>
+<td>资源缺失与设备受限</td>
+<td>主工程内嵌贴图与脚本。GPU 预览异常可回到简化视图，设备不满足要求时可看离线图册和影片</td>
+</tr>
+</tbody>
+</table></div>
+<p>航拍视角可越过水体和建筑。地面模式仅用于游览，不提供闯入设备、室内或水面的交互。移动中失焦须停止，切换视角不保留按下状态。场景中的摩天轮等动态用于展示，不显示真实运行状态。UI 以画面为主，帮助、对照和地点列表按需展开。对单个景点的降落由预校验落点处理，以免空中镜头正下方为水面。</p>
+<h3>通行规则与例外</h3>
+<ul>
+<li>采用一套地面状态，记录位置、标高、朝向和当前跳转点。第一和第三人称互切保留脚下坐标。航拍独立环绕目标，切回地面沿用最近的有效站位。跨区域切换以 12 个确认通行的模型落点为准。</li>
+<li>参考图推荐陆线是主线。分支补到桥头、码头、文体馆、临水街区及其他展示点。地面移动检测可走栅格、桥面净宽、拱高与主要占地。树枝、小摆件、灯杆、临时陈设和所有台阶不做逐三角形碰撞。不能把模型通行等同现场通行。</li>
+<li>用户在地图点选地点时取消按键状态。M 打开与收起地图。Esc 先退出地图，再交还编辑控制。J/K 前后切点。R 返回开场和默认站位，F 俯瞰全园。用户可随时打开或隐藏操作提示。</li>
+<li>离线页按 A、F、T 三类渲染及地点编号选择画面。图中照片应明确标为原图或视频截图，标明时间码。没有地面实拍的地方只展示同区的参考画面，并明确视点不同。原片只作校核，未取得公开放映许可前保留在本地。</li>
+</ul>
+<h3>模型与可维护性</h3>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>首版要求</th>
+<th>现场需要复核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主岸、岛、桥</td>
+<td>水陆互斥，桥头接上铺装，各桥面有标高及侧向限制</td>
+<td>导览图夸张比例、实际宽度、护栏和坡度</td>
+</tr>
+<tr>
+<td>北门与文体馆</td>
+<td>门头及游客中心分开，深色玻璃体量与柱列可见</td>
+<td>门牌、通道、入口朝向、门禁和临时指示</td>
+</tr>
+<tr>
+<td>牛岛与摩天轮</td>
+<td>白围栏、彩风车、单孔拱、跨水木桥、白色轮架、彩色吊厢</td>
+<td>施工范围、吊厢计数、轮径、轮体朝向、植物种类</td>
+</tr>
+<tr>
+<td>作坊</td>
+<td>临水墙线、白墙灰瓦、街巷层次、部分招牌可辨</td>
+<td>每间店铺真实门脸、招牌内容与营业状态</td>
+</tr>
+<tr>
+<td>其他分区</td>
+<td>码头、文体馆、水上设施、长廊、鸟园、火车、营地等可一键定位</td>
+<td>调整后分区名称、展项、季节性布置</td>
+</tr>
+<tr>
+<td>周边</td>
+<td>住宅、厂房、道路和河流提供方位与天际线</td>
+<td>只在园内构图需要时补齐可见轮廓</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5　视觉验收</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>核验画面</th>
+<th>重点核验</th>
+<th>允许差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:38 至 00:40 与参考 JPG</td>
+<td>前景白围栏、风车、中央水道、背后白轮和彩舱，远处住宅</td>
+<td>飞行姿态与相机内参未知，不承诺逐像素重合</td>
+</tr>
+<tr>
+<td>01:05、05:05</td>
+<td>牛岛曲线、白色单孔拱桥、两侧落地、远端游乐区</td>
+<td>可疑施工段按 Q9 简化</td>
+</tr>
+<tr>
+<td>02:45、05:00</td>
+<td>北侧深色文体建筑、院落、草地、水上设施相对位置</td>
+<td>北门牌楼正面需要后续平视核对</td>
+</tr>
+<tr>
+<td>03:20、04:45</td>
+<td>作坊粉墙灰瓦、河岸、街巷与围墙</td>
+<td>店铺门脸、窗格、标牌为近似表达</td>
+</tr>
+<tr>
+<td>04:30</td>
+<td>南部圆顶鸟笼、跨水步桥、林木</td>
+<td>动物种类、数量与具体圈舍不在首版精确建模范围</td>
+</tr>
+<tr>
+<td>全园对图</td>
+<td>岛屿分隔、推荐主线路、东西水岸与各分区可辨</td>
+<td>图示路径有局部补线，不承诺线路均已开放</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6　工程验收与交付</h2>
+<ul>
+<li>主机使用 Blender 4.5 LTS。断网重开后图像、文字、模型、相机、路径、角色和原生漫游脚本应可用。提供直接启动脚本及单文件打开办法。交互模式退出后保留当前相机，支持再次渲染。</li>
+<li>以接近 1920 × 1080 的视口、独显、预热后的代表路段为基准。快速模式目标为每秒约 30 次有效重绘或以上。记录有效视口、测试时间、脚本和设备。单段回调频率只衡量该段视口更新。静止光追预览、影片编码帧率、显示器刷新率和全景浏览分开记录。</li>
+<li>覆盖所有固定落点，采样路线中心和桥面，验证同一连通域、主要障碍、侧向边界和真实原生窗口按键。检查第一、第三和上帝视角切换后能继续操作。对照入口可在离线浏览器打开，原片、图册和手册使用本地相对路径。</li>
+<li>真实性验收由园方或熟悉实地的使用者对照上表画面完成，记录与现实不一致项、证据和处理结果。技术测试不代替园方确认。</li>
+<li>交付含本地入口、可维护工程、图纸索引、素材与公开来源、补采清单、复核说明及验证记录。运行无需安装在线 SDK。源码变更后可在本机重新构建。</li>
+<li>首版以外包括手机端专项优化、精密测绘、建筑室内、动物行为仿真、票务和实时态势。后续可按稳定点位 ID 关联业务来源、采集时间、有效期和数据质量。缺报显示未知，过期显示最后更新时间，不将缺失值转成 0。正式接入前须由运营方确认字段、授权、刷新频率及展示范围。</li>
+</ul>
+<h2>7　后续迭代条件</h2>
+<p>优先收集已知尺寸和同日地面照片，校准比例、路径与门脸。其次用原始多视角影像试建局部高精模型，与人工模型同机位对比后再替换。完成园方现场走查、确认游客可行路径和素材可用范围后，再考虑上线传播。运营阶段独立验收数据源和时效，保持无数据时的纯漫游入口。</p>
+<h2>8　变更和后续数据管理</h2>
+<p>分区编号遵从原图的 A、W、F、S、G、P、C 前缀。摄影机编号单独管理，A00 表示航拍机位，用表格映射到图上项目，避免与原图 A04 等游乐编号混用。每次更正应记录原 ID、原判断、补充证据、审核人、修订日期、受影响机位和测试结果。带有个人信息的资料按实际授权范围保管。输出公开推介片之前，核对园名、商标、设施开放、人物隐私和传播权限。</p>
+<p>若后续接入运营，在场所标识之外至少保留数据源、指标口径、单位、采集时刻、接收时刻、有效期、质量状态。接口未开通、超时、采集中断和真实的 0 值要能区分。只接收经授权的汇总指标，权限、精度、刷新成本和告警责任在接入前另行确认。当前工程没有任何演示客流数字。</p>
+<h2>9　验收责任</h2>
+<p>技术交付方负责启动、渲染、模型通行、材料完整性和可复现的验证记录。园方负责实际范围、通行权限、关键立面及当前运营场景确认。实景对照中仍有争议的部分保留原始影像与两个版本，待取得明确信息后再替换。技术通过与现场确认分别签收。</p></section>
+<section id="survey"><small>03　/　实景调研</small><h1>苏州江南农耕文化园实景调研与补拍清单</h1>
+<p>核查日期为 2026 年 12 月 16 日。供园方、拍摄人员和建模人员共同核对。首版以现有航拍可见的晴天景观为依据，路网和场所名称参照<a href="../evidence/map/page-1600.png">全页导览图</a>。尚无可靠的航拍拍摄日期、实测园界、逐点高程和现场开放清单。</p>
+<h2>1　先看三处影响还原的差异</h2>
+<p><strong>园区范围与游客入口。</strong> 农耕园位于永联小镇景区内。金手指广场、展示馆及现代农业基地另有各自的用地与功能。北门游客中心已在 2020 年重建启用，西门仍在用户导览图中标为入口、出口。航拍 <a href="../evidence/flight/frames/335.jpg">05:35</a> 出现道路对面的金色雕塑，随后 <a href="../evidence/flight/frames/340.jpg">05:40</a> 出现的白墙门楼更符合西门一侧，归属仍需实地确认。不能把结尾门楼直接套在北门。依据见<a href="https://www.zjg.gov.cn/zjg/aboutajjq/202308/342dee1d73434e5687c71b9812e9b65e.shtml">张家港市文旅部门介绍</a>、<a href="https://www.yong-lian.cn/index.php?c=show&amp;id=2618">永联村游客中心改建报道</a>及<a href="https://zhuanti.mct.gov.cn/dhxlsfn2022/jiangsu/detail/2436.html">文旅部线路资料</a>。</p>
+<p><strong>已有线上鸟瞰。</strong> <a href="https://www.yong-lian.cn/index.php?c=category&amp;id=111">永联村园区专页</a>仍链接至<a href="https://www.720yun.com/t/abajrpuaOO6?scene_id=25910190">鸟瞰永联旅游景区</a>。公开页面配置显示，作品创建于 2019 年 4 月 11 日，更新于 2020 年 8 月 18 日，均按北京时间换算。页面包含作坊街、农耕长廊、水上乐园等热点。它可辅助核查旧版方位。作品更新时间无法证明实际拍摄日期，也未能证明已有连续步行视角。园方后续可提供原全景和更新记录。</p>
+<p><strong>改造前后。</strong> <a href="https://www.suzhou.gov.cn/szsrmzf/tpxw/202504/1cd8c013f5e044b99d413f2422bd6dd6.shtml">苏州市政府 2025 年 4 月 30 日报道</a>称园区全面改造，计划于五一重新开放。<a href="https://www.zjg.gov.cn/zjg/whjy_lyzx/202510/9bfadc1c52ed40bab50b6d7a9b8b6b5d.shtml">张家港市文旅部门 2025 年 10 月 10 日文章</a>又提到萌萌小兽岛升级，未给精确岛界。先保留 PDF 中牛岛、两组萌宠区域各自的空间对象。不要仅凭新名称合并或移动岛屿。<a href="https://visitsz.wglj.suzhou.com.cn/news-detail.aspx?id=2863">苏州市旅游咨询中心 2026 年五一活动资料</a>有从北门开始的游园活动，能佐证当次入口，不能据此将节庆装置、活动路线、现场人流固化为常态。</p>
+<h2>2　资料怎样落到模型上</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>核查内容</th>
+<th>有证据支持的部分</th>
+<th>使用限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面积与分区</td>
+<td><a href="https://www.yong-lian.cn/index.php?c=category&amp;id=111">永联村园区专页</a>和<a href="https://zhuanti.mct.gov.cn/dhxlsfn2022/jiangsu/detail/2436.html">文旅部资料</a>均写约 500 亩，折合约 33.3 公顷。村官网还给出游乐场约 30 亩、水世界约 4.2 万平方米、永瓷工坊建筑面积近 4,000 平方米</td>
+<td>只用于量级比较。建筑面积与占地面积口径不同，不能反算屋顶宽度或层高。优先补测水平距离和高程</td>
+</tr>
+<tr>
+<td>水陆轮廓</td>
+<td><a href="../evidence/map/geometry.json">图纸几何</a>保留主湖、岛岸、铺装及两类推荐线。<a href="../evidence/map/pois.csv">点位索引</a>与<a href="../evidence/map/anchors.csv">附加标记</a>可回到图面逐项找位置</td>
+<td>圆标只标注附近项目，偏离地物中心是可能的。“推荐路线”不能证明当前所有段落均开放。入口权限须另核</td>
+</tr>
+<tr>
+<td>游乐与水上项目</td>
+<td><a href="https://www.yong-lian.cn/index.php?c=category&amp;id=111">村官网</a>列有摩天轮、旋转木马、漂流河、大喇叭等设施。<a href="../evidence/flight/frames/155.jpg">02:35</a>与<a href="../evidence/flight/frames/285.jpg">04:45</a>可核轮廓和配色</td>
+<td>同页概述与详情分别写 18 项和 17 项游乐项目，图例有 19 个编号。水上项目介绍与含服务设施的图例也不同。动画与设施外观不代表营业</td>
+</tr>
+<tr>
+<td>作坊及农家片区</td>
+<td><a href="https://www.yong-lian.cn/index.php?c=category&amp;id=111">村官网</a>介绍前店后坊格局及牛岛、稻田餐厅、阳光草坪。<a href="../evidence/flight/frames/200.jpg">03:20</a>可见粉墙、深色瓦屋面与临水围墙。<a href="../evidence/flight/frames/165.jpg">02:45</a>可见深色文体建筑和柱列</td>
+<td>现场未逐店比对。门窗、柱数、店牌字体、营业门面位置、门楼造型、灯笼等按可见风格近似表达。不能据此辨认每家店的实际招牌</td>
+</tr>
+<tr>
+<td>萌宠与营地</td>
+<td><a href="https://www.yong-lian.cn/index.php?c=category&amp;id=111">村官网</a>有萌宠互动、休闲木屋和营地活动介绍。<a href="../evidence/flight/frames/270.jpg">04:30</a>能分辨圆顶笼架和邻近步桥</td>
+<td>旧称休闲木屋区与图上小森林营地的范围是否一致待核。动物分布、圈舍边界和木屋数量保留不确定性</td>
+</tr>
+</tbody>
+</table></div>
+<p>官网和全景仅用作内容、空间关系与历史变更的参照。外站影像没有直接打包为贴图。若要发布用户原片、公开全景或园方补拍资料，应逐项确认使用范围。</p>
+<h2>3　现场补拍路线</h2>
+<p>方向以导览图北针为准，下表所列方向是<strong>建议拍摄方向</strong>。仅在园方允许、游客可达且正常开放的区域拍摄。按顺序走一遍后，先检查照片，再补缺失的反向镜头。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>优先级与图纸编号</th>
+<th>站位和朝向</th>
+<th>画面要解决的问题</th>
+<th>已有对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首批 01　N_IN、N_INFO</td>
+<td>北门外广场向南拍整座入口，入园后向北反拍。面对游客中心拍正面和两个斜角</td>
+<td>门楣文字、顶棚轮廓、立柱、售票窗、游客中心与步道连接，避免混用西门造型</td>
+<td><a href="../evidence/flight/frames/165.jpg">02:45</a>仅有远景</td>
+</tr>
+<tr>
+<td>首批 02　W04、F01、F06</td>
+<td>从北门沿柱列向南偏西拍，文体馆前向东拍幕墙，再向西拍餐厅和田埂</td>
+<td>柱列数量、店招、檐口、院门、稻田轮廓与步道宽度</td>
+<td><a href="../evidence/flight/frames/165.jpg">02:45</a>、<a href="../evidence/flight/frames/300.jpg">05:00</a></td>
+</tr>
+<tr>
+<td>首批 03　F03</td>
+<td>白拱桥东岸朝西南拍桥全貌，牛岛一侧朝东北反拍。沿岸侧拍拱孔、桥栏，岛上朝西北拍风车和摩天轮</td>
+<td>桥结构、坡度、长度与净宽。复查疑似施工位置及围栏是否已变化，确定现状替换物</td>
+<td><a href="../evidence/flight/frames/065.jpg">01:05</a>、<a href="../evidence/flight/frames/305.jpg">05:05</a></td>
+</tr>
+<tr>
+<td>首批 04　A04、A15</td>
+<td>牛岛面向西北拍轮体，游乐区平台对轮体正拍和侧拍，近桥朝南回看白围栏</td>
+<td>轿舱数量及色序、轮面朝向、支架、底座、树线遮挡、木桥栏杆</td>
+<td><a href="../evidence/flight/frames/040.jpg">00:40</a>、<a href="../evidence/flight/frames/155.jpg">02:35</a></td>
+</tr>
+<tr>
+<td>首批 05　S01–S06、S08、S09</td>
+<td>阳光草坪向东南拍作坊北段，街口顺街向东南，再沿折街向西南拍。各门脸正拍，过公共步桥向东北反拍外墙</td>
+<td>完整招牌、转角、窗花、院墙、台阶、檐下材料与临水空地，区分游客街巷与后勤通道</td>
+<td><a href="../evidence/flight/frames/190.jpg">03:10</a>、<a href="../evidence/flight/frames/200.jpg">03:20</a>、<a href="../evidence/flight/frames/285.jpg">04:45</a></td>
+</tr>
+<tr>
+<td>次批 06　W_IN、W_PIER</td>
+<td>西门内向西拍门楼与对面道路，再转向东拍码头和岸线</td>
+<td>核定门楼归属、码头方向、票亭和台阶。船位和停靠状态另记拍摄日</td>
+<td><a href="../evidence/flight/frames/240.jpg">04:00</a>、<a href="../evidence/flight/frames/340.jpg">05:40</a></td>
+</tr>
+<tr>
+<td>次批 07　W05、W07、W08、W09、W11</td>
+<td>从开放的水世界入口向南，沿池边回拍滑道侧面和文体馆背面</td>
+<td>滑梯数量、颜色、支撑结构、非营业季状态。核对 W05 的两种名称</td>
+<td><a href="../evidence/flight/frames/170.jpg">02:50</a>、<a href="../evidence/flight/frames/290.jpg">04:50</a></td>
+</tr>
+<tr>
+<td>次批 08　G01、G06、G14、P06、P08</td>
+<td>西门跨桥向东南，至湖边朝北看牛岛，东岸回拍六角亭、紫藤架和岛内小湖</td>
+<td>两岛桥头、栈道转弯、亭子、栏杆和水边界，确认萌萌小兽岛位置</td>
+<td><a href="../evidence/flight/frames/210.jpg">03:30</a>、<a href="../evidence/flight/frames/280.jpg">04:40</a></td>
+</tr>
+<tr>
+<td>次批 09　P15、P17、P19、P29</td>
+<td>西侧步桥向东南拍百鸟园，笼架底部向上拍网顶，沿马场东侧回拍看台、轨道与动物表演场</td>
+<td>笼架高度、轨道和人行道关系、围栏形态、入口方位</td>
+<td><a href="../evidence/flight/frames/265.jpg">04:25</a>、<a href="../evidence/flight/frames/270.jpg">04:30</a></td>
+</tr>
+<tr>
+<td>次批 10　C01–C05、GATE_S</td>
+<td>营地西端向东沿岸拍，长廊两端对拍，南环路向北拍场地全貌</td>
+<td>分辨常设木屋、临时帐篷、无名绿色点、林下通道与南门实际权限</td>
+<td><a href="../evidence/map/page-4800.png">全图南端</a>为主，航拍缺连续平视覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4　交回资料与验收</h2>
+<ol>
+<li><strong>先校尺寸。</strong> 优先提供同一版总平面 CAD、测绘坐标和高程说明。若暂时没有，先量北门柱间距、桥面净宽、文体馆可确认两角间距和作坊街一段立面宽度。每个尺寸同时交一张标出起点和终点的照片，注明单位与测量方式。留一段独立已知距离用于核验，不参与校准。</li>
+<li><strong>再补立面。</strong> 以普通游客眼高拍前、后和两侧斜角，退足距离保留屋脊、墙脚和相邻转角。明暗面各留清晰照片。树下、桥头和分岔口另拍一圈，铺装、栏杆、窗格单独拍正视细节。优先保留相机原件及拍摄时间，录屏和软件裁切副本单独存放。</li>
+<li><strong>按点交付。</strong> 文件名建议为 <code>F03_东桥头_西南_拍摄日期_01.jpg</code>。同目录说明拍摄位置、朝向、实际设施名、开放状况、临时施工、可用范围和测量依据。先由园方确认涉及人脸、车牌或非公开区域画面的处理方式。</li>
+<li><strong>替换后复核。</strong> 同一机位保存原片与模型截图，核对轮廓、相邻顺序、遮挡和入口朝向，再用两种地面视角各过桥一次。发现跨水、穿墙、被新设施挡路时，同时修改场景、碰撞和落点。未经证实的字段继续保持待核状态。</li>
+</ol>
+<p>对照表中的航拍时间均取自用户视频的解码时间轴。可通过<a href="../evidence/flight/contact-1.jpg">第 1 组</a>、<a href="../evidence/flight/contact-2.jpg">第 2 组</a>、<a href="../evidence/flight/contact-3.jpg">第 3 组</a>、<a href="../evidence/flight/contact-4.jpg">第 4 组</a>按每 5 秒一帧查看上下文。证据强弱随视角而变，航拍中屋顶清晰并不保证眼前门面可以精确复原。</p></section>
+<section id="credits"><small>04　/　素材记录</small><h1>永联农耕园 · 素材来源与许可</h1>
+<p>项目委托人已同意把所提供的原始资料及提取物随本项目在 GitHub 公开。该确认针对本次仓库发布。现有资料未附园方、制图方或拍摄者分别授予第三方的通用许可。另行转载、商业宣传、公开放映或分发包含可识别人物的画面前，请核对相应权利和使用范围。下文的 CC0 仅适用于标明来源的 Poly Haven 资产。</p>
+<h2>园区资料和可追溯文件</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>委托人提供的资料</th>
+<th>仓库中的文件与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../evidence/map/农耕园地图%281%29.pdf">农耕园地图原件</a></td>
+<td><a href="../evidence/map/README.md">地图说明</a>收录整页预览、点位表、补充标记、水岸和道路轮廓、屋面候选与提取方法。导览截图仅用于辨认图面，未单独收录。模型定位采用完整 PDF</td>
+</tr>
+<tr>
+<td><a href="../assets/scene.jpg">摩天轮与牛岛参考照片</a></td>
+<td>原文件名为 <code>60a668c81c2213dae415299edc48ffaf.jpg</code>。用于 A00 开场构图和<a href="../tools/sightline.py">视线拟合</a>。<a href="../evidence/flight/jpg-video.csv">图像匹配表</a>供比对视频相近视角</td>
+</tr>
+<tr>
+<td><a href="../evidence/flight/原片.mp4">航拍原片</a></td>
+<td>原文件名为 <code>4c51171b9004301350b5c4f7822e73b0.mp4</code>。<a href="../evidence/flight/extract.py">抽帧脚本</a>生成<a href="../evidence/flight/sample.csv">时间索引</a>、<a href="../evidence/flight/frames/">每 5 秒一张的 77 张画面</a>和四张联系表。帧名表示视频内秒数，如 <a href="../evidence/flight/frames/305.jpg">305.jpg</a> 对应 05:05</td>
+</tr>
+<tr>
+<td>航拍提取物</td>
+<td><a href="../evidence/tech/cross_pass.csv">跨航段匹配</a>、<a href="../evidence/sfm/">区域点云和机位</a>、<a href="../evidence/sfm/航拍稀疏点云.blend">稀疏点云工程</a>与<a href="航拍对照图册.html">航拍对照图册</a>均可追溯至上述影像。点云工程内含抽帧图像。现有点云缺少实测尺度约束</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../blender/views.py">相机设置</a>将照片及 065、165、200、240、270、285、290、305 秒的视频帧作为可关闭的校核背景。即使关闭显示，打包的 Blender 工程仍可包含原图。<a href="../永联农耕园·漫游.mp4">漫游影片</a>和<a href="../renders/">渲染目录</a>展示模型效果。未实测的立面、桥梁、植被、光照及人物动作含艺术推定。外站全景与报道用于<a href="#survey">资料核对</a>，未作为模型贴图分发。</p>
+<h2>Poly Haven 素材</h2>
+<p>感谢 <strong>Poly Haven 及各素材作者</strong>。依据 <a href="https://polyhaven.com/license">Poly Haven 资产许可</a> 和 <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans">CC0 1.0 中文说明</a>，下列 HDRI、贴图与模型可修改、再分发和用于商业项目，无强制署名要求。保留出处便于复查和替换。网站标识、示例图和网页文字另有条款。<a href="../tools/foliage.py">可选下载脚本</a>访问 <a href="https://polyhaven.com/our-api">Poly Haven API</a>，本地漫游直接使用已有资产。</p>
+<h3>光照和贴图</h3>
+<p><a href="../blender/surfaces.py">材质脚本</a>读取 <a href="https://polyhaven.com/a/kloofendal_43d_clear_puresky">Kloofendal 43d Clear (Pure Sky)</a> 的 <a href="../assets/sky.hdr">1K HDRI</a> 作为晴天环境光。<a href="../assets/sky.json">来源记录</a>包含文件地址和 MD5。该天空不代表园区拍摄当天的实测光照。</p>
+<p>下表列出 <a href="../assets/textures/">assets/textures</a> 中实际读取的 13 张 JPG。材质脚本会根据对象调整颜色和凹凸效果。<a href="../blender/daylight.py">实时预览</a>仅选用其中五张。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>Poly Haven 来源</th>
+<th>对应材质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leafy_grass.jpg</code></td>
+<td><a href="https://polyhaven.com/a/leafy_grass">Leafy Grass</a></td>
+<td>沿岸草地</td>
+</tr>
+<tr>
+<td><code>aerial_grass_rock.jpg</code></td>
+<td><a href="https://polyhaven.com/a/aerial_grass_rock">Aerial Grass Rock</a></td>
+<td>牧场草坪</td>
+</tr>
+<tr>
+<td><code>forest_ground_04.jpg</code></td>
+<td><a href="https://polyhaven.com/a/forest_ground_04">Forest Ground 04</a></td>
+<td>林下土壤</td>
+</tr>
+<tr>
+<td><code>slate_floor.jpg</code></td>
+<td><a href="https://polyhaven.com/a/slate_floor">Slate Floor</a></td>
+<td>青石板</td>
+</tr>
+<tr>
+<td><code>concrete_pavers.jpg</code></td>
+<td><a href="https://polyhaven.com/a/concrete_pavers">Concrete Pavers</a></td>
+<td>作坊铺地和桥面</td>
+</tr>
+<tr>
+<td><code>rock_wall_03.jpg</code></td>
+<td><a href="https://polyhaven.com/a/rock_wall_03">Rock Wall 03</a></td>
+<td>驳岸</td>
+</tr>
+<tr>
+<td><code>grey_plaster.jpg</code></td>
+<td><a href="https://polyhaven.com/a/grey_plaster">Grey Plaster</a></td>
+<td>粉墙与石灰饰面</td>
+</tr>
+<tr>
+<td><code>roof_tiles_14.jpg</code></td>
+<td><a href="https://polyhaven.com/a/roof_tiles_14">Roof Tiles 14</a></td>
+<td>屋瓦</td>
+</tr>
+<tr>
+<td><code>dark_wood.jpg</code></td>
+<td><a href="https://polyhaven.com/a/dark_wood">Dark Wood</a></td>
+<td>乌木、栈道和树皮</td>
+</tr>
+<tr>
+<td><code>wood_table_001.jpg</code></td>
+<td><a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a></td>
+<td>檐柱</td>
+</tr>
+<tr>
+<td><code>asphalt_02.jpg</code></td>
+<td><a href="https://polyhaven.com/a/asphalt_02">Asphalt 02</a></td>
+<td>外环车道</td>
+</tr>
+<tr>
+<td><code>grass_path_2.jpg</code></td>
+<td><a href="https://polyhaven.com/a/grass_path_2">Grass Path 2</a></td>
+<td>田埂</td>
+</tr>
+<tr>
+<td><code>coast_sand_rocks_02.jpg</code></td>
+<td><a href="https://polyhaven.com/a/coast_sand_rocks_02">Coast Sand Rocks 02</a></td>
+<td>场地砂土</td>
+</tr>
+</tbody>
+</table></div>
+<h3>植被网格</h3>
+<p><a href="../blender/trees.py">植被脚本</a>按索引读取部分网格、UV 和漫反射图。各目录的 <code>source.json</code> 保存下载地址和 MD5。清单中列出的法线图及 ARM 合成贴图未被脚本读取，未随项目分发。直接在其他软件导入 glTF 时，如需完整原版材质可从对应素材页获取。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>Poly Haven 来源</th>
+<th>本地目录与来源记录</th>
+<th>实际读取的文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://polyhaven.com/a/grass_medium_01">Grass Medium 01</a></td>
+<td><a href="../assets/botany/grass_medium_01/source.json">grass_medium_01</a></td>
+<td><code>mesh.gltf</code>、<code>grass_medium_01.bin</code>、<code>textures/grass_medium_01_diff_1k.jpg</code></td>
+</tr>
+<tr>
+<td><a href="https://polyhaven.com/a/shrub_03">Shrub 03</a></td>
+<td><a href="../assets/botany/shrub_03/source.json">shrub_03</a></td>
+<td><code>mesh.gltf</code>、<code>shrub_03.bin</code>、<code>textures/shrub_03_diff_1k.jpg</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已排除的候选素材</strong>包括 <code>sky-small.*</code>、<code>aerial_rocks_04.jpg</code>、<code>grass_path_3.jpg</code>，以及 <code>grass_medium_02</code>、<code>island_tree_01</code>、<code>island_tree_02</code>、<code>jacaranda_tree</code>、<code>shrub_01</code>、<code>tree_small_02</code>。这些候选项不参与当前构建，见<a href="../.gitignore">忽略规则</a>。</p>
+<h2>软件与字体</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>使用的上游项目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建模、相机、角色、渲染与漫游</td>
+<td><a href="https://github.com/blender/blender">Blender 和 Cycles</a>，软件条款见 <a href="https://github.com/blender/blender/blob/main/COPYING">Blender COPYING</a></td>
+</tr>
+<tr>
+<td>图纸与几何处理</td>
+<td><a href="https://github.com/pymupdf/PyMuPDF">PyMuPDF</a>、<a href="https://poppler.freedesktop.org/">Poppler</a>、<a href="https://github.com/shapely/shapely">Shapely</a>、<a href="https://github.com/numpy/numpy">NumPy</a></td>
+</tr>
+<tr>
+<td>影像比对与稀疏重建</td>
+<td><a href="https://github.com/opencv/opencv">OpenCV</a>、<a href="https://github.com/python-pillow/Pillow">Pillow</a>、<a href="https://github.com/colmap/colmap">COLMAP 与 pycolmap</a></td>
+</tr>
+<tr>
+<td>可选素材下载</td>
+<td><a href="https://github.com/psf/requests">Requests</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>各软件由对应上游项目维护，使用和再分发以对应版本的许可为准。仓库不附本机软件安装目录或 Python 虚拟环境。<a href="../evidence/tech/技术选型调研.md">技术调研</a>中列出的其他候选方案仅供参考。</p>
+<p><a href="../blender/meshlib.py">牌匾建模</a>尝试使用本机楷体、黑体或微软雅黑并将题字转成网格。仓库未单独提供这些系统字体文件。若重建时替换字体，需核对其使用范围和字形效果。本文记录各项来源，不为整个代码库、园区模型或渲染作品另行授予统一许可。</p></section>
+<footer>本地资料可离线查阅。访问外部报道、论文和代码仓库时需要联网。</footer></main></body></html>

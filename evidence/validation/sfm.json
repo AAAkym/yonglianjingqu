@@ -1,0 +1,20 @@
+{
+  "wheel": {
+    "model": 0,
+    "sparse_points": 16695,
+    "poses": 64,
+    "ref": "s038",
+    "max_axis_difference": 1.9961675719531333e-07,
+    "k1": -0.03706201549694149,
+    "focal_px": 661.447419966632
+  },
+  "workshop": {
+    "model": 1,
+    "sparse_points": 8943,
+    "poses": 44,
+    "ref": "s195",
+    "max_axis_difference": 1.5880240558364721e-07,
+    "k1": -0.0013514149208917455,
+    "focal_px": 746.1818770544078
+  }
+}

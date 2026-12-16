@@ -1,0 +1,69 @@
+{
+  "result": "pass",
+  "blender": "4.5.18 LTS",
+  "report": {
+    "maximized": true,
+    "renderer": {
+      "api": "NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2",
+      "profile": "private"
+    },
+    "startup": [
+      3,
+      0,
+      "OPTIX",
+      1920,
+      1120
+    ],
+    "hud_errors": "",
+    "pointer_buttons": 9,
+    "map": [
+      true,
+      24,
+      ""
+    ],
+    "mouse_jump": 3,
+    "first": 1,
+    "walking": {
+      "width": 1920,
+      "height": 1120,
+      "draws": 553,
+      "seconds": 4.602,
+      "draws_per_second": 120.17,
+      "travel_m": 9.129,
+      "z_m": 0.21
+    },
+    "display": {
+      "direct": true,
+      "ready": true,
+      "workbench_fallback": false
+    },
+    "crest": 3.428,
+    "walk_bridge": {
+      "max_height_m": 3.432,
+      "delta_m": 43.182,
+      "end_z_m": 0.018
+    },
+    "handoff": [
+      -85.70216369628906,
+      138.13497924804688,
+      0.017999999225139618
+    ],
+    "overview_z": 1040.0,
+    "jump_modes": 36,
+    "render_preview": [
+      true,
+      "RENDERED",
+      ""
+    ],
+    "edit_view": [
+      "Layout",
+      "Layout",
+      4,
+      false,
+      false
+    ],
+    "restored": true,
+    "exit": true,
+    "complete": true
+  }
+}

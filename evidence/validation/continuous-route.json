@@ -1,0 +1,86 @@
+{
+  "success": true,
+  "scope": "仅检验模型行走逻辑。四邻格 A* 为测试生成路径，逐步回放 Map.move。未渲染录像，未启用自动导航，不能证明现场通行。",
+  "tolerance_model_m": 0.0001,
+  "legs": [
+    {
+      "from": "北门游客中心",
+      "to": "牛岛白拱桥",
+      "grid_points": 340,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "牛岛白拱桥",
+      "to": "摩天轮",
+      "grid_points": 572,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "摩天轮",
+      "to": "西门码头",
+      "grid_points": 260,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "西门码头",
+      "to": "紫藤长廊",
+      "grid_points": 664,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "紫藤长廊",
+      "to": "百鸟园",
+      "grid_points": 441,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "百鸟园",
+      "to": "萌宠乐园",
+      "grid_points": 300,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "萌宠乐园",
+      "to": "小森林营地",
+      "grid_points": 975,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "小森林营地",
+      "to": "临水作坊街",
+      "grid_points": 886,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "临水作坊街",
+      "to": "阳光草坪",
+      "grid_points": 406,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "阳光草坪",
+      "to": "文体馆",
+      "grid_points": 467,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "文体馆",
+      "to": "水上乐园",
+      "grid_points": 680,
+      "max_error_model_m": 0.0
+    },
+    {
+      "from": "水上乐园",
+      "to": "北门游客中心",
+      "grid_points": 439,
+      "max_error_model_m": 0.0
+    }
+  ],
+  "sha256": {
+    "blender/data/model.json": "b2698ffbf716ce4a29b7d55fd82675b781f02f7e9c815d98eaaa6fd4e7bb51ee",
+    "blender/data/land.bin": "5b2e8d02368543bbca8a8c2bb0bc7a2aad7cdf4ba12d6def5f419f8949b8acdd",
+    "blender/navigation.py": "f49f1b47671b42bf8f80f3b672e5a6d9b00db63ed84913e9bade1a37c3027d2c"
+  },
+  "grid_points": 6430,
+  "return_error_model_m": 0.0
+}
