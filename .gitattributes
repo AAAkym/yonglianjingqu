@@ -1,0 +1,9 @@
+* -text
+*.cmd text eol=crlf
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.jpg binary
+*.png binary
+*.hdr binary
+*.pdf binary
+*.bin binary

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航拍对照图册 · 苏州江南农耕文化园</title>
+<style>
+:root{color-scheme:light;--ink:#1c332e;--green:#155c4a;--muted:#66736b;--paper:#f5f5ef;--line:#dcded5;--orange:#a24424}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.62 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,input{font:inherit;color:inherit}
+button{background:transparent;border:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca9b40;outline-offset:3px}
+a{color:inherit;text-decoration:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{background:#132f2b;color:white}
+.wrap{width:min(1760px,95vw);margin:auto}
+header .wrap,.line,.row,.action,.brand,.time,.tools{display:flex;align-items:center}
+header .wrap,.line{justify-content:space-between}
+header .wrap{min-height:78px;gap:22px}
+.brand{gap:14px}.brand svg{width:46px;height:46px;stroke:#d8dfae;stroke-width:1.3}
+.brand b{display:block;font-size:20px;line-height:1.38;letter-spacing:.08em}
+.brand small{display:block;color:#c3d1c8;letter-spacing:.15em;font-size:11px;margin-top:2px}
+.tools{gap:24px}
+.tools span{font-size:12px;color:#c3d1c8}
+.action{gap:7px;justify-content:center;font-size:13px}
+.action svg{width:17px;height:17px}
+header .action{border:1px solid #81958b;border-radius:6px;padding:8px 12px}
+header .action:hover{background:#2a5145}
+main{display:grid;grid-template-columns:clamp(190px,16vw,257px) minmax(0,1fr) clamp(250px,22vw,380px);gap:clamp(19px,2vw,38px);padding:24px 0}
+nav{border-right:1px solid var(--line);padding-right:18px}
+nav h2,aside h2{font-size:15px;margin:0;font-weight:650}
+.number,.time,.idx,kbd,#seq,.chip{font:12px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}
+.number{color:var(--muted);letter-spacing:.06em}
+.search{display:flex;align-items:center;gap:9px;border-radius:6px;background:white;border:1px solid var(--line);margin:14px 0;padding:8px 10px}
+.search svg{width:17px;height:17px;color:#50675d;flex-shrink:0}
+input{width:100%;min-width:0;background:none;border:none;outline:none!important;font-size:13px}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #155c4a25}
+#sites{display:flex;flex-direction:column;gap:2px}
+#sites button{display:flex;align-items:center;gap:12px;min-height:43px;text-align:left;border-radius:6px;padding:6px 9px;transition:background .16s}
+#sites button:hover{background:#e8ece4}
+#sites button[aria-current=true]{background:var(--green);color:white;font-weight:600}
+#sites button[aria-current=true] .idx{color:#d3e8d5}
+#sites button[aria-current=true]::after{content:"";width:6px;height:6px;background:#dfedc1;border-radius:50%;margin-left:auto}
+.idx{color:#849188;min-width:17px}
+.hint{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:12px;color:var(--muted)}
+kbd{display:inline-block;background:white;border:1px solid var(--line);border-radius:3px;line-height:1.4;min-width:18px;text-align:center;margin-right:3px;color:var(--green)}
+article{min-width:0}
+h1{font:600 clamp(23px,2.2vw,35px)/1.3 "Songti SC",SimSun,serif;margin:0;letter-spacing:.045em}
+#code{font-weight:500;letter-spacing:.1em;color:var(--green);font-size:12px;display:block;margin:0 0 4px}
+.top{margin:0 0 14px;gap:10px}
+.top .row{gap:13px}
+#seq{color:var(--muted);white-space:nowrap}
+.round{width:34px;height:34px;border:1px solid #c6cec3;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#fff}
+.round svg{width:17px;height:17px}.round:hover{background:#deeadb;border-color:#afbeac}
+#hero{position:relative;display:block;width:100%;aspect-ratio:960/544;background:#15241e;border-radius:9px;overflow:hidden;cursor:zoom-in}
+#hero img{display:block;width:100%;height:100%;object-fit:contain}
+.time,.max{position:absolute;background:#0d221fd4;color:white;border-radius:5px;backdrop-filter:blur(6px)}
+.time{left:14px;bottom:14px;gap:9px;padding:7px 11px;font-size:13px}
+.time i{height:8px;width:8px;display:block;border-radius:50%;background:#d9e8a5}
+.max{right:14px;top:14px;padding:9px}
+.max svg{width:16px;height:16px}
+#angle{font-size:14px;margin:11px 0;color:#344a40;min-height:23px}
+#thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 5px}
+#thumbs button{width:calc((100% - 40px)/5);min-width:84px;max-width:160px;border-radius:6px;overflow:hidden;aspect-ratio:1.78;position:relative;flex-shrink:0;opacity:.76;background:#172825}
+#thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+#thumbs button:hover,#thumbs button[aria-current=true]{opacity:1}
+#thumbs button[aria-current=true]{outline:2px solid var(--green);outline-offset:1px}
+#thumbs .chip{position:absolute;bottom:4px;right:5px;color:white;background:#12221fce;border-radius:3px;padding:2px 5px;font-size:11px}
+.notes{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.notes p{margin:6px 0 0;color:#384941;line-height:1.76;font-size:13px;text-wrap:pretty}
+.notes b{display:flex;align-items:center;gap:6px;color:var(--green);font-size:13px;font-weight:650}
+.notes b svg{width:17px;height:17px}.notes div+div b{color:var(--orange)}
+aside{padding-top:3px}
+aside .action{font-size:12px;color:var(--green)}
+.map{position:relative;width:100%;overflow:hidden;aspect-ratio:1280/1630;background:#b9c8ac;margin:15px 0 12px;border-radius:9px}
+.map>img{width:125%;position:absolute;top:-3.68%;left:-14.84%;filter:saturate(.61) contrast(.91) brightness(1.04)}
+.pin{position:absolute;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:#123d32;color:white;width:25px;height:25px;transform:translate(-50%,-50%);font:600 11px/1 Consolas,monospace;box-shadow:0 1px 5px #0c332a61}
+.pin:hover,.pin[aria-current=true]{background:#bb4a23;z-index:2;outline:4px solid #fff9;box-shadow:0 0 0 6px #bd471c6b}
+.pin[aria-current=true]{width:29px;height:29px}
+aside p{font-size:12px;color:var(--muted);line-height:1.76;margin:7px 0}
+aside strong{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px}
+aside strong::before{content:"";background:#bb4a23;width:9px;height:9px;border-radius:50%}
+.foot{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:22px;padding:16px 0 24px;font-size:12px;color:var(--muted)}
+.foot a{color:var(--green);white-space:nowrap}
+dialog{padding:0;max-width:96vw;max-height:94vh;border:none;border-radius:10px;background:#0d211e;color:white;width:fit-content;overflow:auto}
+dialog::backdrop{background:#0a1714d9}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 17px;color:white;font-size:14px;position:sticky;top:0;z-index:2;background:#102722}
+.dtop button{font-size:14px;white-space:nowrap}
+.dtop .row{gap:20px}
+#dImg{max-width:94vw;max-height:78vh;display:block;width:auto;margin:auto;object-fit:contain}
+#dImg.plan{max-height:none;width:min(1500px,94vw)}
+#dImg.photo{width:min(1350px,94vw)}
+#dNote{display:block;color:#d5dfd5;padding:10px 17px 14px;font-size:13px}
+#print{display:none}
+@media(max-width:1120px){main{grid-template-columns:172px minmax(0,1fr) 224px;gap:16px}nav{padding-right:10px}#sites button{gap:7px;font-size:13px}.pin{width:21px;height:21px;font-size:10px}.tools span{display:none}.notes{gap:14px}.top .row{gap:8px}}
+@media(max-width:930px){main{grid-template-columns:minmax(0,1fr) 226px;gap:14px 22px}nav{grid-column:1/-1;border:none;padding:0}nav h2,nav .hint,nav .line{display:none}.search{margin:0 0 10px}#sites{flex-direction:row;overflow-x:auto;gap:7px;padding-bottom:5px;scrollbar-width:thin}#sites button{flex-shrink:0;min-height:36px;background:#e8ebe2}#sites button[aria-current=true]::after{display:none}}
+@media(max-width:680px){.wrap{width:92vw}header .wrap{min-height:67px;gap:5px}.brand{gap:8px}.brand svg{width:34px;height:34px}.brand b{font-size:17px}.brand small{font-size:10px}.tools .action{font-size:11px;padding:7px 9px}.tools .action svg{display:none}main{display:block;padding:13px 0}article{margin-top:14px}aside{margin:18px 0;padding-top:14px;border-top:1px solid var(--line)}.notes{grid-template-columns:1fr;gap:12px}.notes p{margin:3px 0 0}.top{margin-bottom:10px}.round{width:31px;height:31px}.time{left:8px;bottom:8px;padding:5px 8px;font-size:11px}.max{top:8px;right:8px;padding:7px}.map{max-width:400px}.foot{flex-direction:column;gap:8px}.pin{width:24px;height:24px;font-size:11px}.dtop{flex-wrap:wrap}.dtop .row{gap:13px}}
+@media print{@page{size:A4;margin:13mm}header,main.wrap,.foot,dialog{display:none!important}body{background:white}#print{display:block}#print h1{font-size:23px;margin:0 0 7mm}#print section{display:grid;grid-template-columns:42% 1fr;gap:5mm;break-inside:avoid;border-top:1px solid #b7c2b7;padding:5mm 0}#print img{width:100%}#print h3{font-size:15px;margin:0}#print p{font-size:12px;margin:3px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="19" r="15"/><circle cx="21" cy="19" r="2.2"/><path d="M21 4v13M6 19h13m4 0h13M10.4 8.4l9.1 9.1m3.1 3.1 9 9M31.6 8.4l-9 9M10.4 29.6l9-9M21 21v13m-8 4 8-17 8 17M2 39q6-3 12 0t12 0 12 0l6-1M2 44q6-3 12 0t12 0 12 0l6-1"/><circle cx="37" cy="9" r="3.5"/></svg>
+      <div><b>航拍对照图册</b><small>永联 · 苏州江南农耕文化园</small></div>
+    </div>
+    <div class="tools"><span>航拍时长 06:21　／　图纸 1 页</span>
+      <button class="action" id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10.5h1"/></svg>打印核验清单</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="地标目录">
+    <div class="line"><h2>地标目录</h2><span class="number" id="total"></span></div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="地标、分区或编号" aria-label="筛选地标、分区或编号" id="search"></label>
+    <div id="sites"></div>
+    <div class="hint"><kbd>←</kbd><kbd>→</kbd> 切换画面<br><kbd>↑</kbd><kbd>↓</kbd> 切换地标</div>
+  </nav>
+  <article aria-label="航拍画面">
+    <div class="line top"><div><span id="code"></span><h1 id="title"></h1></div>
+      <div class="row"><span id="seq"></span>
+        <button class="round" id="prev" title="上一张" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="round" id="next" title="下一张" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <button id="hero" aria-label="放大查看原图"><img id="photo" alt=""><span class="time"><i></i><span id="clock"></span></span>
+      <span class="max"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></span>
+    </button>
+    <p id="angle" aria-live="polite"></p>
+    <div id="thumbs" aria-label="同一地标的其他画面"></div>
+    <div class="notes">
+      <div><b><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>画面可见</b><p id="known"></p></div>
+      <div><b><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>现场待补</b><p id="need"></p></div>
+    </div>
+  </article>
+  <aside>
+    <div class="line"><h2>图纸定位</h2><button class="action" id="plan">完整导览图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div>
+    <div class="map" id="map"><img src="../evidence/map/page-1600.png" alt="农耕园导览图，图上方为北"></div>
+    <strong id="loc"></strong>
+    <p>圆点对应图册里的被摄地标。无人机的实际飞行位置、朝向和高度均待核实。</p>
+    <p id="extra"></p>
+  </aside>
+</main>
+<footer class="wrap foot"><span>画面取自所提供的照片及航拍视频。时间码从片头起算，画面仅反映拍摄时的外观。拍摄日期和当前开放情况待园方核实。</span><a href="../evidence/map/page-1600.png" target="_blank" rel="noopener">查看图纸原图 ↗</a></footer>
+<section id="print"></section>
+<dialog id="viewer" aria-labelledby="dTitle"><div class="dtop"><strong id="dTitle"></strong><div class="row"><button id="dPrev">← 上一张</button><button id="dNext">下一张 →</button><button id="exit">关闭 ×</button></div></div><img id="dImg" alt=""><div id="dNote"></div></dialog>
+<script>
+'use strict';
+const list=[
+ {title:'摩天轮',zone:'游乐区',id:'A04',point:[443,499],keys:'风车 轿舱',
+  known:'白色轮架与彩色轿舱突出树冠。对照前景围栏、水道、深色小桥和背后住宅，可检验首屏的遮挡和远近关系。',
+  need:'在登乘入口、牛岛围栏外和桥头各拍一张平视全景，记录相机站位。核实轮径、支架间距和舱体颜色。',
+  extra:'参考照片与航拍约 00:38 的视野高度重合。两张画面不能算作两组独立测量。',
+  shots:[['照片','用户提供的参考照片。左侧白轮、前方风车与湖岸构成首屏构图。'],[40,'近似参考照片的角度，右侧还能看见灰瓦长屋。'],[145,'隔水回看轮架正面，左边是码头和园外住宅。'],[215,'更远的湖上视线，白拱桥与摩天轮同框。'],[305,'从桥的另一端看牛岛和摩天轮的前后关系。']]},
+ {title:'牛岛与白拱桥',zone:'农家乐园',id:'F03',point:[578,614],keys:'白桥 风车',
+  known:'沿岛白栏、彩色风车、单孔拱桥与对岸树丛清楚可辨。岛上可见裸露构架，是否属于临时施工仍需确认。',
+  need:'拍桥两端、拱下侧立面、桥面铺装和栏杆。核对岛上构架是否保留、风车位置及游客实际通道。',
+  shots:[[305,'从湖面看单孔白拱桥及岛上构架，风车在围栏内侧。'],[65,'反向视线可见岛岸弧度与白栏走向。'],[70,'低角度逆光画面，拱洞和桥头关系清晰。'],[300,'广角可比较岛、文体馆与水道的间隔。']]},
+ {title:'北门一带',zone:'北侧入口',id:'N_IN',point:[790,320],keys:'游客中心 售票口 永钢大道',
+  known:'导览图把游客中心、售票点及入口列在北边。航拍仅能辅助判断这一区域与场馆、院落的相对位置。',
+  need:'从永钢大道一侧正拍和斜拍北门，再从园内反拍。补齐牌匾、闸机、售票窗和第一处分岔路。',
+  extra:'这里标记的是待复核的入口区域。航拍后段临街的白墙门楼更接近西门方向，不能据此定稿北门造型。',
+  shots:[[165,'北侧参照。可辨深色主楼与开敞前庭，北门正立面未拍清。'],[160,'从水道方向观察低层院落和场馆一侧。'],[300,'远景用于检查北侧建筑组合及周围林带。']]},
+ {title:'农家庭院',zone:'农家乐园',id:'F01 / F02',point:[676,430],keys:'稻田餐厅 枇杷小院 农家小院',
+  known:'低层白墙灰屋面嵌在树木、田块与深色场馆之间，一侧有直线排列的立柱。',
+  need:'沿院门至田边连续拍摄，补拍屋脊、墙脚、门窗与铺地。核实 F02 在图面和图例上的名称差异。',
+  extra:'图面写“枇杷小院”，图例写“农家小院”。画面中的单体与编号没有逐栋对应。',
+  shots:[[160,'水道旁长屋与后方田块同框，可见院落尺度差。'],[165,'靠近场馆的一侧，能辨认浅色墙面和灰色屋面。'],[300,'远景显示白桥至田块一侧的空间关系。']]},
+ {title:'永联文体馆',zone:'水上乐园西侧',id:'W04',point:[806,482],keys:'商业区 玻璃 长廊',
+  known:'折线形深色大屋面、长排玻璃立面、场馆前柱列和低层连廊同框，可核对整体体量和转折。',
+  need:'沿长立面平视拍摄转角、柱网、门厅和雨棚。补拍背水面，核实檐口高度、玻璃分格与入口标识。',
+  shots:[[165,'主楼与院落之间留有狭长空地，右侧是水上设施。'],[295,'临湖方向显示屋面转折、较低的连接建筑和玻璃。'],[300,'画面右侧是深色楼体，左边为白拱桥。']]},
+ {title:'水上乐园',zone:'园区东北部',id:'W07 / W08 / W09',point:[1128,531],keys:'海浪池 儿童水寨 大喇叭 滑梯',
+  known:'橙色大喇叭、蓝绿色水面、浅色棚顶和粉色设施组成高辨识度轮廓。远处可见跨河桥与工业建筑。',
+  need:'从园内获准通行的区域拍摄滑道起终点、平台背面、池岸断面和入口。请园方区分季节布置与常设设施。',
+  extra:'圆点位于该组设施中心附近。各池形和滑道的实际高程尚未校准。',
+  shots:[[290,'可见多个池区与橙色喇叭状滑道。'],[295,'近侧粉色设备与浅色遮阳顶的关系。'],[170,'从场馆侧看海浪池、草坪和作坊建筑。'],[285,'远景可见水上乐园与作坊屋顶群的相邻位置。']]},
+ {title:'阳光草坪',zone:'东岸',id:'LAWN',point:[920,781],keys:'亲水平台 滨水',
+  known:'草坪沿水岸展开，邻近白墙建筑与水上设施。湖边有矩形平台，对岸另有一处平台。',
+  need:'补拍草地到铺地的收边、平台护栏及岸边小品。确认画面中的网架和滑梯是否保留。',
+  shots:[[290,'俯视草坪开敞面及矩形亲水平台。'],[185,'两岸各有平台，之间可见水面。'],[170,'场馆方向能看到草坪的另一侧。'],[295,'临湖可见浅色网架和粉色滑梯。']]},
+ {title:'临水作坊群',zone:'作坊区',id:'S01–S09',point:[1040,932],keys:'永瓷工坊 白墙 灰瓦 作坊街',
+  known:'粉墙、深灰瓦顶、围合院落和临河院墙形成连续的滨水轮廓。窄河道一端能辨认步桥。',
+  need:'从街巷两端向里拍，逐栋采集门脸、牌匾和屋脊。标出实际店名与图纸编号，确认临河通道是否可进入。',
+  extra:'圆点代表作坊片区。图中编号也包含物流出入口，不能据此认定全部为可参观店铺。',
+  shots:[[285,'看院落布局、屋脊层次和外墙沿河转折。'],[95,'逆光下可辨屋顶高差和河道对岸的小桥。'],[195,'同一水道的第二次经过，可交叉检查转角。'],[200,'靠近院墙，白墙与灰瓦的交界更清楚。'],[290,'宽街与草坪交界，适合检验入口方向。']]},
+ {title:'六角亭与栈道',zone:'萌宠乐园 · 西岛',id:'G14 / G12',point:[735,805],keys:'肥米粒 亲水平台 湖心 木栈道',
+  known:'暖色小亭临水而建，深色栈道绕过树冠和弧形岸线。与对岸白拱桥、码头可形成连续对照。',
+  need:'从栈道两端拍亭柱、檐口、护栏和接岸处。补齐被树遮住的园路及紫藤长廊。',
+  shots:[[210,'小亭位于中景岛尖，前方是另一侧平台。'],[215,'可用对岸白桥定位亭子与摩天轮的相对方向。'],[115,'从侧面观察亭顶和临水平台。']]},
+ {title:'天鹅湖与曲廊',zone:'萌宠乐园 · 南岛',id:'P08 / P06',point:[744,939],keys:'栈桥 荷塘 肥米粒 假山',
+  known:'画面中的小水面有石景、浅色曲廊与小亭，临湖一侧可见深色平台和围栏。',
+  need:'沿栈桥及曲廊连续记录转弯、台阶和栏杆。确认岛内外两处同名水体的运营称谓。',
+  extra:'这里对照的是 P08 所在的岛内小水面。图纸在两岛之间的大水面也标有“天鹅湖”。',
+  shots:[[285,'近景小水面与曲廊，远端为草坪及作坊建筑。'],[205,'小亭、石景和廊顶的近侧参照。'],[275,'可见小水面、外围栈道与跨水步桥。'],[185,'右侧临湖平台与草坪对岸相望。']]},
+ {title:'百鸟园',zone:'萌宠乐园 · 南岛',id:'P15',point:[494,1233],keys:'鸟笼 营地 马场',
+  known:'细密的直立杆件、层叠环梁、弧形圆顶和顶环清晰可辨。跨水步桥在林带边缘接岸。',
+  need:'补拍入口、网面接地和两座桥的落点。南岸小森林营地及动物表演场缺少可直接核对的地面画面。',
+  shots:[[270,'鸟笼位于近景右侧，可辨网架轮廓和顶环。'],[265,'远景展示笼体、岛岸和跨水步桥。'],[205,'远处树冠上的圆顶用于核对遮挡和相对高度。']]},
+ {title:'西门与码头',zone:'西岸',id:'W_IN / W_PIER',point:[407,697],keys:'游船 入口 妙丰公路',
+  known:'蓝色折角浮桥及彩色游船靠岸。临街白墙门楼与对面金色雕塑、住宅、道路同框，结合码头关系推定为西门方向。',
+  need:'现场确认门楼名称、通行方向与售票口。拍摄码头外形、船舶停靠区、步桥以及从入口通往码头的铺装。',
+  extra:'不从单帧统计可用游船数量，也不推断门区当天是否开放。',
+  shots:[[315,'广角串起码头、门楼、园外道路与住宅。'],[245,'俯视蓝色浮桥和两侧停靠的游船。'],[250,'近看步桥的低拱形桥面及浅色栏杆。'],[325,'临街方向，门楼与道路对面的雕塑同框。'],[340,'门楼俯视参照，标牌文字和立面细节无法辨清。']]}
+];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const stamp=t=>typeof t==='number'?pad(Math.floor(t/60))+':'+pad(t%60):'参考照片';
+const path=t=>typeof t==='number'?'../evidence/flight/frames/'+String(t).padStart(3,'0')+'.jpg':'../assets/scene.jpg';
+let selected=0,frame=0,filtered=list.map((_,i)=>i),mode='photo';
+const viewer=$('viewer');
+function button(parent,cls,label,click){
+  const b=document.createElement('button');
+  b.className=cls;b.setAttribute('aria-label',label);b.title=label;b.onclick=click;
+  parent.append(b);return b;
+}
+list.forEach((site,i)=>{
+  const pin=button($('map'),'pin',site.title,()=>pick(i));
+  pin.textContent=pad(i+1);pin.style.left=((site.point[0]-190)/1280*100)+'%';pin.style.top=((site.point[1]-60)/1630*100)+'%';
+  const item=button($('sites'),'','查看'+site.title,()=>pick(i));
+  item.innerHTML='<span class="idx">'+pad(i+1)+'</span><span>'+site.title+'</span>';
+  site.pin=pin;site.item=item;
+});
+function pick(i,fi=0){
+  selected=i;
+  list.forEach((s,n)=>[s.pin,s.item].forEach(b=>b.setAttribute('aria-current',String(n===i))));
+  const s=list[i];
+  $('title').textContent=s.title;$('code').textContent=s.zone+'　/　'+s.id;
+  $('known').textContent=s.known;$('need').textContent=s.need;
+  $('loc').textContent=pad(i+1)+'　'+s.title;$('extra').textContent=s.extra||'';
+  $('thumbs').replaceChildren();
+  s.shots.forEach(([t,desc],n)=>{
+    const b=button($('thumbs'),'','查看'+stamp(t)+' '+desc,()=>choose(n));
+    const img=new Image();img.src=path(t);img.alt=desc;
+    const chip=document.createElement('span');chip.className='chip';chip.textContent=stamp(t);b.append(img,chip);
+  });
+  choose(fi);
+}
+function filter(){
+  const q=$('search').value.toLowerCase().trim();
+  filtered=[];
+  list.forEach((s,i)=>{
+    const show=[s.title,s.zone,s.id,s.keys,pad(i+1)].join(' ').toLowerCase().includes(q);
+    s.item.style.display=show?'':'none';s.pin.hidden=!show;
+    if(show)filtered.push(i);
+  });
+  $('total').textContent=filtered.length+' / '+list.length;
+  if(!filtered.length){
+    $('sites').append(empty);
+    list[selected].pin.hidden=false;
+  }else{
+    empty.remove();
+    if(!filtered.includes(selected))pick(filtered[0]);
+  }
+}
+const empty=document.createElement('button');
+empty.textContent='未找到地标，清空筛选';empty.onclick=()=>{$('search').value='';filter()};
+function choose(n){
+  const shots=list[selected].shots;
+  frame=(n+shots.length)%shots.length;
+  const [t,desc]=shots[frame];
+  $('photo').src=path(t);$('photo').alt=desc;$('angle').textContent=desc;
+  $('clock').textContent=typeof t==='number'?'航拍　'+stamp(t):'参考照片';
+  $('seq').textContent=pad(frame+1)+' / '+pad(shots.length);
+  Array.from($('thumbs').children).forEach((b,i)=>{
+    b.setAttribute('aria-current',String(i===frame));
+    if(i===frame && $('thumbs').scrollWidth>$('thumbs').clientWidth)$('thumbs').scrollLeft=b.offsetLeft-$('thumbs').offsetLeft-5;
+  });
+  if(viewer.open && mode==='photo')openViewer('photo');
+}
+function openViewer(k){
+  mode=k;
+  const isPlan=mode==='plan';
+  $('dPrev').hidden=$('dNext').hidden=isPlan;
+  $('dTitle').textContent=isPlan?'农耕园导览图　／　原图第 1 页':list[selected].title+'　／　'+$('clock').textContent;
+  $('dImg').src=isPlan?'../evidence/map/page-1600.png':$('photo').src;
+  $('dImg').alt=isPlan?'农耕园导览图':$('photo').alt;
+  $('dImg').className=k;
+  $('dNote').textContent=isPlan?'图示北向上。导览图没有可核实的比例尺。':$('angle').textContent;
+  if(!viewer.open)viewer.showModal();
+  viewer.scrollTop=0;
+}
+$('search').oninput=filter;
+$('next').onclick=$('dNext').onclick=()=>choose(frame+1);
+$('prev').onclick=$('dPrev').onclick=()=>choose(frame-1);
+$('hero').onclick=()=>openViewer('photo');
+$('plan').onclick=()=>openViewer('plan');
+$('exit').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||viewer.open&&mode==='plan')return;
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();choose(frame+(e.key==='ArrowRight'?1:-1))}
+  if(!viewer.open&&filtered.length&&['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault();const n=filtered.indexOf(selected);
+    pick(filtered[(n+(e.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length]);
+    list[selected].item.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+});
+function preparePrint(){
+  $('print').innerHTML='<h1>永联农耕园　航拍核验与补拍清单</h1>';
+  for(const i of filtered){
+    const s=list[i],row=document.createElement('section');
+    row.innerHTML='<div><img src="'+path(s.shots[0][0])+'" alt=""><br>'+s.shots.map(([t])=>stamp(t)).join('　')+'</div><div><h3>'+pad(i+1)+'　'+s.title+'　'+s.id+'</h3><p>可见　'+s.known+'</p><p>待补　'+s.need+'</p><p>现场记录　_________________________</p></div>';
+    $('print').append(row);
+  }
+  if(!filtered.length)$('print').append('暂无匹配项，请清空筛选后再打印。');
+}
+window.addEventListener('beforeprint',preparePrint);
+$('printBtn').onclick=async()=>{
+  preparePrint();
+  await Promise.all([...$('print').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+  window.print();
+};
+pick(0);filter();
+</script>
+</body>
+</html>
