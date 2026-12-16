@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -151.1999969482422,
+    -208.97999572753906,
+    1.6799999475479126
+  ],
+  "yaw_radians": -0.4636476090008057,
+  "id": 9,
+  "name": "百鸟园",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 8.89
+}

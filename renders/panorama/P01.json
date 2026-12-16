@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -9.720000267028809,
+    297.5400085449219,
+    1.6799999475479126
+  ],
+  "yaw_radians": 0.34555558058171215,
+  "id": 1,
+  "name": "北门游客中心",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 10.688
+}

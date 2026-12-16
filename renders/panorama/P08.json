@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -203.0399932861328,
+    -72.62999725341797,
+    1.6799999475479126
+  ],
+  "yaw_radians": 0.83798122500839,
+  "id": 8,
+  "name": "紫藤长廊",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 9.313
+}

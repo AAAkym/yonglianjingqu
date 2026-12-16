@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -53.459999084472656,
+    166.86000061035156,
+    1.6799999475479126
+  ],
+  "yaw_radians": -2.2985660627148707,
+  "id": 0,
+  "name": "牛岛白拱桥",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 34.64
+}

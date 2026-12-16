@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -69.66000366210938,
+    -129.05999755859375,
+    1.6799999475479126
+  ],
+  "yaw_radians": 2.488746022489019,
+  "id": 10,
+  "name": "萌宠乐园",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 8.016
+}

@@ -1,0 +1,12 @@
+{
+  "camera": "A00",
+  "scene": "永联 · 苏州江南农耕文化园",
+  "build": "4.5.18 LTS",
+  "frame": 1,
+  "backend": "OPTIX",
+  "samples": 72,
+  "width": 3840,
+  "height": 2160,
+  "seconds": 48.781,
+  "path": "A00.png"
+}

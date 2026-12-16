@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -181.44000244140625,
+    165.77999877929688,
+    1.6799999475479126
+  ],
+  "yaw_radians": -0.21979507152403238,
+  "id": 2,
+  "name": "摩天轮",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 8.375
+}

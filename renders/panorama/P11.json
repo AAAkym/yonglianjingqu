@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    27.0,
+    -329.3999938964844,
+    1.6799999475479126
+  ],
+  "yaw_radians": -0.8926770190458502,
+  "id": 11,
+  "name": "小森林营地",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 8.359
+}

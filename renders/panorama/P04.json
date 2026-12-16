@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -45.36000061035156,
+    203.0399932861328,
+    1.6799999475479126
+  ],
+  "yaw_radians": 0.5853144379796801,
+  "id": 4,
+  "name": "文体馆",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 8.484
+}

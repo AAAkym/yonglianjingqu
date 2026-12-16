@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    -202.5,
+    131.22000122070312,
+    1.7230000495910645
+  ],
+  "yaw_radians": 1.4821404449274593,
+  "id": 7,
+  "name": "西门码头",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 7.39
+}

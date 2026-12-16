@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    140.39999389648438,
+    231.66000366210938,
+    1.7339999675750732
+  ],
+  "yaw_radians": 1.4940244355251189,
+  "id": 5,
+  "name": "水上乐园",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 7.281
+}

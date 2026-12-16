@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    125.81999969482422,
+    -25.920000076293945,
+    1.6799999475479126
+  ],
+  "yaw_radians": 0.8039145654654574,
+  "id": 3,
+  "name": "临水作坊街",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 33.875
+}

@@ -1,0 +1,18 @@
+{
+  "type": "EQUIRECTANGULAR",
+  "resolution": [
+    4096,
+    2048
+  ],
+  "location": [
+    61.560001373291016,
+    58.31999969482422,
+    1.6799999475479126
+  ],
+  "yaw_radians": -0.935769591404583,
+  "id": 6,
+  "name": "阳光草坪",
+  "backend": "OPTIX",
+  "samples": 26,
+  "seconds": 7.797
+}

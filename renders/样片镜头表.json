@@ -1,0 +1,79 @@
+{
+  "fps": 24,
+  "frames": 768,
+  "seconds": 32.0,
+  "scenes": [
+    {
+      "label": "01 · 牛岛与摩天轮",
+      "mode": "air",
+      "first": 1,
+      "last": 96,
+      "in_s": 0.0,
+      "out_s": 4.0
+    },
+    {
+      "label": "02 · 低飞掠过白桥",
+      "mode": "air",
+      "first": 97,
+      "last": 180,
+      "in_s": 4.0,
+      "out_s": 7.5
+    },
+    {
+      "label": "03 · 北门",
+      "mode": "ground",
+      "first": 181,
+      "last": 252,
+      "in_s": 7.5,
+      "out_s": 10.5
+    },
+    {
+      "label": "04 · 跟随游客上桥",
+      "mode": "follow",
+      "first": 253,
+      "last": 360,
+      "in_s": 10.5,
+      "out_s": 15.0
+    },
+    {
+      "label": "05 · 在桥上看牛岛",
+      "mode": "walk",
+      "first": 361,
+      "last": 456,
+      "in_s": 15.0,
+      "out_s": 19.0
+    },
+    {
+      "label": "06 · 抬头看摩天轮",
+      "mode": "ground",
+      "first": 457,
+      "last": 528,
+      "in_s": 19.0,
+      "out_s": 22.0
+    },
+    {
+      "label": "07 · 临水作坊",
+      "mode": "ground",
+      "first": 529,
+      "last": 612,
+      "in_s": 22.0,
+      "out_s": 25.5
+    },
+    {
+      "label": "08 · 河道与院落",
+      "mode": "air",
+      "first": 613,
+      "last": 684,
+      "in_s": 25.5,
+      "out_s": 28.5
+    },
+    {
+      "label": "09 · 全园",
+      "mode": "air",
+      "first": 685,
+      "last": 768,
+      "in_s": 28.5,
+      "out_s": 32.0
+    }
+  ]
+}
