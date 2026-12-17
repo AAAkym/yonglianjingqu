@@ -1,0 +1,10 @@
+test_empty (__main__.TestDevice.test_empty) ... ok
+test_mask_and_slabs (__main__.TestDevice.test_mask_and_slabs) ... identical 0.09 129 blocks 19576 observations
+ok
+test_native_voxels (__main__.TestDevice.test_native_voxels) ... identical 0.24 48 blocks 4198 observations
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.818s
+
+OK

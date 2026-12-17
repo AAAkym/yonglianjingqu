@@ -114,7 +114,48 @@ def recount(site):
            canopy_edges=sum(q['observation']['canopy_ratio'] is not None for q in e))
 
 
-def enrich(site,primary,supplement=None,extra_site=None,source_meta=None):
+def fine_grid(work,field):
+    from node_detail import CONTROL
+    meta=json.loads((work/'nodes-height.json').read_text())
+    grid=work/'nodes-height.npz'
+    if not (field==meta['field_sha256'] and meta['site_sha256']==digest(CONTROL) and
+            meta['source']=='gsplat RGB+ED' and meta['cameras']>=1200 and
+            meta['min_views']>=3 and 0<meta['voxel_m']<=.12 and meta['grid_sha256']==digest(grid)):
+        raise ValueError('incompatible high resolution road TSDF')
+    result=Grid(grid)
+    if not math.isclose(result.voxel,meta['voxel_m'],rel_tol=1.e-5):
+        raise ValueError('inconsistent high resolution grid')
+    return result,meta
+
+
+def refine_node_grades(site,work,epoch='main'):
+    """Use the finer TSDF only where a local slope is missing.
+
+    This extra near-ground volume is vertically limited. It must never be
+    queried for tree coverage or replace the floor used by collision tests.
+    """
+    survey=site['survey']
+    record=survey if epoch=='main' else survey['additional_epoch']
+    grid,meta=fine_grid(work,record['field_sha256'])
+    added=[]
+    for name,n in site['nav_graph']['nodes'].items():
+        if n['kind']=='indoor' or n.get('grade_observation'):continue
+        x,_,z=n['three']
+        crossing=n['kind'].startswith('bridge')
+        prior=n.get('observation') if epoch=='main' else n.get('supplementary_height')
+        fit=grid.plane(x,z,crossing,prior['height'] if prior else None)
+        if not fit:continue
+        if not crossing and not -.64<fit['height']<2.25:continue
+        n['grade_observation']=dict(fit,grid='nodes',epoch=epoch)
+        n['slope_deg']=fit['slope_deg']
+        n.pop('approach_grade',None)
+        added.append(name)
+    survey.setdefault('local_volumes',{})[epoch]=dict(meta,added_grades=added)
+    recount(site)
+    return Terrain(grid,None)
+
+
+def enrich(site,primary,supplement=None,extra_site=None,source_meta=None,details=None):
     """Prefer the primary field and use registered auxiliary surfaces only in gaps."""
     graph=site['nav_graph']
     nodes=graph['nodes']
@@ -157,6 +198,10 @@ def enrich(site,primary,supplement=None,extra_site=None,source_meta=None):
             if not n.get('canopy_observation') and r.get('canopy_observation'):
                 n['canopy_observation']=dict(r['canopy_observation'],epoch='dec17')
                 n['shade']=n['canopy_ratio']=r['canopy_ratio']
+    if details:
+        for epoch,work in details:
+            src=refine_node_grades(site,work,epoch)
+            sources.append((epoch+'_nodes',src))
     for key,n in nodes.items():
         if n['kind']=='indoor' or n.get('grade_observation'):continue
         candidates=[]

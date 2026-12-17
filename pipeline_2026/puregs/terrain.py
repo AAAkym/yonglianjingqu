@@ -262,7 +262,7 @@ class Terrain:
         return site
 
 
-def generate(work,out,profiles=False,survey_work=None,registration=None):
+def generate(work,out,profiles=False,survey_work=None,registration=None,node_detail=False):
     meta=json.loads((out/'surface.json').read_text())
     if meta['test'] and 'public' in out.resolve().parts:raise ValueError('cannot publish diagnostic data')
     grids={key:Grid(work/(key+'-height.npz')) for key in meta['volumes']}
@@ -273,16 +273,21 @@ def generate(work,out,profiles=False,survey_work=None,registration=None):
     site['survey']['surface_sha256']=meta['glb_sha256']
     site['survey']['field_sha256']=meta.get('field_sha256')
     site['survey']['test']=meta['test']
+    details=[]
+    if node_detail:
+        if meta['test']:raise ValueError('cannot attach fine TSDF to a test field')
+        details=[('main',work)]
+        if survey_work is not None:details.append(('dec17',survey_work))
     if survey_work is not None or registration is not None:
         from road_survey import registered_epoch,enrich
         if survey_work is None or registration is None:raise ValueError('need both 4K survey and registration')
         if meta['test']:raise ValueError('do not combine tests with a real survey')
         other,record=registered_epoch(survey_work,registration)
         second=other.calibrate(json.loads((HERE/'control/site.json').read_text()))
-        enrich(site,terrain,other,second,record)
-    elif profiles:
+        enrich(site,terrain,other,second,record,details)
+    elif profiles or node_detail:
         from road_survey import enrich
-        enrich(site,terrain)
+        enrich(site,terrain,details=details)
     (out/'site.json').write_text(json.dumps(site,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     print(json.dumps({k:v for k,v in site['survey'].items() if k!='grids'},ensure_ascii=False,indent=2))
 
@@ -292,7 +297,8 @@ if __name__=='__main__':
     ap.add_argument('work',type=Path)
     ap.add_argument('out',type=Path)
     ap.add_argument('--profiles',action='store_true')
+    ap.add_argument('--node-detail',action='store_true',help='use audited local 10 cm TSDF measurements')
     ap.add_argument('--survey-work',type=Path)
     ap.add_argument('--registration',type=Path)
     a=ap.parse_args()
-    generate(a.work,a.out,a.profiles,a.survey_work,a.registration)
+    generate(a.work,a.out,a.profiles,a.survey_work,a.registration,a.node_detail)

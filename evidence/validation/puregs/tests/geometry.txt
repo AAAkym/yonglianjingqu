@@ -1,5 +1,9 @@
 test_centroid_and_second_moment (__main__.CompressionTest.test_centroid_and_second_moment) ... ok
-test_native_depth_confidence_and_colours_replay_bit_exactly (__main__.DepthCacheTest.test_native_depth_confidence_and_colours_replay_bit_exactly) ... ED cache 1 stored 1 reused
+test_escaped_local_document (__main__.CoverageReportTest.test_escaped_local_document) ... ok
+test_missing_distinct_from_zero_and_approach (__main__.CoverageReportTest.test_missing_distinct_from_zero_and_approach) ... ok
+test_refuses_prior_and_wrong_total (__main__.CoverageReportTest.test_refuses_prior_and_wrong_total) ... ok
+test_native_depth_confidence_and_colours_replay_bit_exactly (__main__.DepthCacheTest.test_native_depth_confidence_and_colours_replay_bit_exactly) ... {"outdoor": 2, "complete": 1, "missing": 1, "to_target": 103}
+ED cache 1 stored 1 reused
 ok
 test_bank_cannot_substitute_for_bridge (__main__.LocalTerrainTest.test_bank_cannot_substitute_for_bridge) ... ok
 test_crown_confidence_excludes_unknown_columns (__main__.LocalTerrainTest.test_crown_confidence_excludes_unknown_columns) ... ok
@@ -10,6 +14,10 @@ test_profile_does_not_bridge_gap (__main__.MetricTest.test_profile_does_not_brid
 test_ramp_and_no_synthetic_shadow (__main__.MetricTest.test_ramp_and_no_synthetic_shadow) ... ok
 test_sim3_reject_line (__main__.MetricTest.test_sim3_reject_line) ... ok
 test_sim3_robust_weighted_no_mirror (__main__.MetricTest.test_sim3_robust_weighted_no_mirror) ... ok
+test_consensus_requires_independent_camera_sets (__main__.StereoChecks.test_consensus_requires_independent_camera_sets) ... ok
+test_featureless_and_ambiguous_patches_rejected (__main__.StereoChecks.test_featureless_and_ambiguous_patches_rejected) ... ok
+test_plane_recovers_measured_rise_and_rejects_unseen_centre (__main__.StereoChecks.test_plane_recovers_measured_rise_and_rejects_unseen_centre) ... ok
+test_registered_camera_indices_not_reused (__main__.StereoChecks.test_registered_camera_indices_not_reused) ... ok
 test_deck_follows_measurement_not_endpoint_height (__main__.SupportTest.test_deck_follows_measurement_not_endpoint_height) ... ok
 test_deck_preserves_real_gap_and_side_rails (__main__.SupportTest.test_deck_preserves_real_gap_and_side_rails) ... ok
 test_deck_refuses_single_view (__main__.SupportTest.test_deck_refuses_single_view) ... ok
@@ -23,11 +31,12 @@ test_disjoint_memory_partitions_are_bit_identical (__main__.TSDFTest.test_disjoi
 test_file_backed_grid_is_bit_identical (__main__.TSDFTest.test_file_backed_grid_is_bit_identical) ... ok
 test_glb_contract (__main__.TSDFTest.test_glb_contract) ... ok
 test_green_roof_layer_is_not_walkable (__main__.TSDFTest.test_green_roof_layer_is_not_walkable) ... ok
+test_local_survey_preserves_original_tsdf_blocks (__main__.TSDFTest.test_local_survey_preserves_original_tsdf_blocks) ... ok
 test_low_alpha_rejected (__main__.TSDFTest.test_low_alpha_rejected) ... ok
-test_metric_elevation_and_orientation (__main__.TSDFTest.test_metric_elevation_and_orientation) ... .runtime/puregs/.venv/lib/python3.12/site-packages/skimage/measure/_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+test_metric_elevation_and_orientation (__main__.TSDFTest.test_metric_elevation_and_orientation) ... /mnt/work/AI/AI-Workspace/yonglianjingqu/.runtime/puregs/.venv/lib/python3.12/site-packages/skimage/measure/_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
 As an alternative, you can create a new view using np.reshape (with copy=False if needed).
   ar.shape = shape
-.runtime/puregs/.venv/lib/python3.12/site-packages/skimage/measure/_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+/mnt/work/AI/AI-Workspace/yonglianjingqu/.runtime/puregs/.venv/lib/python3.12/site-packages/skimage/measure/_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
 As an alternative, you can create a new view using np.reshape (with copy=False if needed).
   faces.shape = -1, 3
 ok
@@ -37,6 +46,6 @@ test_tilted_plane_not_ray_range (__main__.TSDFTest.test_tilted_plane_not_ray_ran
 test_unsupported_corners_cannot_form_triangles (__main__.TSDFTest.test_unsupported_corners_cannot_form_triangles) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 1.315s
+Ran 38 tests in 1.752s
 
 OK

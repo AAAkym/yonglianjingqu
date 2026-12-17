@@ -68,3 +68,19 @@ PROFILE_QUALITY=full PROFILE_SECONDS=12 PROFILE_MODES=full,route,workshop,skylin
 6. [joint_fit.py](joint_fit.py) 和 [street_audit.py](street_audit.py) 支持独立补拍复验。只有同一模型上完整 4K 画幅在 CUDA、WebGL 均达到门槛的街景机位才会列入可选列表。本次航拍版未嵌入私人补拍影像。
 
 从完整训练结果重算分发数据时，`run/trained` 须包含 `field.pt`、`field.json` 和 `park.npz`，采集工作区须保留基准原帧。运行 `bash pipeline_2026/puregs/reconstruct.sh run output`。在发布前以 `python3 pipeline_2026/puregs/publish.py --check output` 校验模型，再用上面的 Playwright 命令指向 `output` 复验。开发环境和影像缺失时只运行已交付资产的离线校验。
+
+## 按节点核验坡度与林冠
+
+[航拍版路网观测图](../../evidence/validation/puregs/calibrated-30k/roads/index.html) 可以下载后直接在浏览器中打开。将同目录的 [缺测点位清单](../../evidence/validation/puregs/calibrated-30k/roads/缺测点位.csv) 放在旁边，页面中的下载按钮即可离线使用。按桥名、节点编号或景点名称搜索，各点分别列出坡度来源、树冠投影和主场高程。零度坡、零覆盖与缺测分开记录。两个室内节点和只有接近段坡度的点不计入双项观测数。
+
+```bash
+out=.runtime/puregs/review
+python3 pipeline_2026/puregs/coverage_report.py web/public/vr/site.json "$out/roads"
+node web/scripts/coverage-pure.mjs web/public/vr/site.json "$out/roads" "$out/road-qa"
+```
+
+需要精细复测时，在融合阶段增加 `--nodes`，随后用 `node_detail.py <模型目录> prepare` 计算 10 厘米局部体积的地表，再用 `terrain.py <模型目录> <分发目录> --node-detail` 更新观测。对另一航次单独执行同样的标定、训练和融合后，`--survey-work` 与 `--registration` 可指定该航次的模型目录和公制配准记录。跨航次只补缺测属性，始终保留主场的碰撞高度。照片匹配与三角测量的独立复核不计入高斯深度观测。地图和清单不包含室外实景素材。
+
+联合训练可在 `joint_fit.py` 使用 `--clean-rays --full-lens --packed-adam`。原始传感器投影和图像像素尺寸保持不变，前向筛选后只分配入选高斯的梯度，持续保存完整的浮点参数和优化器状态。对应的 CUDA 数值一致性测试在 `test_training.py`。
+
+[CUDA 体素融合试验](tsdf_device.py) 与 [参考 CPU 实现](tsdf.cpp) 使用相同的投影、截断范围和逐视角计数。执行 `test_device.py` 可对照空深度、桥区和全园两种分辨率的小型数值样例。三项一致性测试通过，公开版的碰撞体仍使用 CPU 融合结果。补拍联合训练、整园 GPU 融合及其性能不计入本版验收。

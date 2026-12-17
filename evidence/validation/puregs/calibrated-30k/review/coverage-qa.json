@@ -1,0 +1,31 @@
+{
+  "field": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+  "outdoor": 129,
+  "complete": 64,
+  "missing": 65,
+  "errors": [],
+  "external": [],
+  "layouts": [
+    {
+      "width": 1220,
+      "height": 890,
+      "overflow": 0
+    },
+    {
+      "width": 820,
+      "height": 920,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "overflow": 0
+    }
+  ],
+  "passed": true
+}

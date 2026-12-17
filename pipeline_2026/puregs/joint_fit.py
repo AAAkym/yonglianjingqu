@@ -1,9 +1,9 @@
 """Finish the 24k flight field with high-resolution ground and UAV evidence.
 
 One field for every rendering camera. The December epoch can introduce new
-3D samples, but has a different season and exposure. Its observations update
-the added points, not the original trees. Original views see all points and
-may adjust all of them. All image crops refer to native sensor pixel grids.
+3D samples with a different season and exposure. New UAV images only update
+the added points. Full-sensor ground views may also constrain appearance,
+opacity and scale. Original views see all points and may adjust all of them.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +17,7 @@ import numpy as np
 import torch
 from torch import nn
 from field import atomic_torch,checkpoint,matrices,mip_filter,raster,effective,release
-from train import optimizers,ssim,frustum,observation
+from train import optimizers,ssim,frustum,observation,share_device
 from native4k import crop,camera_windows,pixels
 from quality import proposals,curriculum
 from depth_fit import DepthTracks,summarize
@@ -160,10 +160,14 @@ def merged(fields,filters):
     return {k:torch.cat([g[k].detach() for g in fields]) for k in fields[0]},torch.cat(filters)
 
 
-def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
+def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False,packed_adam=False,host_moments=False):
     cv2.setNumThreads(1)
     torch.set_num_threads(1)
     torch.manual_seed(22842)
+    if host_moments and not packed_adam:raise ValueError('host moments require packed Adam')
+    if packed_adam:
+        from packed_adam import collect,update,load,host_moments as stage_moments
+        load(torch.device('cuda',torch.cuda.current_device()))
     if full_lens:
         if not clean_rays:raise ValueError('full-lens training needs calibrated free rays')
         from window_raster import candidates,window_rgb
@@ -201,11 +205,18 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
         affine.load_state_dict(ck['affine'])
         for op,previous in zip(opts,ck['optim']):
             for k,o in op.items():o.load_state_dict(previous[k])
-        del ck
+        del ck,previous
+    host_bytes=0
+    if host_moments:
+        for k in ('sh','quats','scales','dc','opacities'):
+            host_bytes+=stage_moments(opts[0][k])
+        torch.cuda.empty_cache()
+        print('mapped FP32 moments MiB',round(host_bytes/2**20,1),flush=True)
     sampling=dict(sha256=identity,counts=np.bincount(order[:until],minlength=len(views)).tolist(),
         allocation=info,depth_sha256=depth.digest,prefix_steps=PREFIX,run_until=until,
         original_views=FLIGHT,plan_sha256=hashlib.sha256(np.array(order,dtype='<u2').tobytes()).hexdigest(),
-        native_crop_overlap=64,input_count=len(views),project_before_crop=full_lens)
+        native_crop_overlap=64,input_count=len(views),project_before_crop=full_lens,
+        compact_optimizer_gradients=packed_adam,mapped_fp32_moment_bytes=host_bytes)
     (folder/'sampling.json').write_text(json.dumps(sampling,indent=1)+'\n')
     print('joint flight and supplemental epoch',start,until,info,flush=True)
     street=[i for i,d in enumerate(views) if d.get('kind')=='street']
@@ -233,26 +244,30 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
             view=d;projection=K[i]
             indices=[frustum(g,V[i],d) for g in fields]
             indices=[idx if idx is not None else torch.arange(len(f),device='cuda') for idx,f in zip(indices,filters)]
-        visible={k:torch.cat([g[k].index_select(0,idx) for g,idx in zip(fields,indices)]) for k in fields[0]}
+        visible=collect(fields,indices) if packed_adam else {
+            k:torch.cat([g[k].index_select(0,idx) for g,idx in zip(fields,indices)]) for k in fields[0]}
         filt=torch.cat([g.index_select(0,idx) for g,idx in zip(filters,indices)])
         if window and full_lens:
             img,extra=window_rgb(visible,filt,d,V[i],K[i],exp[i],window)
             metric=[]
         else:
             img,extra,*metric=raster(visible,filt,view,V[i],projection,exp[i],train_depth=meter)
-        return img,extra,indices,metric,visible['scales']
+        return img,extra,indices,metric,visible
 
     @torch.no_grad()
     def audit(step):
         scores=[];ground=[];checks=[]
         random=[i for i in range(0,1500,63) if i not in key]
         for i in key+random:
-            image,_,_,metric,_=project(i,None,True)
+            if packed_adam:share_device(step,sum(map(len,filters)),host_bytes)
+            image,extra,indices,metric,visible=project(i,None,True)
+            del extra,indices,visible
             pixels0=data(i,None).cuda().float()/255
             scores.append(round(float(-10*torch.log10((image.clamp(0,1)-pixels0).square().mean())),4))
             checks.append(depth.validation(i,*metric))
             del image,pixels0,metric
         for i in street:
+            if packed_adam:share_device(step,sum(map(len,filters)),host_bytes)
             errors=[]
             for tile in sorted({w for n,w in zip(order,windows) if n==i}):
                 image=project(i,tile)[0].clamp(0,1)
@@ -269,7 +284,11 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
 
     @torch.no_grad()
     def save(step):
-        field,mip=merged(fields,filters)
+        if host_moments:
+            torch.cuda.synchronize()
+            field={k:torch.cat([g[k].detach().cpu() for g in fields]) for k in fields[0]}
+            mip=torch.cat([f.cpu() for f in filters])
+        else:field,mip=merged(fields,filters)
         atomic_torch(dict(field=field,mip=mip,steps=step,identity=identity,allocation=info,exposure=exp.detach(),
                           optim=[{k:o.state_dict() for k,o in op.items()} for op in opts],
                           affine=affine.state_dict()),folder/'resume.pt')
@@ -284,6 +303,7 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
             for j in range(ix,min(ix+3,until)):
                 if j not in jobs:jobs[j]=pool.submit(data,order[j],windows[j])
             step=ix+1
+            if packed_adam and ix%5==0:share_device(step,sum(map(len,filters)),host_bytes)
             i=order[ix]
             raw=jobs.pop(ix).result()
             target=raw.cuda(non_blocking=True).float()/255.
@@ -295,7 +315,8 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
             ground=full_lens and i in street
             for k,value in fields[0].items():
                 value.requires_grad_(primary or (ground and k not in ('means','quats')))
-            img,raster_info,ids,maps,scales=project(i,windows[ix],primary)
+            img,raster_info,ids,maps,visible=project(i,windows[ix],primary)
+            scales=visible['scales']
             delta=img-target
             mse=delta.square().mean()
             l1=delta.abs().mean()
@@ -311,8 +332,9 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
             for group,(op,index,rate) in enumerate(zip(opts,ids,RATES)):
                 if group or primary or ground:
                     in_group=(selected>=offset)&(selected<offset+len(index))
-                    mask=torch.zeros(len(filters[group]),device='cuda',dtype=torch.bool)
-                    mask[index[selected[in_group]-offset]]=True
+                    mask=torch.zeros(len(index) if packed_adam else len(filters[group]),device='cuda',dtype=torch.bool)
+                    local=selected[in_group]-offset
+                    mask[local if packed_adam else index[local]]=True
                     tfrac=(ix-PREFIX)/(TOTAL-PREFIX)
                     for k,o in op.items():
                         if group==0 and ground and k in ('means','quats'):continue
@@ -326,8 +348,12 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
                         if group==1 and primary:lr*=.87 if clean_rays else .64
                         if group==0 and i in key:lr*=1. if clean_rays else .8
                         o.param_groups[0]['lr']=lr
-                        o.step(mask);o.zero_grad(set_to_none=True)
-                    del mask,in_group
+                        if packed_adam:
+                            update(o,index,mask,visible[k].grad[offset:offset+len(index)])
+                        else:
+                            o.step(mask)
+                            o.zero_grad(set_to_none=True)
+                    del mask,in_group,local
                 offset+=len(index)
             affine.param_groups[0]['lr']=.00024 if primary else .0014
             affine.step()
@@ -335,7 +361,7 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
                 exp[:,:3].clamp_(-.38,.38);exp[:,3:].clamp_(-.12,.12)
                 stats+=torch.stack([loss.detach(),-10*torch.log10(mse.detach()),structure.detach()])
             steps+=1
-            del img,raster_info,ids,maps,scales,target,delta,mse,l1,structure,high,loss,penalty,selected,raw
+            del img,raster_info,ids,maps,scales,visible,target,delta,mse,l1,structure,high,loss,penalty,selected,raw
             if step%100==0 or step==start+1 or step==until:
                 numbers=(stats/steps).tolist()
                 entry=dict(step=step,loss=numbers[0],batch_db=numbers[1],ssim=numbers[2],
@@ -343,8 +369,9 @@ def main(work,root,source,until=TOTAL,clean_rays=False,full_lens=False):
                 print(entry,flush=True)
                 with (folder/'trace.jsonl').open('a') as file:file.write(json.dumps(entry,allow_nan=False)+'\n')
                 stats.zero_();t=time.monotonic();steps=0
-            if step%1000==0 or step==until:audit(step);save(step)
+            if step%1000==0 or step==until:save(step);audit(step)
     if until<TOTAL:return
+    if host_moments:torch.cuda.synchronize()
     del opts,op,affine,field,opt
     params,filters=merged(fields,filters)
     del fields
@@ -359,4 +386,6 @@ if __name__=='__main__':
     ap.add_argument('--until',type=int,default=TOTAL)
     ap.add_argument('--clean-rays',action='store_true',help='remove near-camera floaters before fitting')
     ap.add_argument('--full-lens',action='store_true',help='project on the original camera before cutting native windows')
+    ap.add_argument('--packed-adam',action='store_true',help='retain gradients only for frustum candidates')
+    ap.add_argument('--host-moments',action='store_true',help='use pinned memory for the largest FP32 moments')
     main(**vars(ap.parse_args()))

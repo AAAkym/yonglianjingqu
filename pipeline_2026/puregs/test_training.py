@@ -157,4 +157,42 @@ class GroundProjection(unittest.TestCase):
                 self.assertGreater(float(p.grad.abs().sum()),0.)
                 p.grad=None
 
+class CompactGradientsTest(unittest.TestCase):
+    @unittest.skipUnless(torch.cuda.is_available(),'CUDA required')
+    def test_mapped_moments_preserve_fp32_selective_adam(self):
+        self.compare(True)
+
+    def test_masked_gather_matches_full_precision_selective_adam(self):
+        self.compare(False)
+
+    def compare(self,mapped):
+        from gsplat.optimizers import SelectiveAdam
+        from packed_adam import collect,update,host_moments
+        rng=torch.Generator(device='cuda').manual_seed(38)
+        def create(p):
+            return SelectiveAdam([{'params':[p],'lr':.006}],eps=1.e-15,betas=(.9,.999))
+        for shape in [(117,), (275,3), (1120,4), (130,3,3)]:
+            p=torch.nn.Parameter(torch.randn(shape,generator=rng,device='cuda'))
+            compact=torch.nn.Parameter(p.detach().clone())
+            opt0,opt1=create(p),create(compact)
+            for i in range(5):
+                if mapped and i==1:
+                    self.assertEqual(host_moments(opt1),compact.numel()*8)
+                ids=torch.randperm(len(p),device='cuda',generator=rng)[:len(p)//2]
+                visible=torch.rand(len(ids),device='cuda',generator=rng)>.25
+                mask=torch.zeros(len(p),device='cuda',dtype=torch.bool)
+                mask[ids[visible]]=True
+                other=collect([{'x':compact}],[ids])['x']
+                other.square().sum().backward()
+                p.index_select(0,ids).square().sum().backward()
+                self.assertIsNone(compact.grad)
+                update(opt1,ids,visible,other.grad)
+                opt0.step(mask)
+                opt0.zero_grad(set_to_none=True)
+                torch.testing.assert_close(p,compact,rtol=1.e-6,atol=1.e-7)
+                torch.cuda.synchronize()
+                for k in ('exp_avg','exp_avg_sq'):
+                    torch.testing.assert_close(opt0.state[p][k],opt1.state[compact][k].to(p.device),
+                                               rtol=1.e-6,atol=1.e-7)
+
 if __name__=='__main__':unittest.main(verbosity=2)

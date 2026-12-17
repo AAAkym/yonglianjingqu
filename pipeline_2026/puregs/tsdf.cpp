@@ -38,6 +38,8 @@ struct Grid {
     size_t used=0, resident=0;
     bool failed=false;
     std::vector<Block*> regions;
+    int first_x=0, first_z=0, width=0, depth=0;
+    std::vector<uint8_t> roi;
     ~Grid(){for(auto p:regions)munmap(p,bytes);}
     Block& at(size_t n) {
         if(n<blocks.size())return blocks[n];
@@ -73,6 +75,10 @@ struct Grid {
         if (!(x>=bounds[0]&&x<=bounds[3]&&y>=bounds[1]&&y<=bounds[4]&&z>=bounds[2]&&z<=bounds[5])) return;
         int bx=int(std::floor(x/(side*size))),by=int(std::floor(y/(side*size))),bz=int(std::floor(z/(side*size)));
         if (bz<low_z || bz>=high_z) return;
+        if(!roi.empty()){
+            const int ix=bx-first_x,iz=bz-first_z;
+            if(ix<0||ix>=width||iz<0||iz>=depth||!roi[iz*width+ix])return;
+        }
         uint64_t key=(uint64_t(bx+1048576)<<42) | (uint64_t(by+1048576)<<21) | uint64_t(bz+1048576);
         auto it=lookup.try_emplace(key,nullptr);
         Block*& b=it.first->second;
@@ -94,6 +100,12 @@ Grid *create(float size,const float *bounds) {return new Grid(size,bounds);}
 void select_slab(Grid* g,int low_z,int high_z) {g->low_z=low_z;g->high_z=high_z;}
 void release_grid(Grid* g) {delete g;}
 size_t count_blocks(Grid* g) { return g->used; }
+int limit_region(Grid* g,const uint8_t* mask,int nx,int nz,int x,int z) {
+    if(!mask||g->used||nx<=0||nz<=0||nx>8192||nz>8192)return -1;
+    g->first_x=x;g->first_z=z;g->width=nx;g->depth=nz;
+    g->roi.assign(mask,mask+size_t(nx)*nz);
+    return 0;
+}
 int map_scratch(Grid* g,int fd, size_t ram_bytes) {
     if(g->used||g->fd>=0||fd<0||Grid::bytes%sysconf(_SC_PAGESIZE))return -1;
     g->fd=fd;

@@ -24,13 +24,13 @@ TARGET = 6100000
 INTERVAL = 200
 
 
-def share_device(step,count):
+def share_device(step,count,host_bytes=0):
     """Let a foreground VR viewer finish a temporary allocation.
 
     The optimiser is still at the previous complete step. Never discard
     rays or change image resolution based on the free device memory.
     """
-    budget=1350+count*400/1048576
+    budget=1350+(count*400-host_bytes)/1048576
     start=time.monotonic()
     for attempt in range(301):
         available=(torch.cuda.mem_get_info()[0]+torch.cuda.memory_reserved())/1048576

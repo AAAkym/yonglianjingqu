@@ -162,10 +162,11 @@ class TSDFTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def plane(self,height=.53,observations=3,alpha=1.,green=False,slope=0,slab=None,mapped=False,resident=0):
+    def plane(self,height=.53,observations=3,alpha=1.,green=False,slope=0,slab=None,mapped=False,resident=0,region=None):
         v=Volume(self.lib,.10,[-3.,height-.6,-2.4,3.,height+.6,2.4],slab=slab,
                  scratch=self.root if mapped else None,resident=resident)
         try:
+            if region is not None:v.restrict_xz(*region)
             w,h=160,108
             pose=np.eye(4,dtype='f')
             pose[:3,:3]=[[1,0,0],[0,0,1],[0,-1,0]]
@@ -199,6 +200,13 @@ class TSDFTest(unittest.TestCase):
         self.assertGreater(len(a),7)
         b=self.plane(slope=.11,green=True,mapped=True,resident=7*6160)
         self.assertEqual(a.tobytes(),b.tobytes())
+
+    def test_local_survey_preserves_original_tsdf_blocks(self):
+        a=self.plane(slope=.07,green=True)
+        b=self.plane(slope=.07,green=True,region=([[-.4,.3]],.87))
+        self.assertTrue(0<len(b)<len(a))
+        full={tuple(row['index']):row.tobytes() for row in a}
+        for row in b:self.assertEqual(full[tuple(row['index'])],row.tobytes())
 
     def test_disjoint_memory_partitions_are_bit_identical(self):
         a=self.plane(slope=.08)
@@ -301,6 +309,99 @@ class SurveyProfiles(unittest.TestCase):
         self.assertEqual(scene['survey']['slope_edges'],0)
         self.assertEqual(scene['nav_graph']['edges'][0]['observation']['heights_m'],[0.,None,None])
         with self.assertRaises(ValueError):enrich(scene,True,True,other,dict(field_sha256='A'))
+
+
+class StereoChecks(unittest.TestCase):
+    def test_featureless_and_ambiguous_patches_rejected(self):
+        from ground_evidence import peak,zncc
+        a=np.ones((48,48),dtype='f')*175
+        ok=np.ones(a.shape,dtype=bool)
+        self.assertTrue(np.all(zncc(a,ok,a,ok)==-1))
+        h=np.linspace(-.5,1.5,21)
+        cost=np.zeros((21,3))
+        cost[5]=.95
+        cost[17,0]=.93
+        cost[5,2]=.58
+        actual,_=peak(cost,h)
+        self.assertTrue(np.isnan(actual[0]) and np.isnan(actual[2]))
+        self.assertAlmostEqual(actual[1],0.)
+
+    def test_consensus_requires_independent_camera_sets(self):
+        from ground_evidence import agreement
+        levels=np.array([[1.,1.,np.nan],[1.08,3.,.6],[3.,2.,np.nan]])
+        h,n,_=agreement(levels,np.ones_like(levels)*.9)
+        self.assertAlmostEqual(h[0],1.04)
+        self.assertEqual(n[0],2)
+        self.assertTrue(np.isnan(h[1:]).all())
+
+    def test_registered_camera_indices_not_reused(self):
+        from ground_evidence import select
+        views=[]
+        for x in np.arange(-20,21,.875):
+            t=np.eye(4)
+            t[:3,:3]=[[1,0,0],[0,0,1],[0,-1,0]]
+            t[:3,3]=-t[:3,:3]@[x,65,0]
+            views.append(dict(center=[x,65,0],w2c=t.tolist(),fx=2733,
+                              height=2160,width=3840,radial=0.))
+        groups=select(views,[0,0,0])
+        self.assertGreaterEqual(len(groups),2)
+        self.assertEqual(len(np.unique(groups)),4*len(groups))
+
+    def test_plane_recovers_measured_rise_and_rejects_unseen_centre(self):
+        from ground_audit import fit_patch
+        x,z=np.mgrid[-1.4:1.41:.18,-1.4:1.41:.18].reshape(2,-1)
+        y=.65+.062*x-.021*z
+        y[::11]+=.6
+        xyz=np.column_stack((x,y,z))
+        fit=fit_patch(xyz,[0.,0.])
+        self.assertAlmostEqual(fit['height_m'],.65,delta=.01)
+        self.assertAlmostEqual(fit['gradient_xz'][0],.062,delta=.002)
+        self.assertIsNone(fit_patch(xyz,[0.,2.7],True))
+
+
+
+class CoverageReportTest(unittest.TestCase):
+    def sample(self):
+        return dict(nav_graph=dict(nodes=dict(
+            a=dict(kind='path',label='南岸',three=[1.,2.,3.],slope_deg=0.,canopy_ratio=0.,
+                   grade_observation=dict(slope_deg=0.,method='TSDF local plane'),
+                   canopy_observation=dict(fraction=0.)),
+            b=dict(kind='door',label='入口',three=[1.,2.,7.],approach_grade=dict(slope_deg=8.)),
+            c=dict(kind='indoor',label='室内',three=[1.,2.,8.])),
+            edges=[{'from':'a','to':'b'},{'from':'b','to':'a'},{'from':'b','to':'c'}]),pois=[],
+            survey=dict(field_sha256='a'*64,slope_and_canopy_nodes=1,slope_nodes=1,canopy_nodes=1))
+
+    def test_missing_distinct_from_zero_and_approach(self):
+        from coverage_report import inventory
+        data=inventory(self.sample())
+        self.assertEqual(data['links'],[('a','b',False)])
+        self.assertEqual(data['complete'],1)
+        self.assertEqual(data['indoor'],1)
+        self.assertEqual(data['rows'][0]['rank'],1)
+        self.assertEqual(data['rows'][0]['approach'],8.)
+        self.assertIsNone(data['rows'][0]['slope'])
+        self.assertEqual(data['rows'][1]['slope'],0.)
+        self.assertEqual(data['rows'][1]['canopy'],0.)
+
+    def test_refuses_prior_and_wrong_total(self):
+        from coverage_report import inventory
+        for patch in [dict(slope_deg=3.),dict(canopy_ratio=.7),dict(slope_deg=float('nan'))]:
+            site=self.sample()
+            site['nav_graph']['nodes']['b'].update(patch)
+            with self.assertRaises(ValueError):inventory(site)
+        site=self.sample()
+        site['survey']['slope_and_canopy_nodes']=2
+        with self.assertRaises(ValueError):inventory(site)
+
+    def test_escaped_local_document(self):
+        from coverage_report import write
+        site=self.sample()
+        site['nav_graph']['nodes']['b']['label']='=2+2</script>'
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            write(site,root)
+            self.assertNotIn('=2+2</script>',(root/'index.html').read_text())
+            self.assertIn("'=2+2",(root/'缺测点位.csv').read_text(encoding='utf-8-sig'))
 
 
 class CompressionTest(unittest.TestCase):

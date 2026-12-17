@@ -54,6 +54,29 @@ class Volume:
             lib.select_slab(self.handle,*map(int,slab))
         self.voxel=voxel
 
+    def restrict_xz(self,centres,radius):
+        # Restriction only controls block allocation. A selected block is
+        # integrated with the very same pixel rays, weights and TSDF sign.
+        centres=np.asarray(centres,dtype=float)
+        if (centres.ndim!=2 or centres.shape[1]!=2 or not len(centres) or
+                not np.isfinite(centres).all() or not 0<radius<100):
+            raise ValueError('invalid measurement region')
+        step=self.voxel*8
+        low=np.floor((centres.min(0)-radius)/step).astype(int)
+        high=np.ceil((centres.max(0)+radius)/step).astype(int)
+        dims=high-low+1
+        if min(dims)<1 or max(dims)>8192:raise ValueError('measurement region too large')
+        mask=np.zeros(tuple(dims[::-1]),dtype=np.uint8)
+        for c in centres:
+            x,z=np.floor((c-radius)/step).astype(int)-low
+            u,v=np.ceil((c+radius)/step).astype(int)-low
+            mask[z:v+1,x:u+1]=1
+        f=self.lib.limit_region
+        f.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_int,ct.c_int,ct.c_int]
+        f.restype=ct.c_int
+        if f(self.handle,mask.ctypes.data,*map(int,dims),*map(int,low)):
+            raise ValueError('cannot change measurement region after integration')
+
     def integrate(self, depth, alpha, rgb, pose, K, stride=4, minimum=.82):
         h,w=depth.shape
         assert alpha.shape==depth.shape and rgb.shape==(h,w,3) and pose.shape==(4,4)
@@ -118,7 +141,15 @@ def seal(root,name,meta):
     print(name,count,'blocks',path.stat().st_size,'bytes',flush=True)
 
 
-def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
+def node_volume(lib,control,scratch=None,voxel=.10):
+    nodes=json.loads(control.read_text())['nav_graph']['nodes']
+    coords=[n['three'][::2] for n in nodes.values() if n['kind']!='indoor']
+    volume=Volume(lib,voxel,[-276.,-1.3,-353.,306.,5.3,356.],scratch=scratch)
+    volume.restrict_xz(coords,6.5)
+    return volume
+
+
+def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0,nodes=False):
     import cv2
     import torch
     from field import checkpoint,matrices,raster,intrinsic
@@ -147,7 +178,9 @@ def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
     parts=[]
     # Each block belongs to exactly one slab. Join the raw measurements
     # before marching cubes so tile halos also cross the slab boundaries.
+    control=Path(__file__).with_name('control')/'site.json'
     definition=dict(identity=identity,interval=interval,voxel=voxel,slabs=slabs,min_views=minimum,
+        nodes_hash=hashlib.sha256(control.read_bytes()).hexdigest() if nodes else None,
         view_hash=hashlib.sha256((wd/'field.json').read_bytes()).hexdigest(),
         source_code=hashlib.sha256(b''.join(Path(__file__).with_name(name).read_bytes()
             for name in ('fuse.py','tsdf.cpp','field.py','train.py','ed_cache.py'))).hexdigest())
@@ -159,7 +192,8 @@ def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
         previous=json.loads(saved.read_text()) if saved.is_file() else {}
         if previous.get('recipe')==definition and raw.is_file():
             with raw.open('rb') as f:ok=hashlib.file_digest(f,'sha256').hexdigest()==previous['digest']
-            if ok and (number or (base/'bridges.json').is_file()):
+            if ok and (number or ((base/'bridges.json').is_file() and
+                    (not nodes or (base/'nodes.json').is_file()))):
                 parts.append(previous)
                 print('reuse',tag,flush=True)
                 continue
@@ -171,8 +205,9 @@ def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
         main=Volume(lib,voxel,slab=(lo,hi),scratch=scratch,resident=budget-bridges)
         close=Volume(lib,.09,[-150.,-2.2,-200.,-43.,7.8,-111.],
                      scratch=scratch,resident=bridges) if not number else None
+        detailed=node_volume(lib,control,scratch) if nodes and not number else None
         print(tag,'block range',lo,hi,flush=True)
-        samples=render_views(wd,params,mip,exp,views,V,K,ids,main,close,cache)
+        samples=render_views(wd,params,mip,exp,views,V,K,ids,main,close,cache,detailed)
         if cache:cache.flush()
         meta=dict(source='gsplat RGB+ED',field_sha256=identity,step=data['steps'],gaussians=data['gaussians'],
                   pixel_depth='camera_z_m',alpha_min=.82,views=samples)
@@ -183,6 +218,9 @@ def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
         if close is not None:
             if len(close) and not pilot:pack(close,root,'bridges',3,meta)
             else:close.close()
+        if detailed is not None:
+            if not pilot:pack(detailed,root,'nodes',3,dict(meta,site_sha256=definition['nodes_hash']))
+            else:detailed.close()
         with raw.open('rb') as f:checksum=hashlib.file_digest(f,'sha256').hexdigest()
         part=dict(metadata=meta,blocks=count,allocated=allocated,recipe=definition,digest=checksum,name=tag)
         tmp=saved.with_suffix('.tmp')
@@ -209,7 +247,7 @@ def fuse(root,interval,voxel,pilot=False,slabs=1,mapped=False,resident_mib=0):
     if cache:cache.release()
 
 
-def render_views(wd,params,mip,exp,views,V,K,ids,main,close,cache=None):
+def render_views(wd,params,mip,exp,views,V,K,ids,main,close,cache=None,detailed=None,main_stride=5):
     import torch
     from field import raster,intrinsic
     from train import frustum
@@ -243,10 +281,11 @@ def render_views(wd,params,mip,exp,views,V,K,ids,main,close,cache=None):
             if j+1<len(ids):future=producer.submit(pixels,ids[j+1])
             pose=np.asarray(view['w2c'],dtype='f')
             cameras=(depth,alpha,rgb,pose,intrinsic(view))
-            n=main.integrate(*cameras,stride=5)
+            n=main.integrate(*cameras,stride=main_stride)
             h=close.integrate(*cameras,stride=3) if close is not None else 0
             samples.append(dict(name=view['name'],grid_blocks=n,bridge_blocks=h,
                                 coverage=float((alpha>=.82).mean())))
+            if detailed is not None:samples[-1]['node_blocks']=detailed.integrate(*cameras,stride=3)
             if close is not None and (view['benchmark'] or view['time'] is None):
                 # Lossless metric depth and confidence for audit; never use RGB to fill a hole.
                 np.savez_compressed(dest/(Path(view['name']).stem+'.npz'),depth_m=depth,alpha=alpha.astype('f2'))
@@ -269,5 +308,6 @@ if __name__=='__main__':
     p.add_argument('--slabs',type=int,default=1)
     p.add_argument('--mapped',action='store_true',help='single-pass file-backed sparse grid on local NVMe')
     p.add_argument('--resident-mib',type=int,default=0,help='RAM for leading blocks before spilling to NVMe')
+    p.add_argument('--nodes',action='store_true',help='also measure 10 cm TSDF volumes around road nodes')
     a=p.parse_args()
-    fuse(a.root.resolve(),a.interval,a.voxel,a.pilot,a.slabs,a.mapped,a.resident_mib)
+    fuse(a.root.resolve(),a.interval,a.voxel,a.pilot,a.slabs,a.mapped,a.resident_mib,a.nodes)
