@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>永联农耕园 · 同机位实景对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#183d35;font:15px/1.7 "Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:2400px;margin:auto;padding:clamp(16px,3vw,68px)}header,nav,.pair,.bar{display:flex;gap:12px;align-items:center;justify-content:space-between}header{margin-bottom:22px;flex-wrap:wrap}h1{font:600 clamp(24px,2.35vw,42px)/1.4 "Noto Serif CJK SC",serif;letter-spacing:.07em;margin:6px 0}header p{margin:0;font-size:13px}small{color:#5e766c}button,a{color:inherit;font:inherit}button{border:1px solid #25463e38;background:transparent;padding:8px 15px;border-radius:20px;cursor:pointer;white-space:nowrap}button.on,button:hover{background:#154c40;color:#fff}nav{justify-content:flex-start;overflow:auto;margin:22px 0 26px}nav button{border-radius:10px;padding:9px 13px;letter-spacing:.02em}.pair{gap:12px;align-items:flex-start}figure{flex:1;min-width:0;margin:0}figcaption{display:flex;align-items:baseline;justify-content:space-between;padding:0 1px 9px;font-size:16px;font-weight:550}figcaption small{font-size:12px;font-weight:400}.view{overflow:auto;aspect-ratio:4/3;position:relative;scrollbar-width:thin;background:#e1e8e3;border-radius:5px;overscroll-behavior:contain}img{width:100%;height:auto;display:block}.native .view{aspect-ratio:auto;height:min(69vh,1500px);cursor:grab}.native img{max-width:none;width:2000px;height:1500px;user-select:none}.bar{display:flex;flex-wrap:wrap;margin:14px 0;font-size:13px}.bar span{color:#4c625b}footer{margin-top:25px;border-top:1px solid #163e3627;padding:13px 0;font-size:13px;color:#5b7169}strong{color:#b56933}.switch{display:flex;gap:7px}@media(max-width:740px){.pair{gap:5px}figcaption{flex-direction:column;font-size:13px;line-height:1.6}figcaption small{font-size:10px}.native .view{height:54vh}header p{font-size:11px}button{font-size:13px}}
+</style>
+<main>
+<header><div><small>永联农耕园　 /　同机位实景对照</small><h1 id="title"></h1><p>2000 × 1500 原生像素　·　__COUNT__ 个有效高斯　·　30,000 步</p></div>
+<div class="switch"><button class="on" id="fit">完整画面</button><button id="native">1:1 同步查看</button></div></header>
+<nav aria-label="航拍机位"></nav>
+<div class="pair">
+<figure><figcaption>实拍航片<small>原始 JPG</small></figcaption><div class="view"><img width="2000" height="1500" alt="实拍原图" draggable="false"></div></figure>
+<figure><figcaption>浏览器实机渲染<small>WebGL2 · 全精度 3DGS</small></figcaption><div class="view"><img width="2000" height="1500" alt="高斯渲染" draggable="false"></div></figure>
+</div>
+<div class="bar"><b id="score"></b><span id="tip">点击 1:1 后，可拖动任一侧同步检查细节。</span><a href="scores.json">查看全部 16 个机位数据</a></div>
+<footer>对照取自训练机位。以原片全幅 RGB 计算 PSNR，未裁切、遮罩或局部修图。航拍未覆盖的区域、近地漫游与背面可能低于本机位画质。<br>渲染设备　__GPU__</footer>
+</main>
+<script>
+const items=__PHOTOS__
+const $=q=>document.querySelector(q),both=[...document.querySelectorAll('.view')]
+function open(i){
+ const a=items[i]
+ $('#title').textContent=String(i+1).padStart(2,'0')+'　'+a.title
+ $('#score').textContent='全幅 PSNR　浏览器 '+a.db.toFixed(2)+' dB　·　CUDA '+a.gpu.toFixed(2)+' dB'
+ both.forEach((node,k)=>{node.firstElementChild.src=k?a.right:a.left})
+ document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('on',j===i))
+ centre()
+}
+function centre(){for(const el of both)el.scrollTo((el.scrollWidth-el.clientWidth)/2,(el.scrollHeight-el.clientHeight)/2)}
+function mode(b){
+ document.body.classList.toggle('native',b)
+ $('#native').classList.toggle('on',b);$('#fit').classList.toggle('on',!b)
+ centre()
+}
+$('#fit').onclick=()=>mode(false);$('#native').onclick=()=>mode(true)
+items.forEach((a,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+'　'+a.title;b.onclick=()=>open(i);$('nav').append(b)})
+both.forEach((v,i)=>{
+ const other=both[1-i]
+ v.onscroll=()=>{if(Math.abs(v.scrollLeft-other.scrollLeft)>.5)other.scrollLeft=v.scrollLeft;if(Math.abs(v.scrollTop-other.scrollTop)>.5)other.scrollTop=v.scrollTop}
+ let drag
+ v.onpointerdown=e=>{if(e.pointerType!=='mouse')return;v.setPointerCapture(e.pointerId);drag=[e.clientX+v.scrollLeft,e.clientY+v.scrollTop]}
+ v.onpointermove=e=>{if(drag)v.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
+ v.onlostpointercapture=()=>drag=null
+})
+open(0)
+</script></html>

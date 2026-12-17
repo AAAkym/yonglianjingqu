@@ -11,3 +11,10 @@
 *.webp binary
 *.splat binary
 *.ply binary
+*.gsz binary
+*.bvh binary
+*.wasm binary
+*.dem.gz binary
+web/public/vr/guide.js -diff linguist-generated=true
+web/public/vr/sort-worker.js -diff linguist-generated=true
+web/public/vr/volume-worker.js -diff linguist-generated=true

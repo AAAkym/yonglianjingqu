@@ -1,0 +1,14 @@
+# Tested with Python 3.12 in .runtime/puregs/.venv.
+# Use the torch build matching the host CUDA toolkit. Blender uses its own Python.
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0
+pycolmap==4.2.1
+scikit-image==0.26.0
+torch==2.14.1
+gsplat==1.5.3
+ninja==1.13.2
+transformers==4.57.6
+safetensors==0.8.0
+plyfile==1.1.5
