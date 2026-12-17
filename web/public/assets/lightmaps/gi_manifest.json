@@ -1,0 +1,104 @@
+{
+  "zones": {
+    "ColabGI_north_sports": {
+      "title": "北门游客中心与永联文体馆",
+      "file": "ColabGI_north_sports_4k.webp",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "three_center_xz": [
+        -2.7,
+        -259.2
+      ],
+      "ortho_span_m": 151.2,
+      "three_bounds_xz": [
+        -78.3,
+        72.9,
+        -334.8,
+        -183.6
+      ],
+      "bake_sec": 99.96
+    },
+    "ColabGI_bridge_cow": {
+      "title": "牛岛风车与白拱桥木栈桥区",
+      "file": "ColabGI_bridge_cow_4k.webp",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "three_center_xz": [
+        -102.6,
+        -167.4
+      ],
+      "ortho_span_m": 118.8,
+      "three_bounds_xz": [
+        -162.0,
+        -43.2,
+        -226.8,
+        -108.0
+      ],
+      "bake_sec": 96.26
+    },
+    "ColabGI_ferris_plaza": {
+      "title": "摩天轮空间桁架与游乐广场",
+      "file": "ColabGI_ferris_plaza_4k.webp",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "three_center_xz": [
+        -178.2,
+        -275.4
+      ],
+      "ortho_span_m": 183.6,
+      "three_bounds_xz": [
+        -270.0,
+        -86.4,
+        -367.2,
+        -183.6
+      ],
+      "bake_sec": 101.02
+    },
+    "ColabGI_workshop_street": {
+      "title": "东南临水作坊街与步入式非遗工坊",
+      "file": "ColabGI_workshop_street_4k.webp",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "three_center_xz": [
+        113.4,
+        -0.0
+      ],
+      "ortho_span_m": 189.0,
+      "three_bounds_xz": [
+        18.9,
+        207.9,
+        -94.5,
+        94.5
+      ],
+      "bake_sec": 98.9
+    },
+    "ColabGI_yonglian_town": {
+      "title": "永联小镇全景与金手指广场",
+      "file": "ColabGI_yonglian_town_4k.webp",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "three_center_xz": [
+        -599.994,
+        -299.997
+      ],
+      "ortho_span_m": 640.008,
+      "three_bounds_xz": [
+        -919.998,
+        -279.99,
+        -620.001,
+        20.007
+      ],
+      "bake_sec": 104.69
+    }
+  }
+}
