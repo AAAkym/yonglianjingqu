@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b27">
+  <title>永联农耕园 · 实景漫游</title>
+  <link rel="stylesheet" href="/vr/style.css">
+  <link rel="preload" href="/vr/stream.json" as="fetch" crossorigin>
+  <link rel="preload" href="/vr/site.json" as="fetch" crossorigin>
+  <link rel="preload" href="/vr/cameras.json" as="fetch" crossorigin>
+</head>
+<body>
+  <main id="stage" aria-label="实景漫游">
+    <canvas id="scene" tabindex="0" aria-label="永联农耕园实拍高斯三维场景，拖动环顾，滚轮拉近，WASD 移动"></canvas>
+    <div id="vignette"></div>
+    <div id="pins" aria-label="实景景点标注"></div>
+    <div id="hud">
+      <header class="topbar">
+        <button class="brand" data-act="home" aria-label="返回永联农耕园全景">
+          <svg class="seal" viewBox="0 0 42 48" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="40" height="46" rx="11" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 20Q15 19 21 10Q27 19 35 20M10 23H32M16 23V29M26 23V29M5 33Q21 25 37 33M7 38Q21 30 35 38M21 34V42M13 35L10 41M29 35L32 41" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1"/>
+            <circle cx="31" cy="11" r="2.9" fill="currentColor"/>
+          </svg>
+          <span><strong>永联农耕园</strong><small>苏州江南农耕文化园</small></span>
+        </button>
+        <div class="topActions">
+          <button class="engine-switch" data-act="switch3D" title="携带当前研学路线/位置切换至 3D 精模 1.65 m 高清步行"><span data-icon="walk"></span><span>1.65m 精模步行</span></button>
+          <div class="modes glass" role="group" aria-label="使用模式">
+            <button data-act="guest" aria-pressed="true">游客导览</button>
+            <button data-act="ops" aria-pressed="false">运营调度</button>
+          </div>
+          <button class="circle glass" data-act="xr" data-icon="xr" aria-label="进入立体 VR" title="WebXR 立体漫游"></button>
+          <button class="circle glass" data-act="full" data-icon="full" aria-label="全屏" title="切换全屏"></button>
+          <button class="circle glass" data-act="info" data-icon="info" aria-label="操作与数据说明" title="操作与数据说明"></button>
+        </div>
+      </header>
+      <div id="flags">
+        <span id="simulation" hidden>演示模拟态</span>
+        <span id="condition" hidden></span>
+      </div>
+      <div id="postcard">
+        <div class="folio"><span id="pageIndex">01</span><span class="rule"></span><span id="pageCount">08</span><span id="pageSection">水岸漫游</span></div>
+        <h1 id="viewTitle">牛岛与白拱桥</h1>
+        <div class="arrows">
+          <button class="circle glass" data-act="prev" data-icon="prev" aria-label="上个机位"></button>
+          <button class="circle glass" data-act="next" data-icon="next" aria-label="下个机位"></button>
+          <button data-act="tour" class="quiet" id="tour">自动巡览</button>
+        </div>
+      </div>
+      <div class="side">
+        <button data-act="home" id="compass" class="glass" aria-label="回到开场机位" title="回到开场机位">
+          <svg viewBox="0 0 48 48" width="48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-dasharray="1 4.5" opacity=".62"/>
+            <g id="needle"><path d="M24 10L30 28L24 25L18 28Z" fill="#f4b56b"/><path d="M24 38L30 28L24 25L18 28Z" fill="#fff"/></g>
+          </svg><span>北</span>
+        </button>
+        <div class="tools glass">
+          <button data-act="in" data-icon="plus" aria-label="拉近"></button>
+          <button data-act="out" data-icon="minus" aria-label="拉远"></button>
+          <button data-act="pins" data-icon="pin" aria-label="显示或隐藏地标" aria-pressed="true"></button>
+        </div>
+        <button data-act="lift" class="walk glass"><span data-icon="walk"></span><span id="liftText">落地</span></button>
+      </div>
+      <nav class="dock glass" aria-label="导览工具" id="dock">
+        <button data-act="search"><span data-icon="search"></span>找景点</button>
+        <button data-act="yanxue"><span data-icon="route"></span>研学路线</button>
+        <button data-act="plan"><span data-icon="spark"></span>AI 规划</button>
+        <button data-act="comfort"><span data-icon="leaf"></span>平坡林荫</button>
+        <button data-act="workshops"><span data-icon="house"></span>非遗工坊</button>
+        <button data-act="views"><span data-icon="aperture"></span>航拍机位</button>
+      </nav>
+      <div id="stamp"><span id="source">实拍重建 · 3DGS</span><span id="altitude"></span></div>
+      <div id="navstrip" class="glass" hidden></div>
+      <aside id="panel" aria-label="导览详情" hidden></aside>
+      <div id="interior" hidden>
+        <div class="room-name"><small>非遗工坊 · 烘焙室内复原</small><strong id="workshopTitle"></strong></div>
+        <div class="room-actions">
+          <button class="glass" data-act="bill">体验价目</button>
+          <button class="paper" data-act="exit"><span data-icon="door"></span>出门回街口</button>
+        </div>
+        <div id="stations" class="glass" role="group" aria-label="工艺看点"></div>
+      </div>
+      <div id="joystick" hidden>
+        <button data-key="forward" data-icon="up" aria-label="前进"></button>
+        <button data-key="left" data-icon="prev" aria-label="向左"></button>
+        <button data-key="back" data-icon="down" aria-label="后退"></button>
+        <button data-key="right" data-icon="next" aria-label="向右"></button>
+      </div>
+      <div id="snack" role="status" aria-live="polite" hidden></div>
+      <button id="restore" class="circle glass" data-act="hud" data-icon="eye" hidden aria-label="显示工具"></button>
+    </div>
+    <div id="loading">
+      <svg viewBox="0 0 210 64" fill="none" aria-hidden="true">
+        <path d="M1 45Q30 43 49 38C86 28 77 11 105 11C134 11 123 28 161 38Q180 43 209 45M68 44C85 43 83 21 105 21S125 43 142 44M20 53H92M116 53H190M69 60H138" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="153" cy="13" r="9" fill="#e9ae73"/>
+      </svg>
+      <h2>永联农耕园</h2>
+      <p id="progress">正在开启实景漫游</p>
+      <div class="loadbar"></div>
+      <button data-act="reload" id="retry" hidden>重新载入</button>
+    </div>
+    <div id="busy" class="glass" hidden></div>
+    <div id="veil"></div>
+  </main>
+  <script type="module" src="/vr/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "test": false,
+  "source": "gsplat RGB+ED",
+  "units": "m",
+  "volumes": {
+    "bridges": {
+      "sha256": "af209d9330f77e749a7340355cf0503cef51efd98a59f5ae4b259718573b74d1",
+      "cameras": 1506,
+      "steps": 30000,
+      "gaussians": 7796909,
+      "min_views": 3,
+      "triangles_raw": 1510928,
+      "triangles": 216481,
+      "removed_overlap": 0,
+      "removed_fragments": 44013,
+      "max_meshopt_error_m": 0.05129107087850571,
+      "shape": [
+        992,
+        1200
+      ],
+      "voxel_m": 0.09,
+      "origin_voxel": [
+        -1672,
+        -2224
+      ],
+      "observed_ground_cells": 805628,
+      "observed_top_cells": 984246,
+      "vegetation_cells": 107464
+    },
+    "park": {
+      "sha256": "bea4ed629d8bb732bd7330529676de0387d631110cd311360642fb94d388a03b",
+      "cameras": 1506,
+      "steps": 30000,
+      "gaussians": 7796909,
+      "min_views": 3,
+      "triangles_raw": 31409734,
+      "triangles": 2862340,
+      "removed_overlap": 89342,
+      "removed_fragments": 1292347,
+      "max_meshopt_error_m": 0.1967998743057251,
+      "shape": [
+        2960,
+        2432
+      ],
+      "voxel_m": 0.24,
+      "origin_voxel": [
+        -1152,
+        -1472
+      ],
+      "observed_ground_cells": 1564995,
+      "observed_top_cells": 3568022,
+      "vegetation_cells": 559867
+    }
+  },
+  "filter": "sqrt support weighted 3-voxel TSDF, unchanged support mask, locked tile seams",
+  "field_sha256": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+  "deck_filter": [
+    {
+      "id": "BR_01_WHITE_ARCH",
+      "width_m": 3.82,
+      "voxel_m": 0.09,
+      "candidate_cells": 8227,
+      "direct_observations": 7873,
+      "supported_cells": 8216,
+      "direct_fit_cells": 7863,
+      "max_distance_to_observation_m": 0.4847,
+      "median_change_m": 0.183,
+      "triangles": 21920,
+      "discarded_conflicting_faces": 9725
+    },
+    {
+      "id": "BR_02_TIMBER_SLUICE",
+      "width_m": 4.0,
+      "voxel_m": 0.09,
+      "candidate_cells": 11675,
+      "direct_observations": 11007,
+      "supported_cells": 11674,
+      "direct_fit_cells": 11006,
+      "max_distance_to_observation_m": 0.2846,
+      "median_change_m": 0.0927,
+      "triangles": 28316,
+      "discarded_conflicting_faces": 11352
+    }
+  ],
+  "vertices": 2410092,
+  "triangles": 3107980,
+  "glb_bytes": 66217620,
+  "glb_sha256": "0deb00da2f3e8b3142432e6960859511e13c58b38e27296c8a7a899962e1a372"
+}

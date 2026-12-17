@@ -1,0 +1,61 @@
+import {withBrowser} from './playwright-pure.mjs'
+import {resolve} from 'node:path'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const dest=resolve(process.argv[3]||'.runtime/puregs/smoke')
+const dataDir=process.argv[2]?resolve(process.argv[2]):null
+await mkdir(dest,{recursive:true})
+await withBrowser(async({page,url,errors,external})=>{
+  page.setDefaultTimeout(100000)
+  if(process.env.SOFTWARE_GL==='1'){
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.setViewportSize({width:1072,height:624})
+  }
+  await page.goto(url+'?check=1')
+  await page.waitForFunction(()=>window.pure?.ready||document.getElementById('loading').classList.contains('fail'))
+  const state=await page.evaluate(()=>({ready:pure.ready,stats:pure.world.field?.stats,errors:document.getElementById('progress').textContent,
+      gpu:pure.world.gpu,view:pure.world.spec?.steps,labels:[...document.querySelectorAll('#pins button:not([hidden])')].map(b=>b.textContent)}))
+  console.log('loaded',JSON.stringify(state))
+  assert.ok(state.ready)
+  if(process.env.SOFTWARE_GL==='1')await page.evaluate(()=>{pure.world.quality='overview'})
+  const click=act=>page.locator('button[data-act="'+act+'"]:visible').first().click()
+  const shot=async name=>{
+    await page.waitForFunction(()=>!window.pure.world.tween)
+    await page.screenshot({path:resolve(dest,name+'.png'),animations:'disabled'})
+    console.log(name,await page.evaluate(()=>[pure.active,pure.world.mode,pure.world.field.stats.draw]))
+  }
+  await page.waitForFunction(()=>pure.world.field.stats.ready&&pure.world.field.stats.complete&&pure.world.frameCount>6)
+  await shot('open')
+  await click('plan');await click('solve')
+  await page.waitForFunction(()=>pure.active==='result')
+  await shot('plan')
+  await click('cancel')
+  await click('comfort')
+  await shot('comfort')
+  await click('cancel')
+  await click('ops')
+  await click('congest')
+  await shot('ops')
+  await click('guest')
+  await click('workshops')
+  await click('offer')
+  await click('navigate')
+  await shot('workshop')
+  await click('enter')
+  await page.waitForFunction(()=>!pure.world.busy)
+  console.log('entry',await page.evaluate(()=>[pure.world.room?.id,pure.world.room?.baked,document.getElementById('snack').textContent]))
+  assert.equal(await page.evaluate(()=>pure.world.room?.id),'S01')
+  await shot('S01')
+  await click('exit')
+  await page.waitForFunction(()=>!pure.world.busy)
+  await click('workshops')
+  await page.locator('#panel button[data-id=S02]').click()
+  await click('enter')
+  await page.waitForFunction(()=>!pure.world.busy)
+  assert.equal(await page.evaluate(()=>pure.world.room?.id),'S02')
+  await shot('S02')
+  await click('exit')
+  await page.waitForFunction(()=>!pure.world.busy)
+  console.log('errors',errors,'external',external)
+  assert.equal(errors.length+external.length,0)
+},{dataDir})
