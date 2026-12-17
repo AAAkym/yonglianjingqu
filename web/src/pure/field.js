@@ -1,5 +1,5 @@
 import {
-  Color, DataArrayTexture, DynamicDrawUsage, Float32BufferAttribute, GLSL3,
+  Color, Data3DTexture, DataArrayTexture, DynamicDrawUsage, Float32BufferAttribute, GLSL3,
   BufferGeometry, WebGLRenderTarget, HalfFloatType, NearestFilter,
   InstancedBufferAttribute, InstancedBufferGeometry, IntType, Matrix4, Mesh,
   RawShaderMaterial, RGBAIntegerFormat, Scene, SRGBColorSpace, UnsignedIntType,
@@ -142,6 +142,27 @@ export function cameraData(c,height,quality){
           tx:(1+Math.abs(p[8]))/p[0],ty:(1+Math.abs(p[9]))/p[5],focal:p[5]*height*.5,quality,near:.12}
 }
 
+// Each record occupies three RGBA32UI texels. Upload the intersecting
+// rectangular spans directly from a transferred tile. Keeping a second
+// 12,014,368-record atlas on the CPU would cost another 550 MiB.
+function uploadTile(renderer,atlas,records,offset){
+  const slice=new Data3DTexture(),target=new Vector3()
+  let first=0
+  const count=records.length/12
+  while(first<count){
+    const i=offset+first,x=i&511,y=(i>>>9)&127,z=i>>>16
+    const left=count-first
+    let w=1,h=1,d=1
+    if(x||left<512)w=Math.min(left,512-x)
+    else if(y||left<65536){w=512;h=Math.min(128-y,left>>>9)}
+    else{w=512;h=128;d=left>>>16}
+    const end=first+w*h*d
+    slice.image={data:records.subarray(first*12,end*12),width:w*3,height:h,depth:d}
+    renderer.copyTextureToTexture(slice,atlas,null,target.set(x*3,y,z))
+    first=end
+  }
+}
+
 export class Field {
   constructor(renderer,spec,base,onError) {
     if(spec.version!==2 || spec.bytes!==48 || spec.source!=='gsplat')throw Error('不支持的高斯格式')
@@ -152,11 +173,12 @@ export class Field {
     this.renderer=renderer
     this.scene=new Scene()
     this.error=onError
-    const bytes=new Uint32Array(depth*65536*12)
-    const atlas=this.atlas=new DataArrayTexture(bytes,1536,128,depth)
+    const atlas=this.atlas=new DataArrayTexture(null,1536,128,depth)
     atlas.type=UnsignedIntType
     atlas.format=RGBAIntegerFormat
     atlas.internalFormat='RGBA32UI'
+    atlas.source.dataReady=false
+    atlas.needsUpdate=true
     const geo=this.geo=new InstancedBufferGeometry()
     geo.setAttribute('position',new Float32BufferAttribute([-1,-1,0, 1,-1,0, -1,1,0, 1,1,0],3))
     geo.setIndex([0,1,2,2,1,3])
@@ -188,10 +210,7 @@ export class Field {
     this.worker.onerror=(e)=>onError(e.message||'高斯排序失败')
     this.worker.onmessage=({data})=>{
       if(data.type==='records'){
-        bytes.set(data.data,data.offset*12)
-        const end=data.offset+data.data.length/12
-        for(let i=data.offset>>>16;i<Math.ceil(end/65536);i++)atlas.addLayerUpdate(i)
-        atlas.needsUpdate=true
+        uploadTile(renderer,atlas,data.data,data.offset)
         this.stats.received=data.received
       }else if(data.type==='sorted'){
         // Defer buffer upload until an actual draw. Several input events may
@@ -213,9 +232,11 @@ export class Field {
   setCorridor(points=[],active=false){
     this.uniforms.corridorMode.value=active?1:0
     this.corridorCount=points.length>>>1
-    this.worker.postMessage({type:'corridor',points})
+    this.corridor={points,active}
+    if(!this.disposed)this.worker.postMessage({type:'corridor',points})
   }
   update(camera,quality='auto',force=false){
+    if(this.spec.overviewOnly)quality='overview'
     const view=cameraData(camera,this.renderer.domElement.height,quality), p=this.previous
     if(!force && p && p.quality===quality && p.tx===view.tx && p.ty===view.ty && p.focal===view.focal &&
       view.pos.every((a,i)=>Math.abs(a-p.pos[i])<.075) &&
@@ -254,10 +275,17 @@ export class Field {
     }
   }
   dispose(){
+    if(this.disposed)return
+    this.disposed=true
+    this.worker.onmessage=null
+    this.worker.onerror=null
     this.worker.terminate()
+    this.pending=null
     this.hdr?.dispose()
     this.atlas.dispose()
     this.geo.dispose()
+    this.geo.deleteAttribute('splatId')
+    this.order=null
     this.mesh.material.dispose()
   }
 }

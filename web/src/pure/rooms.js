@@ -53,7 +53,8 @@ function paperScreen(space,width,depth){
 const slugs={S01:'tofu',S02:'wine'}
 
 export class Workshops {
-  constructor(base,park){
+  constructor(base,park,lite=false){
+    this.lite=lite
     this.base=base+'rooms/'
     this.park=park
     this.rooms=new Map()
@@ -61,18 +62,54 @@ export class Workshops {
     this.probes=new Map()
     this.maps=new T.TextureLoader()
   }
-  async library(){
-    if(!this.loading)this.loading=(async()=>{
-      const workers=Math.min(10,Math.max(4,Math.floor((globalThis.navigator?.hardwareConcurrency||8)/2)))
-      const draco=new DRACOLoader().setDecoderPath('/draco/').setWorkerLimit(workers)
-      draco.preload()
-      try {
-        const [meta,gltf]=await Promise.all([fetch(this.base+'rooms.json').then(r=>r.json()),
-          new GLTFLoader().setDRACOLoader(draco).loadAsync(this.base+'workshops.glb')])
-        return {meta,scene:gltf.scene}
-      }finally{draco.dispose()}
-    })().catch(e=>{this.loading=null;throw e})
-    return this.loading
+  async library(id){
+    const draco=new DRACOLoader().setDecoderPath('/draco/').setWorkerLimit(1)
+    draco.preload()
+    try{
+      // Both workshops share the same file. Filter before loading resources so
+      // that Three never decodes geometry or materials for the other building.
+      const loader=new GLTFLoader().setDRACOLoader(draco).register(parser=>({
+        name:'ActiveWorkshop',
+        beforeRoot:()=>{
+          const doc=parser.json
+          for(const scene of doc.scenes){
+            scene.nodes=scene.nodes.filter(i=>doc.nodes[i].name?.startsWith(id+'_'))
+          }
+          parser.textureLoader.setOptions?.({
+            premultiplyAlpha:'none',resizeWidth:this.lite?512:1024,resizeQuality:'high'
+          })
+        }
+      }))
+      const [meta,gltf]=await Promise.all([
+        fetch(this.base+'rooms.json').then(r=>r.json()),
+        loader.loadAsync(this.base+'workshops.glb')
+      ])
+      return {meta,scene:gltf.scene}
+    }finally{draco.dispose()}
+  }
+  dispose(){
+    for(const task of this.rooms.values())task.then(room=>{
+      const textures=new Set(),materials=new Set(),geometry=new Set()
+      room.scene.traverse(obj=>{
+        if(!obj.isMesh)return
+        geometry.add(obj.geometry)
+        if(obj.isInstancedMesh)obj.dispose()
+        for(const material of [].concat(obj.material))materials.add(material)
+      })
+      for(const geo of geometry)geo.dispose()
+      for(const mat of materials){
+        for(const val of Object.values(mat))if(val?.isTexture)textures.add(val)
+        mat.dispose()
+      }
+      for(const tex of textures)tex.dispose()
+      for(const image of new Set([...textures].map(tex=>tex.image)))image?.close?.()
+      room.bvh.geometry.dispose()
+      room.scene.clear()
+    },()=>{})
+    for(const task of this.probes.values())task.then(probe=>probe.dispose(),()=>{})
+    this.rooms.clear()
+    this.textures.clear()
+    this.probes.clear()
   }
   probe(slug){
     if(!this.probes.has(slug))this.probes.set(slug,new HDRLoader().loadAsync(this.base+'probe_'+slug+'_workshop.hdr').catch(e=>{
@@ -84,7 +121,7 @@ export class Workshops {
     if(!this.textures.has(name)){
       const load=typeof createImageBitmap==='function'
         ? fetch(this.base+name).then(r=>{if(!r.ok)throw Error('Room texture '+name);return r.blob()})
-            .then(b=>createImageBitmap(b,{colorSpaceConversion:'none'}))
+            .then(b=>createImageBitmap(b,{colorSpaceConversion:'none',resizeWidth:this.lite?1024:2048,resizeQuality:'high'}))
             .then(bmp=>{const map=new T.Texture(bmp);map.needsUpdate=true;return map})
         : this.maps.loadAsync(this.base+name)
       this.textures.set(name,load.then(map=>{
@@ -102,13 +139,9 @@ export class Workshops {
   }
   async load(id){
     const slug=slugs[id]
-    // Prefetch probe and baked UV2 lightmaps in parallel with workshops.glb Draco decode.
+    // Bake data is loaded only once the decoder has released its WASM heap.
+    const {meta,scene:catalog}=await this.library(id)
     const probeP=slug?this.probe(slug):null
-    if(slug){
-      for(const f of ['lm_'+slug+'_indoor.webp','ao_'+slug+'_indoor.webp','lm_workshop_courtyards.webp','ao_workshop_courtyards.webp'])
-        this.texture(f).catch(()=>{})
-    }
-    const {meta,scene:catalog}=await this.library()
     const record=meta.rooms[id]
     const scene=new T.Scene(),space=new T.Group(),root=new T.Group()
     scene.add(space)
@@ -116,9 +149,7 @@ export class Workshops {
     const q=new T.Quaternion().fromArray(record.rotation)
     root.quaternion.copy(q).invert()
     root.position.fromArray(record.center).negate().applyQuaternion(root.quaternion)
-    // The immutable library contains only S01 and S02 objects. Only one of the
-    // rooms may be present in the scene used to render the current frame.
-    for(const child of catalog.children)if(child.name.startsWith(id+'_'))root.add(child.clone())
+    root.add(...catalog.children)
     const leaves=[],materials=new Map(),jobs=[]
     let baked=0
     root.traverse(obj=>{

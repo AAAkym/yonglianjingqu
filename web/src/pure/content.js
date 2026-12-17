@@ -73,12 +73,6 @@ export function planner(park,start,here,text,config){
   '<textarea id="wish" rows="3" maxlength="320" placeholder="告诉我你想怎么玩">'+esc(text)+'</textarea>'+
   group(['亲子 150 元','长者平坡','豆腐 DIY'].map((x,i)=>chip('example',x,i)))+
   fine('未说明已购票时计入大门票。年龄不能代替身高，优惠资格未明时按全票预留。')+
-  section('可选 · 联网偏好排序',
-   fine('默认离线。填写后会向指定接口发送需求和公开景点名录，密钥仅保留在当前页面。')+
-   '<label>兼容接口地址<input id="endpoint" autocomplete="off" placeholder="https://…" value="'+esc(config.endpoint)+'"></label>'+
-   '<label>模型名称<input id="model" autocomplete="off" value="'+esc(config.model)+'"></label>'+
-   '<label>访问密钥<input type="password" autocomplete="off" id="secret"></label>'+
-   htmlButton('offline','恢复离线','','link'))+
   fine('参考 2024–2026 年票务资料。'+fareLegend+'。')
 }
 export function planResult(park,r,track){

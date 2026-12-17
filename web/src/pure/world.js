@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Field} from './field.js'
+import {exitAtlas} from './sort.mjs'
 import {Collider} from './physics.mjs'
 import {Workshops} from './rooms.js'
 import {Layers} from './overlays.js'
@@ -44,7 +45,9 @@ export class World {
     this.cursor=new T.Vector2()
     this.ray=new T.Raycaster()
     this.mode='air'
-    this.quality='auto'
+    const level=new URLSearchParams(location.search).get('quality')
+    this.lite=level==='lite'||(!level&&(innerWidth<700||/SwiftShader|llvmpipe/i.test(this.gpu)))
+    this.quality=this.lite?'overview':level==='full'?'full':'auto'
     this.route=null
     this.nav=null
     this.room=null
@@ -68,6 +71,25 @@ export class World {
     this.controls()
   }
   emit(event,...args){return (this.events[event]??idle)(...args)}
+  createField(spec){
+    // The v2 bundle begins with one contiguous, complete overview stream.
+    const data=this.lite?{...spec,total:spec.count[0],gaussians:spec.count[0],overviewOnly:true}:spec
+    return new Field(this.renderer,data,this.base,e=>this.emit('error',e))
+  }
+  async resumeOutside(){
+    this.staticFrame=false
+    if(this.field.disposed){
+      const {corridor}=this.field
+      this.afterWorkshop=!this.lite
+      this.field=this.createField(this.lite?this.spec:exitAtlas(this.spec,this.camera.position.toArray()))
+      if(corridor)this.field.setCorridor(corridor.points,corridor.active)
+    }
+    this.field.expose(this.exp)
+    this.field.update(this.camera,this.quality,true)
+    // Keep the door transition over the blank canvas until the first tile is visible.
+    const start=performance.now()
+    while(!this.field.stats.draw&&at(start)<4500&&!this.field.disposed)await nextPaint()
+  }
   async init(){
     this.emit('stage','读取相机与导览图')
     const fetchJson=async name=>{
@@ -82,7 +104,7 @@ export class World {
     const fieldStart=streamP.then(({data:spec})=>{
       if(!spec.test&&(spec.steps!==30000||spec.gaussians<4000000||spec.gaussians>8000000))throw Error('训练验收未完成')
       if(spec.test&&new URLSearchParams(location.search).get('check')!=='1')throw Error('测试数据不能用于正式导览')
-      earlyField=new Field(this.renderer,spec,this.base,e=>this.emit('error',e))
+      earlyField=this.createField(spec)
       return spec
     })
     const colliderStart=siteP.then(({data:site,headers})=>{
@@ -108,7 +130,7 @@ export class World {
     this.envelope=new Envelope(views)
     this.street=verifiedStreet(site,spec,this.envelope)
     this.field=earlyField
-    this.workshops=new Workshops(this.base,this.park)
+    this.workshops=new Workshops(this.base,this.park,this.lite)
     this.place(this.envelope.poses[this.home])
     this.emit('stage','解码实拍高斯')
     this.renderer.setAnimationLoop(t=>this.frame(t))
@@ -386,7 +408,7 @@ export class World {
     })
     window.addEventListener('blur',()=>{this.keys.clear();this.velocity.setScalar(0)})
     window.addEventListener('keydown',e=>{
-      if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return
+      if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return
       if(!keyMap[e.code]||this.busy)return
       e.preventDefault()
       this.key(keyMap[e.code],true)
@@ -537,7 +559,12 @@ export class World {
       const outside=anchor?(atDoor?original:cameraCrop(anchor,this.camera.aspect)):
         landing?groundPose(landing,direction(landing,goal)):
         this.envelope.focus(goal,69)
-      const [room]=await Promise.all([this.workshops.get(id),atDoor||this.fly(outside,1810,4)])
+      if(!atDoor)await this.fly(outside,1810,4)
+      // Leave the last outdoor frame on the canvas while decoding the room.
+      // Release both the sort worker and its GPU atlas before starting Draco.
+      this.field.dispose()
+      this.renderer.renderLists.dispose()
+      const room=await this.workshops.get(id)
       if(this.park.status(id)!=='开放')throw Error('工坊已暂停接待')
       this.returnPoint={outside,foot:landing,anchor,mode:anchor?'street':landing?'walk':'air'}
       this.foot=landing
@@ -562,7 +589,9 @@ export class World {
       this.room=null
       this.mode=originalMode
       this.foot=originalFoot
+      this.workshops.dispose()
       this.place(original)
+      await this.resumeOutside()
       this.emit('veil',false)
       this.emit('notice','无法进入工坊 · '+e.message)
       this.emit('room',null)
@@ -597,11 +626,20 @@ export class World {
       this.emit('veil',true)
       await this.emit('fade')
       this.room=null
+      this.workshops.dispose()
+      this.renderer.renderLists.dispose()
+      // Let the room disposal promises release their textures, then present a
+      // cleared frame behind the curtain before allocating the outdoor atlas.
+      await Promise.resolve()
+      this.renderer.clear()
+      this.renderer.getContext().flush()
+      await nextPaint()
+      await nextPaint()
       this.foot=foot
       this.mode=mode
       this.anchor=anchor
       this.place(anchor?cameraCrop(anchor,this.camera.aspect,outside):outside)
-      this.field.update(this.camera,this.quality,true)
+      await this.resumeOutside()
       this.emit('room',null)
       await nextPaint()
       this.emit('veil',false)
@@ -646,7 +684,7 @@ export class World {
     return this.xrCam
   }
   frame(t){
-    if(!this.field||this.muted)return
+    if(!this.field||this.muted||(!this.room&&this.field.disposed))return
     const dt=clamp((t-this.lastFrame)*.001,0,.065)
     if(this.lastFrame&&t>this.lastFrame)this.frames.push(t-this.lastFrame)
     this.lastFrame=t
@@ -676,7 +714,7 @@ export class World {
         !cam.projectionMatrix.equals(this.previousProjection)
       if(drew){
         this.field.draw(cam)
-        this.layers?.render(this.renderer,cam,t*.001)
+        this.layers?.render(this.renderer,cam,t*.001,this.mode==='air'&&!xr.isPresenting)
         this.previousWorld.copy(cam.matrixWorld)
         this.previousProjection.copy(cam.projectionMatrix)
       }
@@ -704,6 +742,7 @@ export class World {
   dispose(){
     this.renderer.setAnimationLoop(null)
     this.field?.dispose()
+    this.workshops?.dispose()
     this.renderer.dispose()
   }
 }

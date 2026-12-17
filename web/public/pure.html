@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102b27">
-  <title>永联农耕园 · 实景漫游</title>
+  <title>永联农耕园 · 实景导览</title>
   <link rel="stylesheet" href="/vr/style.css">
+  <link rel="stylesheet" href="/vr/visitor.css">
   <link rel="preload" href="/vr/stream.json" as="fetch" crossorigin>
   <link rel="preload" href="/vr/site.json" as="fetch" crossorigin>
   <link rel="preload" href="/vr/cameras.json" as="fetch" crossorigin>
@@ -26,7 +27,7 @@
           <span><strong>永联农耕园</strong><small>苏州江南农耕文化园</small></span>
         </button>
         <div class="topActions">
-          <button class="engine-switch" data-act="switch3D" title="携带当前研学路线/位置切换至 3D 精模 1.65 m 高清步行"><span data-icon="walk"></span><span>1.65m 精模步行</span></button>
+          <button class="engine-switch" data-act="myGuide"><span data-icon="route"></span><span>我的路线</span><b id="bagSize"></b></button>
           <div class="modes glass" role="group" aria-label="使用模式">
             <button data-act="guest" aria-pressed="true">游客导览</button>
             <button data-act="ops" aria-pressed="false">运营调度</button>
@@ -65,12 +66,13 @@
       </div>
       <nav class="dock glass" aria-label="导览工具" id="dock">
         <button data-act="search"><span data-icon="search"></span>找景点</button>
-        <button data-act="yanxue"><span data-icon="route"></span>研学路线</button>
-        <button data-act="plan"><span data-icon="spark"></span>AI 规划</button>
-        <button data-act="comfort"><span data-icon="leaf"></span>平坡林荫</button>
-        <button data-act="workshops"><span data-icon="house"></span>非遗工坊</button>
+        <button data-act="shops"><span data-icon="house"></span>商户工坊</button>
+        <button data-act="custom"><span data-icon="route"></span>旅行推荐</button>
+        <button data-act="askPark"><span data-icon="voice"></span>AI 导游</button>
+        <button data-act="yanxue"><span data-icon="leaf"></span>研学路线</button>
         <button data-act="views"><span data-icon="aperture"></span>航拍机位</button>
       </nav>
+      <section id="story-player" hidden aria-label="随导游听览"></section>
       <div id="stamp"><span id="source">实拍重建 · 3DGS</span><span id="altitude"></span></div>
       <div id="navstrip" class="glass" hidden></div>
       <aside id="panel" aria-label="导览详情" hidden></aside>

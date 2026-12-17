@@ -1,3 +1,6 @@
+import {Visitor} from './visitor.js'
+import {merchants} from '../merchants.mjs'
+import {publicStop} from '../tour.mjs'
 import {World} from './world.js'
 import {Campaign,ARCH,TIMBER,INGRESS,DOORS,MARK,dispatchTeams,heat} from './park.mjs'
 import {icon,drawIcons} from './icons.js'
@@ -69,7 +72,7 @@ class Guide {
       stage:s=>{$('progress').textContent=s},
       data:(park,spec)=>{this.park=park;this.spec=spec;this.sync(false)},
       paint:()=>this.reveal(),
-      ready:()=>{this.reveal();this.bindPins();this.loadYanxueLibrary()},
+      ready:()=>{this.visitor=new Visitor(this);this.bindPins();this.loadYanxueLibrary();this.reveal()},
       notice:s=>this.notice(s),
       metrics:v=>this.metrics(v),
       labels:()=>this.labels(),
@@ -103,8 +106,17 @@ class Guide {
   reveal(){
     if(!this.world.live){$('progress').textContent='建立地表与碰撞索引';return}
     if(!this.world.firstDraw){$('progress').textContent='正在绘制首个实景机位';return}
+    if(!this.world.lite&&!this.world.field.stats.complete){
+      this.preparingAt??=performance.now()
+      if(performance.now()-this.preparingAt<2800){
+        $('progress').textContent='正在预载首个机位的实景细节'
+        clearTimeout(this.warmTimer)
+        this.warmTimer=setTimeout(()=>this.reveal(),100)
+        return
+      }
+    }
     if(!$('loading').classList.contains('fail'))$('loading').classList.add('done')
-    this.ready=true
+    if(!this.ready&&this.visitor){this.ready=true;this.visitor.init()}
   }
   bind(){
     document.addEventListener('click',e=>{
@@ -114,7 +126,10 @@ class Guide {
       this.act(act,id,target).catch(error=>{console.error(error.message);this.notice(error.message)})
     })
     document.addEventListener('keydown',e=>{
+      if(e.key==='Escape')this.visitor?.talk.stop()
       if(e.key==='Escape'){
+        if(this.visitor?.sequence){this.visitor.stop();return}
+        this.visitor?.audio.pause()
         if(body.classList.contains('clean'))this.clean()
         else if(this.active)this.close()
         else if(this.world.room)this.world.exit()
@@ -172,7 +187,10 @@ class Guide {
     const el=$('panel')
     const old=el.querySelector('.scroller')?.scrollTop??0
     const changed=key!==this.active
+    if(changed&&this.active==='askPark')this.visitor?.talk.stop()
+    if(changed)$('snack').hidden=true
     this.active=key
+    if(this.visitor)this.visitor.reframe()
     el.innerHTML='<header class="split"><div><div class="eyebrow '+(this.ops?'sim':'')+'">'+esc(kicker)+'</div><h2>'+esc(title)+'</h2></div>'+
       btn('close',icon('close'),'','close','aria-label="关闭面板"')+'</header><div class="scroller">'+html+'</div><footer>'+footer+'</footer>'
     el.hidden=false
@@ -183,15 +201,17 @@ class Guide {
     this.layoutPins=true
   }
   close(){
+    if(this.active==='askPark')this.visitor?.talk.stop()
     this.active=''
     $('panel').hidden=true
     $('panel').replaceChildren()
+    this.visitor?.reframe()
     flag('panel',false)
     for(const b of $('dock').querySelectorAll('button'))b.setAttribute('aria-pressed','false')
     this.layoutPins=true
   }
   search(){
-    this.panel('search','找景点','园内索引 · '+this.park.data.pois.length+' 处',
+    this.panel('search','找景点','园内索引 · '+this.park.data.pois.filter(p=>p.is_public).length+' 处',
       '<input id="poiSearch" type="search" placeholder="输入名称、编号或区域" aria-label="搜索景点">'+
       group(['全部','作坊区','游乐区','萌宠','餐厅'].map(t=>chip('filter',t,t==='全部'?'':t)))+
       '<div id="matches"></div>')
@@ -206,6 +226,7 @@ class Guide {
     $('matches').innerHTML=fine('找到 '+list.length+' 处'+(this.ops?'':'开放参观点 · 不含园务区域'))+list.map(p=>poiRow(this.park,p)).join('')
   }
   detail(id,move=true,fromOffer=false){
+    if(!this.ops&&this.visitor&&publicStop(this.park,id)&&!fromOffer)return this.visitor.detail(id,move)
     const w=this.world,p=this.park.pois[id]
     if(!p||w.room||w.busy)return
     if(this.ops){this.facilityView(id);return}
@@ -249,9 +270,10 @@ class Guide {
   }
   setRoute(route,source,frame=true){
     const w=this.world
+    if(this.visitor&&!['visitor','visitorLeg'].includes(source))this.visitor.trip=null
     this.routing=source
     const track=w.setRoute(route)
-    if(source==='yanxue'&&route?.nodes?.length){
+    if(['yanxue','visitor','visitorLeg'].includes(source)&&route?.nodes?.length){
       const pts=[]
       let last=null
       for(const id of route.nodes){
@@ -290,7 +312,7 @@ class Guide {
   }
   planner(){
     const here=this.world.foot?this.world.nearest():null
-    this.panel('plan','今天怎么玩','AI 路线规划',planner(this.park,this.start,here,this.request,this.config),
+    this.panel('plan','今天怎么玩','本地预算估算',planner(this.park,this.start,here,this.request,this.config),
       action('solve',icon('spark')+'规划游园路线'))
   }
   foot(from){
@@ -300,7 +322,6 @@ class Guide {
     const text=$('wish')?.value.trim()??this.request
     if(!text){this.notice('请填写人数、预算或想去的景点');return}
     this.request=text
-    if($('endpoint'))this.config={endpoint:$('endpoint').value.trim(),model:$('model').value.trim(),key:$('secret').value||this.config.key||''}
     const waiting=$('panel').querySelector('[data-act="solve"]')
     if(waiting){waiting.disabled=true;waiting.textContent='正在核对路线与预算'}
     const revision=this.campaign.state.revision
@@ -310,7 +331,7 @@ class Guide {
     if(this.campaign.state.revision!==revision)return this.solve()
     this.plan=plan
     const track=this.setRoute(plan.route,'plan')
-    this.panel('result',plan.route?'你的游园路线':'需要调整条件','AI 规划 · 透明预算',planResult(this.park,plan,track),
+    this.panel('result',plan.route?'你的游园路线':'需要调整条件','预计开支 · 仅供参考',planResult(this.park,plan,track),
       plan.route?leadActions():action('plan','重新规划'))
   }
   comfort(i=1){
@@ -332,13 +353,33 @@ class Guide {
     this.start=n.route.nodes.at(-1)
     const id=n.route.stops.at(-1)
     this.navbar()
-    if(DOORS[id]&&this.park.status(id)==='开放')this.detail(id,false)
+    if(this.routing==='visitorLeg'&&this.visitor.trip)this.visitor.onArrival()
+    else if(publicStop(this.park,id)){
+      this.detail(id,false)
+      if(!this.ops&&this.visitor&&this.routing==='direct')this.visitor.listen(id,true)
+    }
     this.notice((n.kind==='walk'?'步行到达':'空中预览结束')+' · '+this.park.name(id))
   }
   navbar(){
     const el=$('navstrip'),n=this.world.nav
     el.hidden=!n||this.ops||this.world.room!=null
     if(el.hidden)return
+    if(this.routing==='visitor'||this.routing==='visitorLeg'){
+      const t=this.visitor.trip,i=this.visitor.station
+      if(t){
+        const preview=this.routing==='visitor'
+        const name=preview?'实景游程 · '+t.stops.length+' 站':(i+1)+' / '+t.stops.length+'　'+this.visitor.name(t.stops[i])
+        const time=!preview&&t.rows[i]?t.rows[i].arrive+'　':''
+        const state=this.visitor.preview?'预览本站':n.arrived?'本站已到达':n.active?(n.kind==='walk'?'第一视角':'低空领航'):n.paused?'已暂停':'领航就绪'
+        el.innerHTML='<div><b>'+esc(name)+'</b><small>'+esc(time+state+' · '+meters(Math.max(0,n.track.length-n.s)))+'</small>'+
+          '<progress value="'+n.s+'" max="'+Math.max(1,n.track.length)+'"></progress></div>'+
+          btn('trip',icon('route'),'','','aria-label="查看游程"')+
+          (preview?btn('startLeg','开始领航'):n.arrived||this.visitor.preview?btn('nextLeg',i+1<t.stops.length?'下一站':'完成'):
+            btn(n.active?'pause':'resume',n.active?'暂停':'继续')+btn('seeStop','看本站'))+
+          btn('cancel',icon('close'),'','','aria-label="结束导航"')
+        return
+      }
+    }
     const active=n.active
     const remaining=meters(Math.max(0,n.track.length-n.s))
     const title=n.arrived?'已抵达终点':active?n.kind==='walk'?'第一视角步行':'沿线低空浏览':n.paused?'手动接管':'路线已就绪'
@@ -409,7 +450,11 @@ class Guide {
     const active=w.nav?.active
     const kind=w.nav?.kind,speed=w.nav?.speed
     if(w.foot&&kind==='walk')this.start=w.nearest()
-    if(this.routing==='direct'){
+    if(this.routing==='visitor'||this.routing==='visitorLeg'){
+      const next=this.park.itinerary(r.start,r.stops,r.mode)
+      this.setRoute(next,this.routing,false)
+      if(!next){this.close();this.notice('沿途设施调整，请重新规划路线。');return}
+    }else if(this.routing==='direct'){
       this.ref=null
       this.navigate(this.destination,false)
     }else if(this.routing==='comfort')this.comfort(this.variant)
@@ -537,7 +582,9 @@ class Guide {
       section('票务与运营依据',fine('票价与免票口径参考园区资料 '+esc(f.audit_period)+'。'+esc(f.main_ticket.free_policy))+
        fine('客流与设施开关只用于演示模拟。真实运营状态待园方票务与物联网接口接入。'))+
       section('图形性能',fine(esc(this.world.gpu))+'<p id="perf"></p>'+
-       group([chip('quality','流式 LOD','auto',this.world.quality==='auto'),chip('quality','全精度','full',this.world.quality==='full')]))
+       group([chip('quality','轻量','lite',this.world.lite),chip('quality','按需加载','auto',this.world.quality==='auto'),chip('quality','全精度','full',this.world.quality==='full')]))+
+       group([chip('hud','隐藏界面'),chip('shops','逛店与手作'),chip('yanxue','研学路线'),chip('plan','估算游览开支')])+
+       fine(this.world.afterWorkshop?'离开工坊后，近处优先保留精细层，远处使用中等精度。点击按需加载可重载全园。':'轻量模式只加载航拍总览层。切换轻量模式会重新打开页面。')
     this.panel('info','实景漫游','关于与操作',control+facts,
        pair(action('xr',icon('xr')+'立体 VR','',true),action('hud',icon('eye')+'隐藏工具','',true)))
     this.metrics(this.world.metrics)
@@ -548,8 +595,8 @@ class Guide {
     $('pageCount').textContent=String(vistas.length).padStart(2,'0')
     $('viewTitle').textContent=name
     $('pageSection').textContent=spot
-    $('tour').innerHTML=this.ops?icon('chart')+'调度面板':this.touring?icon('pause')+'暂停巡览':icon('play')+'自动巡览'
-    $('source').textContent=this.ops?'模拟班级热力 · 演示模拟态':'实拍重建 · 3DGS'
+    $('tour').innerHTML=this.ops?icon('chart')+'调度面板':this.touring?icon('pause')+'暂停巡览':icon('aperture')+'自动巡览'
+    $('source').textContent=this.ops?'模拟班级热力 · 演示模拟态':'航拍实景'
   }
   stopTour(){
     clearTimeout(this.tourId)
@@ -559,6 +606,7 @@ class Guide {
     if(this.world.room||this.world.busy)return
     this.index=(i+vistas.length)%vistas.length
     this.selected=null
+    this.visitor.viewIndex=this.index
     this.postcard()
     return this.world.capture(vistas[this.index][0],ms)
   }
@@ -609,12 +657,12 @@ class Guide {
       el.type='button'
       el.dataset.act=park.bridges[item.id]?'bridge':'hit'
       el.dataset.id=item.id
-      const shop=!!DOORS[item.id]
+      const shop=merchants[item.id]
       el.className=shop?'shop':''
-      el.innerHTML=(shop?icon('house'):'')+'<span>'+esc(item.name)+'</span>'
+      el.innerHTML=(shop?'<em>'+shop.kind+'</em>':'')+'<span>'+esc(item.name)+'</span>'
       el.hidden=true
       $('pins').append(el)
-      this.marks.set(item.id,{...item,el,width:item.name.length*14+(shop?48:25)})
+      this.marks.set(item.id,{...item,el,width:item.name.length*14+(shop?70:32)})
     }
     this.layoutPins=true
   }
@@ -629,12 +677,18 @@ class Guide {
     const blocked=[]
     if(this.active)blocked.push($('panel').getBoundingClientRect())
     if(!$('navstrip').hidden)blocked.push($('navstrip').getBoundingClientRect())
-    const priority=this.ops?[ARCH,TIMBER,'S01','A04','W04']:this.active==='workshops'?['S01','S02','S09']:
-      [this.selected,...(w.route?.stops??[]),'A04',ARCH,'S01','F03',TIMBER,'W04','S02','P08','S09','F01','P15']
+    for(const name of ['postcard','dock','story-player','flags','stamp']){
+      const el=$(name)
+      if(el.offsetWidth)blocked.push(el.getBoundingClientRect())
+    }
+    const shops=Object.keys(merchants).filter(id=>this.visitor.filter==='全部'||merchants[id].kind===this.visitor.filter)
+    const priority=this.active==='shops'?shops:this.ops?[ARCH,TIMBER,'S01','A04','W04']:this.active==='workshops'?['S01','S02','S09']:
+      [this.selected,...(w.route?.stops??[]),'A04',ARCH,'S01','F03',TIMBER,'W04','S02','P08','S09','F01','P15',...Object.keys(merchants)]
     const candidates=[]
     const hard=new Set(priority)
     for(const item of this.marks.values()){
       const {id,p}=item
+      if(this.active==='shops'&&!shops.includes(id))continue
       const hit=w.projected([p[0],p[1]+(id==='A04'?14:this.park.bridges[id]?0:1.4),p[2]])
       if(!hit||hit.distance>495)continue
       if(!hard.has(id)&&hit.distance>(small?67:115))continue
@@ -655,10 +709,11 @@ class Guide {
       const load=stat?(this.before?stat.before:stat.after):null
       const label=stat?name+' · '+(stat.closed&&!this.before?'封闭':load+'人'):name
       if(el.lastElementChild.textContent!==label)el.lastElementChild.textContent=label
+      el.classList.toggle('focused',id===this.selected)
       el.classList.toggle('hot',!!stat&&(stat.closed||load>stat.threshold))
       el.style.transform='translate3d('+Math.round(hit.x)+'px,'+Math.round(hit.y-24)+'px,0) translate(-50%,-100%)'
       chosen.add(id);blocked.push(rect)
-      if(chosen.size>=(small?3:this.ops?5:4))break
+      if(chosen.size>=(small?3:this.active==='shops'?8:this.ops?5:6))break
     }
     for(const {id,el} of this.marks.values())el.hidden=!chosen.has(id)
   }
@@ -762,7 +817,7 @@ class Guide {
       '<h3>通行偏好</h3>'+modeChips+
       '<h3>分站研学时间轴（点击落地第一视角）</h3>'+stops+
       '<div class="pair" style="margin-top:12px">'+
-      action('yxOpen3D','在3D精模地图打开',r.id,true)+
+      action('yxOpen3D','按站点听讲解',r.id,true)+
       action('yxShare','复制直达链接',r.id,true)+'</div>'+
       (r.isCustom?action('yxDelete','删除此自定义路线',r.id,true):'')+
       action('yanxue','← 返回全部研学路线','',true)
@@ -852,14 +907,10 @@ class Guide {
   openIn3DMap(id){
     const r=this.getYanxueRoutes().find(x=>x.id===id)
     if(!r)return
-    const host=location.hostname||'127.0.0.1'
-    const u=new URL('http://'+host+':8765/')
-    if(r.isCustom)u.searchParams.set('yanxueData',encodeRouteForUrl(r))
-    else u.searchParams.set('yanxue',r.id)
-    u.searchParams.set('mode',this.style)
-    u.searchParams.set('fp','1')
-    window.open(u.href,'_blank','noopener')
-    this.notice('已在新标签打开 3D + 3DGS 地图同步漫游此路线')
+    const plan=buildStudyRoute(r,this.park,this.style,this.studyZones)
+    const ids=[...new Set((plan?.resolvedStops||[]).map(s=>s.targetId).filter(i=>publicStop(this.park,i)))]
+    if(!ids.length)return this.notice('当前路线暂时没有可讲解的公开点位。')
+    this.visitor.narrate(ids)
   }
   copyYanxueShareUrl(id){
     const r=this.getYanxueRoutes().find(x=>x.id===id)
@@ -880,6 +931,7 @@ class Guide {
     if(act==='reload')return location.reload()
     if(!this.ready||w.busy)return
     if(!['next','prev','tour'].includes(act))this.stopTour()
+    if(!this.ops&&this.visitor?.action(act,id))return
     if(act==='close'){this.close();return}
     if(act==='hud'){this.clean();return}
     if(act==='info'){this.info();return}
@@ -894,7 +946,11 @@ class Guide {
     if(act==='in'||act==='out'){w.interrupt();w.zoom(act==='in'?-.22:.22,0,0);return}
     if(act==='pins'){this.pins=!this.pins;$('pins').hidden=!this.pins;target.setAttribute('aria-pressed',String(this.pins));return}
     if(act==='lift'){if(this.ops)this.mode(false);await w.lift();return}
-    if(act==='quality'){w.quality=id;this.info();$('perf').parentElement.open=true;return}
+    if(act==='quality'){
+      if(w.lite!==(id==='lite')||(w.afterWorkshop&&id!=='lite')){
+        const url=new URL(location.href);url.searchParams.set('quality',id);location.assign(url);return
+      }
+      w.quality=w.lite?'overview':id;this.info();$('perf').parentElement.open=true;return}
     if(act==='prev'||act==='next'){this.stopTour();await this.go(this.index+(act==='prev'?-1:1));return}
     if(act==='capture'){this.close();await this.go(Number(id));return}
     if(act==='street'){
@@ -943,7 +999,12 @@ class Guide {
     if(act==='routeStyle'){this.style=id;this.navigate(this.destination);return}
     if(act==='lead'||act==='fast'||act==='resume'){this.lead(act==='fast'||(act==='resume'&&w.nav?.speed>2));return}
     if(act==='pause'){w.interrupt();return}
-    if(act==='cancel'){this.studyActive=null;this.setRoute(null,null,false);this.close();return}
+    if(act==='cancel'){
+      const reset=w.nav?.active||w.nav?.paused
+      this.studyActive=null;this.setRoute(null,null,false);this.close()
+      if(reset&&!this.ops)await this.go(this.index,850)
+      return
+    }
     if(act==='land'){this.close();await w.land(id);return}
     if(act==='enter'){
       this.close()

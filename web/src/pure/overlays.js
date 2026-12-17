@@ -50,7 +50,7 @@ function ribbon(track,colour,clock,group=0) {
       varying vec3 coord;
       void main() {
         float dist=distance(cameraPosition, position);
-        float halfWidth=clamp(.14+dist*.0027,.14,1.34);
+        float halfWidth=clamp(.18+dist*.0065,.18,3.0);
         vec3 p=position+lateral*(sideSign*halfWidth+lane*min(halfWidth,.29));
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
         coord=vec3(metres,sideSign,observed);
@@ -67,6 +67,7 @@ function ribbon(track,colour,clock,group=0) {
         float isSolid=step(.999,coord.z);
         float pulse=smoothstep(.0,.03,fract(s/2.6))*(1.-smoothstep(.57,.63,fract(s/2.6)));
         vec3 color=mix(tint,vec3(1.),peak*.76+.15*(1.-edge));
+        color=mix(color,vec3(.025,.18,.22),smoothstep(.36,.77,edge));
         gl_FragColor=vec4(color,a*mix(pulse*.84,.92,isSolid));
       }`,
   })
@@ -198,7 +199,7 @@ export class Layers {
     })
     this.begin=this.clock.value
   }
-  render(renderer,cam,t){
+  render(renderer,cam,t,aerial=false){
     this.clock.value=t
     if(!this.scene.children.length)return
     const simulatedMinutes=((t-this.begin)*.8)%40
@@ -211,7 +212,8 @@ export class Layers {
     }
     if(this.pin)this.pin.scale.setScalar(1+.22*Math.sin(t*3))
     renderer.clearDepth()
-    renderer.render(this.collider.depthScene,cam)
+    // In aerial views the itinerary is a map overlay. On foot surfaces occlude it.
+    if(!aerial||!this.track)renderer.render(this.collider.depthScene,cam)
     renderer.render(this.scene,cam)
   }
 }

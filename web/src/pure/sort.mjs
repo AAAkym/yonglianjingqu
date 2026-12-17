@@ -5,6 +5,23 @@ export function boxDistance(b, c) {
   return Math.hypot(Math.max(b[0]-x,x-b[3],0),Math.max(b[1]-y,y-b[4],0),Math.max(b[2]-z,z-b[5],0))
 }
 
+// A workshop transition can briefly retain the outgoing scene's GPU allocation.
+// Keep every medium tile available and reserve the highest level near the exit.
+// The original manifest and the per-tile data streams remain immutable.
+export function exitAtlas(spec,pos,limit=5800000){
+  const tiles=spec.tiles.map(t=>({...t,offset:t.offset.slice(),maxLod:1}))
+  const eye={pos}
+  let total=spec.count[0]+spec.count[1]
+  for(const t of [...tiles].sort((a,b)=>boxDistance(a.box,eye)-boxDistance(b.box,eye))){
+    if(total+t.count[2]>limit)continue
+    t.maxLod=2
+    t.offset[2]=total
+    total+=t.count[2]
+  }
+  const gaussians=tiles.reduce((n,t)=>n+Math.max(...t.count.slice(0,t.maxLod+1)),0)
+  return {...spec,total,gaussians,tiles}
+}
+
 export function corridorDistance(b, corridor) {
   if(!corridor?.length)return Infinity
   let best=Infinity

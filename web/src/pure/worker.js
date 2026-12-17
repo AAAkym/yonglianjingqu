@@ -69,13 +69,13 @@ function pump() {
   const queue=[], prefetch=[]
   let ready=true
   for(const tile of spec.tiles){
-    const level=ticket(tile,view)
+    const level=Math.min(tile.maxLod??2,ticket(tile,view))
     tile.demand=level
     if(level>0&&!tile.cache[level]&&!tile.cache[2]){
       ready=false
       if(!tile.fetching&&(failures.get(tile.id+'.'+level)??0)<3)
         queue.push({tile,level,distance:boxDistance(tile.box,camera)})
-    }else if(corridor?.length&&camera.quality!=='overview'&&level<2&&!tile.cache[2]&&!tile.fetching){
+    }else if(tile.maxLod!==1&&corridor?.length&&camera.quality!=='overview'&&level<2&&!tile.cache[2]&&!tile.fetching){
       const d=boxDistance(tile.box,camera)
       if(d<155&&corridorDistance(tile.box,corridor)<=24&&(failures.get(tile.id+'.2')??0)<3)
         prefetch.push({tile,level:2,distance:d})

@@ -40,3 +40,4 @@ Desktop.ini
 /evidence/validation/comparison_boards/M3_*/
 /web/node_modules/
 /web/.qa/
+*.protected
