@@ -1,0 +1,253 @@
+{
+  "tag": "M1",
+  "timestamp": "2026-12-16T19:29:11.313Z",
+  "perfResult": {
+    "measuredFps": 47.13,
+    "frames": 142,
+    "elapsed": 3.01,
+    "enginePerf": {
+      "fps": 57.6,
+      "frameMs": 16.9,
+      "frame": 1681,
+      "drawCalls": 1853,
+      "triangles": 7052328,
+      "textures": 134,
+      "geometries": 1684,
+      "errors": [],
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+      "width": 1920,
+      "height": 1080,
+      "webgl2": true,
+      "hdr": true,
+      "passes": [
+        "RenderPass",
+        "GTAOPass",
+        "UnrealBloomPass",
+        "SMAAPass",
+        "OutputPass"
+      ],
+      "aoScale": 0.5,
+      "models": [
+        "park_zones_foliage_skyline.glb",
+        "park_terrain_water_bridges.glb",
+        "park_landmarks_rides.glb",
+        "park_workshops_indoors.glb"
+      ],
+      "fallback": [],
+      "batched": 6676,
+      "giZones": 4,
+      "probes": [
+        "probe_tofu_workshop",
+        "probe_wine_workshop"
+      ]
+    }
+  },
+  "logicChecks": {
+    "viewContinuityDeltaM": null,
+    "bridgeCrownEyeY": null,
+    "aiPlan": {
+      "intent": {
+        "adults": 2,
+        "children": 1,
+        "free": false,
+        "ticketed": false,
+        "budget": 150,
+        "minutes": 180,
+        "mode": "stroller",
+        "shade": false,
+        "noRepeat": false,
+        "study": false,
+        "text": "两大一小带5岁孩子，预算150元以内，玩3小时，推婴儿车不想爬陡桥"
+      },
+      "conditional": true,
+      "stops": [],
+      "time": 0,
+      "costMin": 120,
+      "costMax": 180,
+      "gateMin": 120,
+      "gateMax": 180,
+      "warnings": [
+        "儿童身高未知，按全票预留，符合免票政策可减免。",
+        "仅在儿童符合免票条件时满足预算，以下为条件行程。"
+      ],
+      "route": null,
+      "items": [],
+      "solverMs": 1
+    },
+    "opsState": {
+      "ready": true,
+      "viewMode": "god",
+      "role": "B",
+      "position": [
+        -71.01,
+        3.829462845057791,
+        -151.2
+      ],
+      "eyeHeight": 1.65,
+      "yaw": 2.3024827608891125,
+      "pitch": -0.07,
+      "camera": {
+        "eye": [
+          -62.7533856,
+          39.57377301283601,
+          -119.39251199999997
+        ],
+        "look": [
+          -63.65461979012516,
+          39.174638786622936,
+          -119.22378498967043
+        ],
+        "fov": 56.71291200924324
+      },
+      "weather": "day",
+      "wetness": 4.202820702506485e-9,
+      "indoor": null,
+      "probeBlend": 8.379861609013895e-19,
+      "node": "BR_01_WHITE_ARCH_CROWN",
+      "autoWalking": false,
+      "transitioning": true,
+      "demo": 0,
+      "cleanUI": false,
+      "route": null,
+      "remainingMeters": null,
+      "reroutes": 0,
+      "closedBridges": [
+        "BR_01_WHITE_ARCH"
+      ],
+      "plan": {
+        "intent": {
+          "adults": 2,
+          "children": 1,
+          "free": false,
+          "ticketed": false,
+          "budget": 150,
+          "minutes": 180,
+          "mode": "stroller",
+          "shade": false,
+          "noRepeat": false,
+          "study": false,
+          "text": "两大一小带5岁孩子，预算150元以内，玩3小时，推婴儿车不想爬陡桥"
+        },
+        "conditional": true,
+        "stops": [],
+        "time": 0,
+        "costMin": 120,
+        "costMax": 180,
+        "gateMin": 120,
+        "gateMax": 180,
+        "warnings": [
+          "儿童身高未知，按全票预留，符合免票政策可减免。",
+          "仅在儿童符合免票条件时满足预算，以下为条件行程。"
+        ],
+        "route": null,
+        "items": [],
+        "solverMs": 1
+      },
+      "operations": [
+        {
+          "id": "BR_01_WHITE_ARCH",
+          "name": "牛岛白拱桥",
+          "archetype": "white_stone_arch",
+          "u1": 644,
+          "v1": 642,
+          "u2": 693,
+          "v2": 598,
+          "width_m": 5.2,
+          "rise_m": 3.38,
+          "has_steps": true,
+          "stroller_accessible": false,
+          "lifebuoys": false,
+          "capacity_warn": 65,
+          "desc": "单孔花岗岩白石拱桥，莲花望柱与浮雕栏板，拱顶视野极佳但两侧带石阶陡坡（最大坡度约21.5°），婴儿车建议改走北侧木栈桥平坡线。",
+          "span_m": 35.56,
+          "p1_bl": [
+            -84.24,
+            139.32,
+            0.45
+          ],
+          "p2_bl": [
+            -57.78,
+            163.08,
+            0.45
+          ],
+          "p1_three": [
+            -84.24,
+            0.45,
+            -139.32
+          ],
+          "p2_three": [
+            -57.78,
+            0.45,
+            -163.08
+          ],
+          "crown_y_m": 3.83,
+          "max_slope_deg": 26.3,
+          "before": 300,
+          "after": 0
+        },
+        {
+          "id": "BR_02_TIMBER_SLUICE",
+          "name": "摩天轮跨河木栈桥（水闸桥）",
+          "archetype": "dark_timber_sluice",
+          "u1": 517,
+          "v1": 549,
+          "u2": 570,
+          "v2": 501,
+          "width_m": 5.9,
+          "rise_m": 0.62,
+          "has_steps": false,
+          "stroller_accessible": true,
+          "lifebuoys": true,
+          "capacity_warn": 90,
+          "desc": "深棕防腐木平缓栈桥，下部设六排混凝土水闸桥墩，交叉木护栏两侧挂载标准橙色救生圈，全平坡无台阶，推车与长者无障碍通行。",
+          "span_m": 38.61,
+          "p1_bl": [
+            -152.82,
+            189.54,
+            0.45
+          ],
+          "p2_bl": [
+            -124.2,
+            215.46,
+            0.45
+          ],
+          "p1_three": [
+            -152.82,
+            0.45,
+            -189.54
+          ],
+          "p2_three": [
+            -124.2,
+            0.45,
+            -215.46
+          ],
+          "crown_y_m": 1.07,
+          "max_slope_deg": 3.9,
+          "before": 0,
+          "after": 300
+        }
+      ],
+      "funnel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "models": [
+        "park_zones_foliage_skyline.glb",
+        "park_terrain_water_bridges.glb",
+        "park_landmarks_rides.glb",
+        "park_workshops_indoors.glb"
+      ],
+      "fallback": []
+    }
+  },
+  "offlineCheck": {
+    "offlineSuccess": true,
+    "stopCount": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "passed": true
+}

@@ -1,0 +1,436 @@
+{
+  "tag": "M2",
+  "timestamp": "2026-12-17T01:40:04.629Z",
+  "passed": true,
+  "checks": {
+    "zeroConsoleErrors": true,
+    "zeroPageErrors": true,
+    "zeroExternalRequests": true,
+    "zeroFailedRequests": true,
+    "fpsAbove30Everywhere": true,
+    "zeroBadNodes": true,
+    "zeroBlockedEdges": true,
+    "zeroUnguardedBridges": true,
+    "viewContinuityExact": true,
+    "bridgeCrownElevationAccurate": true,
+    "logisticsIntercepted": true,
+    "aiStrollerBypassesSteepBridge": true,
+    "crownRestrictedOriginHandled": true,
+    "bRoleCameraSettled": true,
+    "offlineMultiStopPlanner": true
+  },
+  "minMeasuredFps": 47.02,
+  "perfSamples": {
+    "northGateFullParkWalk": {
+      "measuredFps": 47.02,
+      "frames": 104,
+      "elapsed": 2.21,
+      "enginePerf": {
+        "fps": 46.4,
+        "frameMs": 19.5,
+        "frame": 1903,
+        "drawCalls": 2424,
+        "triangles": 16062692,
+        "textures": 159,
+        "geometries": 1140,
+        "errors": [],
+        "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "width": 1920,
+        "height": 1080,
+        "webgl2": true,
+        "hdr": true,
+        "passes": [
+          "RenderPass",
+          "GTAOPass",
+          "UnrealBloomPass",
+          "SMAAPass",
+          "OutputPass"
+        ],
+        "aoScale": 0.38,
+        "models": [
+          "park_landmarks_rides.glb",
+          "park_terrain_water_bridges.glb",
+          "park_zones_foliage_skyline.glb",
+          "park_workshops_indoors.glb"
+        ],
+        "fallback": [],
+        "batched": 12799,
+        "giZones": 4,
+        "probes": [
+          "probe_tofu_workshop",
+          "probe_wine_workshop"
+        ]
+      }
+    },
+    "cowIslandFirstPerson": {
+      "measuredFps": 60.06,
+      "frames": 133,
+      "elapsed": 2.21,
+      "enginePerf": {
+        "fps": 60.5,
+        "frameMs": 16.7,
+        "frame": 2070,
+        "drawCalls": 554,
+        "triangles": 5281476,
+        "textures": 159,
+        "geometries": 1139,
+        "errors": [],
+        "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "width": 1920,
+        "height": 1080,
+        "webgl2": true,
+        "hdr": true,
+        "passes": [
+          "RenderPass",
+          "GTAOPass",
+          "UnrealBloomPass",
+          "SMAAPass",
+          "OutputPass"
+        ],
+        "aoScale": 0.5,
+        "models": [
+          "park_landmarks_rides.glb",
+          "park_terrain_water_bridges.glb",
+          "park_zones_foliage_skyline.glb",
+          "park_workshops_indoors.glb"
+        ],
+        "fallback": [],
+        "batched": 12799,
+        "giZones": 4,
+        "probes": [
+          "probe_tofu_workshop",
+          "probe_wine_workshop"
+        ]
+      }
+    },
+    "workshopCanalAerial": {
+      "measuredFps": 59.49,
+      "frames": 131,
+      "elapsed": 2.2,
+      "enginePerf": {
+        "fps": 59.9,
+        "frameMs": 16.7,
+        "frame": 2230,
+        "drawCalls": 558,
+        "triangles": 6042814,
+        "textures": 159,
+        "geometries": 1139,
+        "errors": [],
+        "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "width": 1920,
+        "height": 1080,
+        "webgl2": true,
+        "hdr": true,
+        "passes": [
+          "RenderPass",
+          "GTAOPass",
+          "UnrealBloomPass",
+          "SMAAPass",
+          "OutputPass"
+        ],
+        "aoScale": 0.5,
+        "models": [
+          "park_landmarks_rides.glb",
+          "park_terrain_water_bridges.glb",
+          "park_zones_foliage_skyline.glb",
+          "park_workshops_indoors.glb"
+        ],
+        "fallback": [],
+        "batched": 12799,
+        "giZones": 4,
+        "probes": [
+          "probe_tofu_workshop",
+          "probe_wine_workshop"
+        ]
+      }
+    },
+    "tofuWorkshopIndoor": {
+      "measuredFps": 59.95,
+      "frames": 120,
+      "elapsed": 2,
+      "enginePerf": {
+        "fps": 60,
+        "frameMs": 16.7,
+        "frame": 2388,
+        "drawCalls": 453,
+        "triangles": 5341533,
+        "textures": 159,
+        "geometries": 1139,
+        "errors": [],
+        "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "width": 1920,
+        "height": 1080,
+        "webgl2": true,
+        "hdr": true,
+        "passes": [
+          "RenderPass",
+          "GTAOPass",
+          "UnrealBloomPass",
+          "SMAAPass",
+          "OutputPass"
+        ],
+        "aoScale": 0.5,
+        "models": [
+          "park_landmarks_rides.glb",
+          "park_terrain_water_bridges.glb",
+          "park_zones_foliage_skyline.glb",
+          "park_workshops_indoors.glb"
+        ],
+        "fallback": [],
+        "batched": 12799,
+        "giZones": 4,
+        "probes": [
+          "probe_tofu_workshop",
+          "probe_wine_workshop"
+        ]
+      }
+    }
+  },
+  "navAudit": {
+    "badNodes": [],
+    "blocked": [],
+    "unguarded": [],
+    "detourCount": 4,
+    "maxStep": 0.165
+  },
+  "logicChecks": {
+    "logisticsBlocked": true,
+    "viewContinuityDeltaM": 0,
+    "bridgeCrownFootY": 3.829,
+    "bridgeCrownEyeY": 5.479,
+    "crownSafeExitStops": 5,
+    "crownSafeExitWarnings": [
+      "当前正位于石阶桥面，已先引导安全下桥至陆地，后续全程改走无障碍平坡栈桥",
+      "1 名儿童身高未知，按全票预留，符合免票政策可减免。"
+    ],
+    "aiPlan": {
+      "stops": [
+        "W04",
+        "S01",
+        "S02",
+        "G11",
+        "G06",
+        "F03"
+      ],
+      "conditional": true,
+      "costMin": 120,
+      "costMax": 180,
+      "bridges": [
+        "BR_07_WORKSHOP_INNER",
+        "BR_06_WORKSHOP_CANAL",
+        "BR_10_SWAN_LAKE",
+        "BR_05_WEST_PET",
+        "BR_03_COW_NORTH_DECK"
+      ],
+      "maxSlope": 8.1,
+      "solverMs": 2.4,
+      "warnings": [
+        "1 名儿童身高未知，按全票预留，符合免票政策可减免。",
+        "本行程有条件满足预算，须先确认儿童可享受的减免金额。"
+      ]
+    },
+    "opsState": {
+      "role": "B",
+      "viewMode": "god",
+      "transitioning": false,
+      "camera": {
+        "eye": [
+          -186.65966732472114,
+          384.12724398624346,
+          10.926944108030938
+        ],
+        "look": [
+          -186.38481309324428,
+          383.25082481433844,
+          10.531539775029136
+        ],
+        "fov": 52.00007997420862
+      },
+      "closedBridges": [
+        "BR_01_WHITE_ARCH"
+      ],
+      "operations": [
+        {
+          "id": "BR_01_WHITE_ARCH",
+          "name": "牛岛白拱桥",
+          "archetype": "white_stone_arch",
+          "u1": 644,
+          "v1": 642,
+          "u2": 693,
+          "v2": 598,
+          "width_m": 5.2,
+          "rise_m": 3.38,
+          "has_steps": true,
+          "stroller_accessible": false,
+          "lifebuoys": false,
+          "capacity_warn": 65,
+          "desc": "单孔花岗岩白石拱桥，莲花望柱与浮雕栏板，拱顶视野极佳但两侧带石阶陡坡（最大坡度约21.5°），婴儿车建议改走北侧木栈桥平坡线。",
+          "span_m": 35.56,
+          "p1_bl": [
+            -84.24,
+            139.32,
+            0.45
+          ],
+          "p2_bl": [
+            -57.78,
+            163.08,
+            0.45
+          ],
+          "p1_three": [
+            -84.24,
+            0.45,
+            -139.32
+          ],
+          "p2_three": [
+            -57.78,
+            0.45,
+            -163.08
+          ],
+          "crown_y_m": 3.83,
+          "max_slope_deg": 26.3,
+          "before": 300,
+          "after": 0
+        },
+        {
+          "id": "BR_02_TIMBER_SLUICE",
+          "name": "摩天轮跨河木栈桥（水闸桥）",
+          "archetype": "dark_timber_sluice",
+          "u1": 517,
+          "v1": 549,
+          "u2": 570,
+          "v2": 501,
+          "width_m": 5.9,
+          "rise_m": 0.62,
+          "has_steps": false,
+          "stroller_accessible": true,
+          "lifebuoys": true,
+          "capacity_warn": 90,
+          "desc": "深棕防腐木平缓栈桥，下部设六排混凝土水闸桥墩，交叉木护栏两侧挂载标准橙色救生圈，全平坡无台阶，推车与长者无障碍通行。",
+          "span_m": 38.61,
+          "p1_bl": [
+            -152.82,
+            189.54,
+            0.45
+          ],
+          "p2_bl": [
+            -124.2,
+            215.46,
+            0.45
+          ],
+          "p1_three": [
+            -152.82,
+            0.45,
+            -189.54
+          ],
+          "p2_three": [
+            -124.2,
+            0.45,
+            -215.46
+          ],
+          "crown_y_m": 1.07,
+          "max_slope_deg": 3.9,
+          "before": 0,
+          "after": 300
+        },
+        {
+          "id": "BR_03_COW_NORTH_DECK",
+          "name": "牛岛西侧亲水木平桥",
+          "archetype": "dark_timber_flat",
+          "u1": 556,
+          "v1": 572,
+          "u2": 524,
+          "v2": 552,
+          "width_m": 4.6,
+          "rise_m": 0.45,
+          "has_steps": false,
+          "stroller_accessible": true,
+          "lifebuoys": true,
+          "capacity_warn": 70,
+          "desc": "连接牛岛白木围栏北口与摩天轮南岸木栈桥的无障碍平坡亲水木桥，避开白拱桥台阶。",
+          "span_m": 20.38,
+          "p1_bl": [
+            -131.76,
+            177.12,
+            0.45
+          ],
+          "p2_bl": [
+            -149.04,
+            187.92,
+            0.45
+          ],
+          "p1_three": [
+            -131.76,
+            0.45,
+            -177.12
+          ],
+          "p2_three": [
+            -149.04,
+            0.45,
+            -187.92
+          ],
+          "crown_y_m": 0.9,
+          "max_slope_deg": 5.3,
+          "before": 0,
+          "after": 300
+        },
+        {
+          "id": "BR_07_WORKSHOP_INNER",
+          "name": "豆腐坊临水引桥",
+          "archetype": "dark_timber_flat",
+          "u1": 986,
+          "v1": 832,
+          "u2": 1012,
+          "v2": 852,
+          "width_m": 5.4,
+          "rise_m": 0.35,
+          "has_steps": false,
+          "stroller_accessible": true,
+          "lifebuoys": true,
+          "capacity_warn": 75,
+          "desc": "阳光草坪东南侧跨内河进入传统豆腐坊与永联戏楼的宽幅平坡木石引桥。",
+          "span_m": 17.71,
+          "p1_bl": [
+            100.44,
+            36.72,
+            0.45
+          ],
+          "p2_bl": [
+            114.48,
+            25.92,
+            0.45
+          ],
+          "p1_three": [
+            100.44,
+            0.45,
+            -36.72
+          ],
+          "p2_three": [
+            114.48,
+            0.45,
+            -25.92
+          ],
+          "crown_y_m": 0.8,
+          "max_slope_deg": 4.7,
+          "before": 300,
+          "after": 300
+        }
+      ]
+    }
+  },
+  "offlineCheck": {
+    "offlineSuccess": true,
+    "stopCount": 5,
+    "stops": [
+      "F07",
+      "S01",
+      "S02",
+      "P15",
+      "G06"
+    ],
+    "solverMs": 3.3
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "failedRequests": []
+}

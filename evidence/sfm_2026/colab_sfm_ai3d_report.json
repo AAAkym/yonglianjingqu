@@ -1,0 +1,61 @@
+{
+  "gpu": "Tesla T4",
+  "sfm_corridors": {
+    "west_takeoff_east": {
+      "registered_frames": 13,
+      "total_frames": 25,
+      "sparse_points": 2602,
+      "reproj_error_px": 0.9562
+    },
+    "workshop_canal_pass": {
+      "registered_frames": 24,
+      "total_frames": 34,
+      "sparse_points": 4245,
+      "reproj_error_px": 0.9265
+    },
+    "north_gate_approach": {
+      "registered_frames": 28,
+      "total_frames": 30,
+      "sparse_points": 6327,
+      "reproj_error_px": 0.62
+    }
+  },
+  "ai3d_models": {
+    "ColabAI_ox_plow": {
+      "source_ref": "ox_plow_sculpture.jpg",
+      "raw_faces": 63834,
+      "refined_faces": 18000,
+      "refined_vertices": 8994,
+      "glb_kb": 352.4
+    },
+    "ColabAI_alpaca": {
+      "source_ref": "fluffy_alpaca.jpg",
+      "raw_faces": 54874,
+      "refined_faces": 12000,
+      "refined_vertices": 5998,
+      "glb_kb": 235.3
+    },
+    "ColabAI_cow_statue": {
+      "source_ref": "holstein_cow_statue.jpg",
+      "raw_faces": 63400,
+      "refined_faces": 14000,
+      "refined_vertices": 7000,
+      "glb_kb": 274.4
+    },
+    "ColabAI_stone_mill": {
+      "source_ref": "stone_tofu_mill.jpg",
+      "raw_faces": 75222,
+      "refined_faces": 16000,
+      "refined_vertices": 7983,
+      "glb_kb": 313.1
+    },
+    "ColabAI_capybara": {
+      "source_ref": "capybara_mandarin.jpg",
+      "raw_faces": 78650,
+      "refined_faces": 10000,
+      "refined_vertices": 4997,
+      "glb_kb": 196.2
+    }
+  },
+  "triposr_elapsed_sec": 50.93
+}

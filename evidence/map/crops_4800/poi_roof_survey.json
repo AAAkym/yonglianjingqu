@@ -1,0 +1,1656 @@
+[
+  {
+    "id": "A01",
+    "name": "海盗船",
+    "poi_uv": [
+      343.64,
+      501.48
+    ],
+    "roof_center_uv": [
+      357.0,
+      508.3
+    ],
+    "poi_to_roof_offset_m": 8.1,
+    "roof_bbox_m": [
+      15.0,
+      36.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 6
+  },
+  {
+    "id": "A02",
+    "name": "鬼城",
+    "poi_uv": [
+      341.21,
+      431.11
+    ],
+    "roof_center_uv": [
+      352.5,
+      435.0
+    ],
+    "poi_to_roof_offset_m": 6.4,
+    "roof_bbox_m": [
+      20.9,
+      44.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "A03",
+    "name": "碰碰车",
+    "poi_uv": [
+      344.29,
+      354.29
+    ],
+    "roof_center_uv": [
+      356.1,
+      354.5
+    ],
+    "poi_to_roof_offset_m": 6.4,
+    "roof_bbox_m": [
+      20.6,
+      36.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "A06",
+    "name": "飓风飞椅",
+    "poi_uv": [
+      434.57,
+      367.19
+    ],
+    "roof_center_uv": [
+      425.5,
+      365.4
+    ],
+    "poi_to_roof_offset_m": 5.0,
+    "roof_bbox_m": [
+      29.0,
+      21.6
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "A07",
+    "name": "霹雳转盘",
+    "poi_uv": [
+      408.24,
+      307.79
+    ],
+    "roof_center_uv": [
+      408.7,
+      308.6
+    ],
+    "poi_to_roof_offset_m": 0.5,
+    "roof_bbox_m": [
+      3.8,
+      3.8
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "A08",
+    "name": "丛林飞鼠",
+    "poi_uv": [
+      357.21,
+      252.28
+    ],
+    "roof_center_uv": [
+      365.9,
+      265.5
+    ],
+    "poi_to_roof_offset_m": 8.5,
+    "roof_bbox_m": [
+      14.1,
+      17.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "A09",
+    "name": "花果山漂流",
+    "poi_uv": [
+      467.5,
+      222.91
+    ],
+    "roof_center_uv": [
+      481.7,
+      246.9
+    ],
+    "poi_to_roof_offset_m": 15.1,
+    "roof_bbox_m": [
+      15.4,
+      20.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  },
+  {
+    "id": "A10",
+    "name": "欢乐跑马",
+    "poi_uv": [
+      491.89,
+      228.07
+    ],
+    "roof_center_uv": [
+      481.7,
+      246.9
+    ],
+    "poi_to_roof_offset_m": 11.6,
+    "roof_bbox_m": [
+      15.4,
+      20.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  },
+  {
+    "id": "A11",
+    "name": "梦幻蘑菇",
+    "poi_uv": [
+      520.17,
+      236.45
+    ],
+    "roof_center_uv": [
+      496.3,
+      257.3
+    ],
+    "poi_to_roof_offset_m": 17.1,
+    "roof_bbox_m": [
+      31.1,
+      32.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 6
+  },
+  {
+    "id": "A12",
+    "name": "太空漫步",
+    "poi_uv": [
+      562.33,
+      273.58
+    ],
+    "roof_center_uv": [
+      559.4,
+      283.6
+    ],
+    "poi_to_roof_offset_m": 5.6,
+    "roof_bbox_m": [
+      26.3,
+      18.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "A13",
+    "name": "自控飞机",
+    "poi_uv": [
+      617.87,
+      304.89
+    ],
+    "roof_center_uv": [
+      618.5,
+      281.7
+    ],
+    "poi_to_roof_offset_m": 12.5,
+    "roof_bbox_m": [
+      29.8,
+      25.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "A14",
+    "name": "儿童游船",
+    "poi_uv": [
+      572.02,
+      333.63
+    ],
+    "roof_center_uv": [
+      558.9,
+      346.5
+    ],
+    "poi_to_roof_offset_m": 9.9,
+    "roof_bbox_m": [
+      31.1,
+      25.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "A15",
+    "name": "旋转木马",
+    "poi_uv": [
+      562.97,
+      434.66
+    ],
+    "roof_center_uv": [
+      568.8,
+      418.0
+    ],
+    "poi_to_roof_offset_m": 9.5,
+    "roof_bbox_m": [
+      14.1,
+      24.8
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "A16",
+    "name": "欢乐喷球车",
+    "poi_uv": [
+      564.91,
+      399.16
+    ],
+    "roof_center_uv": [
+      561.5,
+      399.8
+    ],
+    "poi_to_roof_offset_m": 1.9,
+    "roof_bbox_m": [
+      22.0,
+      44.5
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "A17",
+    "name": "欢乐战城",
+    "poi_uv": [
+      503.19,
+      312.33
+    ],
+    "roof_center_uv": [
+      512.3,
+      323.8
+    ],
+    "poi_to_roof_offset_m": 7.9,
+    "roof_bbox_m": [
+      28.8,
+      24.1
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "A18",
+    "name": "迷你穿梭",
+    "poi_uv": [
+      473.98,
+      294.25
+    ],
+    "roof_center_uv": [
+      475.6,
+      297.1
+    ],
+    "poi_to_roof_offset_m": 1.8,
+    "roof_bbox_m": [
+      20.9,
+      17.6
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "A19",
+    "name": "迪斯科转盘",
+    "poi_uv": [
+      643.72,
+      334.12
+    ],
+    "roof_center_uv": [
+      646.5,
+      331.8
+    ],
+    "poi_to_roof_offset_m": 2.0,
+    "roof_bbox_m": [
+      19.9,
+      19.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "W04",
+    "name": "永联文体馆",
+    "poi_uv": [
+      806.2,
+      481.63
+    ],
+    "roof_center_uv": [
+      800.1,
+      448.2
+    ],
+    "poi_to_roof_offset_m": 18.4,
+    "roof_bbox_m": [
+      60.2,
+      106.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "W10",
+    "name": "商业区",
+    "poi_uv": [
+      918.62,
+      673.54
+    ],
+    "roof_center_uv": [
+      917.5,
+      671.9
+    ],
+    "poi_to_roof_offset_m": 1.1,
+    "roof_bbox_m": [
+      68.7,
+      62.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "W12",
+    "name": "模拟冲浪",
+    "poi_uv": [
+      1055.57,
+      739.4
+    ],
+    "roof_center_uv": [
+      1023.6,
+      761.0
+    ],
+    "poi_to_roof_offset_m": 20.8,
+    "roof_bbox_m": [
+      26.0,
+      26.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "P01",
+    "name": "兔豚鼠",
+    "poi_uv": [
+      864.02,
+      1053.97
+    ],
+    "roof_center_uv": [
+      846.7,
+      1052.7
+    ],
+    "poi_to_roof_offset_m": 9.4,
+    "roof_bbox_m": [
+      39.4,
+      39.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "P02",
+    "name": "海狸鼠",
+    "poi_uv": [
+      848.35,
+      1035.41
+    ],
+    "roof_center_uv": [
+      846.7,
+      1052.7
+    ],
+    "poi_to_roof_offset_m": 9.4,
+    "roof_bbox_m": [
+      39.4,
+      39.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "P03",
+    "name": "海狮表演场",
+    "poi_uv": [
+      822.19,
+      1005.07
+    ],
+    "roof_center_uv": [
+      819.1,
+      1009.7
+    ],
+    "poi_to_roof_offset_m": 3.0,
+    "roof_bbox_m": [
+      35.4,
+      35.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P04",
+    "name": "儿童垂钓区",
+    "poi_uv": [
+      793.93,
+      1062.38
+    ],
+    "roof_center_uv": [
+      776.2,
+      1032.2
+    ],
+    "poi_to_roof_offset_m": 18.9,
+    "roof_bbox_m": [
+      21.1,
+      21.8
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  },
+  {
+    "id": "P05",
+    "name": "小浣熊餐厅",
+    "poi_uv": [
+      773.57,
+      1027.02
+    ],
+    "roof_center_uv": [
+      776.2,
+      1024.3
+    ],
+    "poi_to_roof_offset_m": 2.0,
+    "roof_bbox_m": [
+      21.1,
+      30.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "P06",
+    "name": "栈桥",
+    "poi_uv": [
+      783.1,
+      860.12
+    ],
+    "roof_center_uv": [
+      800.7,
+      898.9
+    ],
+    "poi_to_roof_offset_m": 23.0,
+    "roof_bbox_m": [
+      6.5,
+      7.5
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P08",
+    "name": "天鹅湖",
+    "poi_uv": [
+      744.51,
+      939.86
+    ],
+    "roof_center_uv": [
+      757.8,
+      959.4
+    ],
+    "poi_to_roof_offset_m": 12.8,
+    "roof_bbox_m": [
+      12.4,
+      22.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  },
+  {
+    "id": "P09",
+    "name": "萌兔",
+    "poi_uv": [
+      741.44,
+      1053.16
+    ],
+    "roof_center_uv": [
+      773.4,
+      1035.6
+    ],
+    "poi_to_roof_offset_m": 19.7,
+    "roof_bbox_m": [
+      18.1,
+      18.1
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P10",
+    "name": "狐獴",
+    "poi_uv": [
+      708.65,
+      1064.46
+    ],
+    "roof_center_uv": [
+      704.3,
+      1066.7
+    ],
+    "poi_to_roof_offset_m": 2.6,
+    "roof_bbox_m": [
+      20.2,
+      31.2
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "P11",
+    "name": "豪猪",
+    "poi_uv": [
+      674.74,
+      1090.29
+    ],
+    "roof_center_uv": [
+      678.5,
+      1099.0
+    ],
+    "poi_to_roof_offset_m": 5.1,
+    "roof_bbox_m": [
+      31.4,
+      28.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 8
+  },
+  {
+    "id": "P12",
+    "name": "松鼠猴",
+    "poi_uv": [
+      655.03,
+      1115.47
+    ],
+    "roof_center_uv": [
+      663.6,
+      1103.7
+    ],
+    "poi_to_roof_offset_m": 7.9,
+    "roof_bbox_m": [
+      27.9,
+      25.8
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 7
+  },
+  {
+    "id": "P13",
+    "name": "土拨鼠",
+    "poi_uv": [
+      629.83,
+      1134.84
+    ],
+    "roof_center_uv": [
+      616.8,
+      1143.2
+    ],
+    "poi_to_roof_offset_m": 8.4,
+    "roof_bbox_m": [
+      33.5,
+      28.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "P14",
+    "name": "小猪跳水",
+    "poi_uv": [
+      582.66,
+      1163.24
+    ],
+    "roof_center_uv": [
+      593.3,
+      1166.2
+    ],
+    "poi_to_roof_offset_m": 6.0,
+    "roof_bbox_m": [
+      33.7,
+      30.2
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 8
+  },
+  {
+    "id": "P15",
+    "name": "百鸟园",
+    "poi_uv": [
+      493.51,
+      1232.64
+    ],
+    "roof_center_uv": [
+      493.0,
+      1231.4
+    ],
+    "poi_to_roof_offset_m": 0.7,
+    "roof_bbox_m": [
+      31.4,
+      31.6
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P16",
+    "name": "萌宠商店",
+    "poi_uv": [
+      551.5,
+      1293.5
+    ],
+    "roof_center_uv": [
+      538.9,
+      1300.8
+    ],
+    "poi_to_roof_offset_m": 7.9,
+    "roof_bbox_m": [
+      13.6,
+      16.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "P17",
+    "name": "嘟嘟小火车",
+    "poi_uv": [
+      758.72,
+      1106.44
+    ],
+    "roof_center_uv": [
+      768.4,
+      1091.4
+    ],
+    "poi_to_roof_offset_m": 9.7,
+    "roof_bbox_m": [
+      7.8,
+      8.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P18",
+    "name": "斑马",
+    "poi_uv": [
+      512.42,
+      1351.13
+    ],
+    "roof_center_uv": [
+      488.7,
+      1383.4
+    ],
+    "poi_to_roof_offset_m": 21.6,
+    "roof_bbox_m": [
+      13.8,
+      14.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P19",
+    "name": "动物表演场",
+    "poi_uv": [
+      526.14,
+      1431.17
+    ],
+    "roof_center_uv": [
+      525.7,
+      1440.1
+    ],
+    "poi_to_roof_offset_m": 4.8,
+    "roof_bbox_m": [
+      33.5,
+      19.9
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P20",
+    "name": "管理用房",
+    "poi_uv": [
+      666.98,
+      1431.82
+    ],
+    "roof_center_uv": [
+      684.4,
+      1431.5
+    ],
+    "poi_to_roof_offset_m": 9.4,
+    "roof_bbox_m": [
+      27.7,
+      16.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 5
+  },
+  {
+    "id": "P21",
+    "name": "小鸡历险记",
+    "poi_uv": [
+      649.22,
+      1374.05
+    ],
+    "roof_center_uv": [
+      649.1,
+      1370.2
+    ],
+    "poi_to_roof_offset_m": 2.1,
+    "roof_bbox_m": [
+      23.7,
+      32.2
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  },
+  {
+    "id": "P22",
+    "name": "马厩",
+    "poi_uv": [
+      661.49,
+      1340.95
+    ],
+    "roof_center_uv": [
+      657.9,
+      1348.1
+    ],
+    "poi_to_roof_offset_m": 4.3,
+    "roof_bbox_m": [
+      14.1,
+      13.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P23",
+    "name": "梅花鹿",
+    "poi_uv": [
+      754.53,
+      1303.19
+    ],
+    "roof_center_uv": [
+      725.6,
+      1309.6
+    ],
+    "poi_to_roof_offset_m": 16.0,
+    "roof_bbox_m": [
+      5.9,
+      5.9
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P24",
+    "name": "欧洲盘羊",
+    "poi_uv": [
+      795.55,
+      1242.34
+    ],
+    "roof_center_uv": [
+      811.2,
+      1249.4
+    ],
+    "poi_to_roof_offset_m": 9.3,
+    "roof_bbox_m": [
+      8.4,
+      9.2
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P25",
+    "name": "麋鹿",
+    "poi_uv": [
+      834.78,
+      1203.92
+    ],
+    "roof_center_uv": [
+      843.3,
+      1186.8
+    ],
+    "poi_to_roof_offset_m": 10.3,
+    "roof_bbox_m": [
+      6.1,
+      6.1
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P27",
+    "name": "鸵鸟 鸸鹋",
+    "poi_uv": [
+      719.78,
+      1196.18
+    ],
+    "roof_center_uv": [
+      730.3,
+      1231.5
+    ],
+    "poi_to_roof_offset_m": 19.9,
+    "roof_bbox_m": [
+      4.4,
+      4.5
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P28",
+    "name": "观光塔",
+    "poi_uv": [
+      733.2,
+      1246.05
+    ],
+    "roof_center_uv": [
+      730.3,
+      1231.5
+    ],
+    "poi_to_roof_offset_m": 8.0,
+    "roof_bbox_m": [
+      4.4,
+      4.5
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "P30",
+    "name": "白长角羚",
+    "poi_uv": [
+      536.32,
+      1378.89
+    ],
+    "roof_center_uv": [
+      488.7,
+      1383.4
+    ],
+    "poi_to_roof_offset_m": 25.8,
+    "roof_bbox_m": [
+      13.8,
+      14.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P31",
+    "name": "黑帽悬猴",
+    "poi_uv": [
+      547.14,
+      1220.07
+    ],
+    "roof_center_uv": [
+      531.6,
+      1233.1
+    ],
+    "poi_to_roof_offset_m": 11.0,
+    "roof_bbox_m": [
+      5.4,
+      16.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P32",
+    "name": "猕猴",
+    "poi_uv": [
+      547.14,
+      1247.98
+    ],
+    "roof_center_uv": [
+      531.6,
+      1233.1
+    ],
+    "poi_to_roof_offset_m": 11.6,
+    "roof_bbox_m": [
+      5.4,
+      16.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "P33",
+    "name": "侏儒羊",
+    "poi_uv": [
+      697.66,
+      1007.97
+    ],
+    "roof_center_uv": [
+      705.4,
+      1038.8
+    ],
+    "poi_to_roof_offset_m": 17.2,
+    "roof_bbox_m": [
+      8.2,
+      5.2
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "G05",
+    "name": "松鼠乐园",
+    "poi_uv": [
+      423.9,
+      1096.74
+    ],
+    "roof_center_uv": [
+      410.2,
+      1075.4
+    ],
+    "poi_to_roof_offset_m": 13.7,
+    "roof_bbox_m": [
+      5.7,
+      6.1
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "G07",
+    "name": "鸽子棚",
+    "poi_uv": [
+      498.69,
+      1036.05
+    ],
+    "roof_center_uv": [
+      497.2,
+      1055.6
+    ],
+    "poi_to_roof_offset_m": 10.6,
+    "roof_bbox_m": [
+      10.1,
+      23.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "G08",
+    "name": "鸽子广场",
+    "poi_uv": [
+      517.74,
+      995.88
+    ],
+    "roof_center_uv": [
+      516.9,
+      1009.4
+    ],
+    "poi_to_roof_offset_m": 7.3,
+    "roof_bbox_m": [
+      5.2,
+      2.1
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "G09",
+    "name": "百花球",
+    "poi_uv": [
+      541.81,
+      952.46
+    ],
+    "roof_center_uv": [
+      568.5,
+      929.9
+    ],
+    "poi_to_roof_offset_m": 18.9,
+    "roof_bbox_m": [
+      7.2,
+      3.3
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "G10",
+    "name": "无动力设施",
+    "poi_uv": [
+      557.16,
+      979.73
+    ],
+    "roof_center_uv": [
+      554.3,
+      1022.3
+    ],
+    "poi_to_roof_offset_m": 23.0,
+    "roof_bbox_m": [
+      5.8,
+      5.9
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "G11",
+    "name": "水豚",
+    "poi_uv": [
+      590.09,
+      969.71
+    ],
+    "roof_center_uv": [
+      568.5,
+      929.9
+    ],
+    "poi_to_roof_offset_m": 24.5,
+    "roof_bbox_m": [
+      7.2,
+      3.3
+    ],
+    "fills": [
+      "a98a7a"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "G16",
+    "name": "驼羊",
+    "poi_uv": [
+      488.03,
+      1080.92
+    ],
+    "roof_center_uv": [
+      497.2,
+      1055.6
+    ],
+    "poi_to_roof_offset_m": 14.5,
+    "roof_bbox_m": [
+      10.1,
+      23.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "C01",
+    "name": "景观亭",
+    "poi_uv": [
+      991.77,
+      1123.86
+    ],
+    "roof_center_uv": [
+      990.2,
+      1142.9
+    ],
+    "poi_to_roof_offset_m": 10.3,
+    "roof_bbox_m": [
+      5.6,
+      6.5
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "C02",
+    "name": "农耕长廊",
+    "poi_uv": [
+      819.77,
+      1432.62
+    ],
+    "roof_center_uv": [
+      839.3,
+      1451.0
+    ],
+    "poi_to_roof_offset_m": 14.5,
+    "roof_bbox_m": [
+      35.9,
+      29.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 12
+  },
+  {
+    "id": "C04",
+    "name": "农家土灶",
+    "poi_uv": [
+      474.46,
+      1589.35
+    ],
+    "roof_center_uv": [
+      501.6,
+      1589.5
+    ],
+    "poi_to_roof_offset_m": 14.7,
+    "roof_bbox_m": [
+      27.0,
+      9.8
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "C05",
+    "name": "滨水平台",
+    "poi_uv": [
+      485.77,
+      1544.15
+    ],
+    "roof_center_uv": [
+      482.0,
+      1507.9
+    ],
+    "poi_to_roof_offset_m": 19.7,
+    "roof_bbox_m": [
+      20.6,
+      10.8
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "C06",
+    "name": "排涝站",
+    "poi_uv": [
+      365.91,
+      1573.22
+    ],
+    "roof_center_uv": [
+      367.9,
+      1572.4
+    ],
+    "poi_to_roof_offset_m": 1.2,
+    "roof_bbox_m": [
+      31.6,
+      11.5
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 11
+  },
+  {
+    "id": "S01",
+    "name": "豆腐坊",
+    "poi_uv": [
+      1020.04,
+      857.86
+    ],
+    "roof_center_uv": [
+      1018.9,
+      869.3
+    ],
+    "poi_to_roof_offset_m": 6.2,
+    "roof_bbox_m": [
+      40.8,
+      46.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 18
+  },
+  {
+    "id": "S02",
+    "name": "酒坊",
+    "poi_uv": [
+      1091.42,
+      869.01
+    ],
+    "roof_center_uv": [
+      1094.5,
+      857.1
+    ],
+    "poi_to_roof_offset_m": 6.6,
+    "roof_bbox_m": [
+      38.7,
+      40.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 12
+  },
+  {
+    "id": "S03",
+    "name": "老味道粉条坊",
+    "poi_uv": [
+      988.55,
+      932.12
+    ],
+    "roof_center_uv": [
+      984.3,
+      924.4
+    ],
+    "poi_to_roof_offset_m": 4.8,
+    "roof_bbox_m": [
+      38.7,
+      49.3
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 25
+  },
+  {
+    "id": "S04",
+    "name": "暨阳书画社",
+    "poi_uv": [
+      951.56,
+      962.13
+    ],
+    "roof_center_uv": [
+      952.0,
+      958.7
+    ],
+    "poi_to_roof_offset_m": 1.9,
+    "roof_bbox_m": [
+      45.3,
+      42.5
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 22
+  },
+  {
+    "id": "S05",
+    "name": "沙洲春晓",
+    "poi_uv": [
+      1069.78,
+      965.36
+    ],
+    "roof_center_uv": [
+      1065.4,
+      966.3
+    ],
+    "poi_to_roof_offset_m": 2.4,
+    "roof_bbox_m": [
+      48.1,
+      46.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 10
+  },
+  {
+    "id": "S06",
+    "name": "永瓷工坊",
+    "poi_uv": [
+      1013.74,
+      1035.73
+    ],
+    "roof_center_uv": [
+      1013.6,
+      1044.9
+    ],
+    "poi_to_roof_offset_m": 5.0,
+    "roof_bbox_m": [
+      43.4,
+      44.6
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 7
+  },
+  {
+    "id": "S07",
+    "name": "物流出入口",
+    "poi_uv": [
+      1168.96,
+      881.43
+    ],
+    "roof_center_uv": [
+      1120.8,
+      877.9
+    ],
+    "poi_to_roof_offset_m": 26.1,
+    "roof_bbox_m": [
+      10.3,
+      9.6
+    ],
+    "fills": [
+      "dcd4c3"
+    ],
+    "piece_count": 1
+  },
+  {
+    "id": "S08",
+    "name": "永联美术馆",
+    "poi_uv": [
+      1058.95,
+      803.96
+    ],
+    "roof_center_uv": [
+      1058.2,
+      811.9
+    ],
+    "poi_to_roof_offset_m": 4.3,
+    "roof_bbox_m": [
+      32.3,
+      34.9
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 11
+  },
+  {
+    "id": "S09",
+    "name": "永联戏楼",
+    "poi_uv": [
+      1015.52,
+      752.96
+    ],
+    "roof_center_uv": [
+      1012.6,
+      750.9
+    ],
+    "poi_to_roof_offset_m": 1.9,
+    "roof_bbox_m": [
+      37.9,
+      37.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 8
+  },
+  {
+    "id": "F01",
+    "name": "稻田餐厅",
+    "poi_uv": [
+      676.83,
+      429.5
+    ],
+    "roof_center_uv": [
+      692.7,
+      436.6
+    ],
+    "poi_to_roof_offset_m": 9.4,
+    "roof_bbox_m": [
+      27.6,
+      20.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 6
+  },
+  {
+    "id": "F02",
+    "name": "枇杷小院",
+    "poi_uv": [
+      632.41,
+      468.89
+    ],
+    "roof_center_uv": [
+      626.4,
+      483.2
+    ],
+    "poi_to_roof_offset_m": 8.4,
+    "roof_bbox_m": [
+      35.6,
+      24.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "F03",
+    "name": "牛岛",
+    "poi_uv": [
+      577.5,
+      613.82
+    ],
+    "roof_center_uv": [
+      623.7,
+      603.8
+    ],
+    "poi_to_roof_offset_m": 25.5,
+    "roof_bbox_m": [
+      12.4,
+      13.1
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 2
+  },
+  {
+    "id": "F07",
+    "name": "农耕谚语林",
+    "poi_uv": [
+      732.88,
+      409.32
+    ],
+    "roof_center_uv": [
+      698.8,
+      436.6
+    ],
+    "poi_to_roof_offset_m": 23.6,
+    "roof_bbox_m": [
+      20.9,
+      20.4
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 4
+  },
+  {
+    "id": "F08",
+    "name": "湿地",
+    "poi_uv": [
+      677.97,
+      357.84
+    ],
+    "roof_center_uv": [
+      705.6,
+      328.3
+    ],
+    "poi_to_roof_offset_m": 21.8,
+    "roof_bbox_m": [
+      10.5,
+      15.0
+    ],
+    "fills": [
+      "a98a7a",
+      "dcd4c3"
+    ],
+    "piece_count": 3
+  }
+]

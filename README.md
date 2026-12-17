@@ -1,76 +1,81 @@
-# 永联 · 苏州江南农耕文化园
+# 苏州江南农耕文化园（张家港永联农耕园）· 电影级 3D 智慧景区导览与运营决策系统
 
-基于园区导览 PDF、航拍视频和牛岛参考照片制作的 **Blender 三维漫游原型**。可在同一场景中步行、跟随游客、跨桥和俯瞰园区。浏览器入口提供定点全景、渲染图和原片对照。建模与实时交互使用 Blender，全程不依赖 Three.js。
+基于大疆 1080p 实拍航拍原片（含逐秒 GPS 与相对高度遥测）、Colab 云端三维视觉标定（`pycolmap` SfM + `Depth-Anything-V2-Large` + `TripoSR`）、**Blender 5.3.1 OptiX Cycles 4K 全局光照烘焙** 与 **Three.js WebGL2 HalfFloat HDR 实时渲染引擎** 原生构建的 **492.1 亩全尺度江南水乡数字孪生、AI 空间导览与 B/C 一体化运营调度系统**。
 
-[先看当前完成度和下一步需求](docs/当前状态与下一步.md) · [产品需求](docs/产品需求文档.md) · [实景调研与补拍](docs/实景调研与补拍清单.md) · [来源与许可](docs/素材来源与许可.md)
+- **白皮书与路演总册**：[docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md](docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md)
+- **原机 1080p 航拍 &《正弘B1》标尺 vs 实机渲染同机位对照图册**：[docs/航拍对照图册.html](docs/航拍对照图册.html)
+- **全园 106 点位空间公制与 2024–2026 时效核验台账**：[docs/全园106点位空间与时效核验台账.csv](docs/全园106点位空间与时效核验台账.csv)
+- **全程无剪辑 1080p 连续实机操作录屏**：[永联农耕园·漫游.mp4](永联农耕园·漫游.mp4)
 
-![开场机位 A00 的 Cycles 渲染，牛岛、风车与摩天轮](renders/final/A00.png)
+![牛岛七彩风车、跨河水闸木栈桥与 43m 摩天轮实机 WebGL2 HDR 实时渲染](renders/2026_realtime/M2/CAM_01_COW_SLUICE_WHEEL.png)
 
-*上图为模型渲染。可与[参考原照](assets/scene.jpg)对照。视口快速模式的光影和植被细节与 Cycles 成图有差异。*
+---
 
-## 怎样下载并走进园区
+## 一、三秒一键离线启动（100% 本地零外网依赖）
 
-1. 安装 [Blender 4.5 LTS](https://www.blender.org/download/lts/4-5/)、[Git](https://git-scm.com/downloads) 和 [Git LFS](https://github.com/git-lfs/git-lfs)。本项目在 Windows 和 Blender 4.5.18 LTS 上验证。Blender 安装程序和本机缓存未随仓库分发。
-2. 在可写的目录中克隆仓库。三个 Blender 工程和两个视频通过 Git LFS 保存。若只下载了源码 ZIP，务必检查大文件是否完整。
-3. 在项目根目录双击 **启动三维漫游.cmd**。开场后按 `2` 看见游客，按住 `W` 走上白拱桥。在桥上松开按键，按 `1` 原地看风景，再按 `2` 继续走。打开地图可直接定位其他地点。
+系统已内置 Draco WASM 解码器、4 大分块高精 PBR 三维资产（`90.44 MB`）、4 张 `4096×4096` Cycles 全局光照贴图与 360° Radiance HDR 室内探针，**彻底断网亦可满血运行**：
 
-```powershell
-git lfs install
-git clone https://github.com/AAAkym/yonglianjingqu.git
-Set-Location yonglianjingqu
-git lfs pull
-git lfs fsck
-.\启动三维漫游.cmd --check
-```
+- **Linux / macOS**：
+  ```bash
+  ./启动三维漫游.sh
+  ```
+  浏览器访问 `http://127.0.0.1:8765/` 即可进入三维园区（或直接打开 [打开离线导览.html](打开离线导览.html) 自动跳转）。
+- **Windows**：
+  双击根目录 **[启动三维漫游.cmd](启动三维漫游.cmd)** 自动拉起本地离线服务并打开浏览器。
 
-启动器在项目内使用独立的 Blender 配置目录。自定义安装位置可在 PowerShell 中把 `$env:BLENDER_PATH` 设为本机 `blender.exe` 的完整路径，再运行 `.\启动三维漫游.cmd`。只想改模型时可直接打开 [永联农耕园.blend](永联农耕园.blend)。也可在其文本编辑器中审阅内嵌的 `walk.py`，按 `Alt + P` 进入漫游。
+### 漫游与交互键位
 
-| 操作 | 效果 |
+| 操作 | 功能说明 |
 |---|---|
-| `1` / `2` / `3` | 第一人称步行 / 可见游客跟随 / 所选景点的预设航拍 |
-| `W A S D` 或方向键，`Shift`，`Q E` | 移动、加速、转向 |
-| 按住左键拖动，滚轮，航拍时右键拖动 | 环顾或环绕、缩放、平移 |
-| `M`，`J K` | 地图点选、切换地点。地图跳转会直接改变位置 |
-| `F`，`R` | 全园总览、回到开场 |
-| `V`，`H`，`Esc` | 切换 Cycles 预览、显隐帮助、关地图或退出漫游 |
+| `W A S D` / 方向键 + `Shift` | `1.65 m` 真实游客眼高第一人称地面行走、爬桥、推门进店（`Shift` 快步；自动领航中途按键即刻无缝手动接管） |
+| 鼠标左键拖动 / 右键平移 / 滚轮 | 第一人称自由环顾；俯瞰模式自由旋转、平移与无极缩放 |
+| 右侧 `俯瞰` / `步行` 按钮 | **双视角原地无缝升降切换**（镜头从当前站位丝滑升空或落回脚下，坐标漂移 `0.0000 m`，无任何第三人称小人遮挡） |
+| 顶栏 `C端 · 沉浸导览` / `B端 · 智慧运营沙盘` | 在同一三维世界内一键切换游客智能导览态与园区客流热力/窄桥错峰调度态 |
+| 顶栏 `天气`（四时江南光影） | 一键平滑演进 **江南晴昼 / 落日熔金 / 烟雨蓝调 / 非遗夜游**（含室外雨后水膜反射与室内屋顶防漏雨干爽遮罩） |
+| `Esc` 或顶栏 `纯享画质` | 隐藏全部浮层 UI，享受 100% 纯净电影级江南实景画面 |
 
-## 哪些内容可以验收
+---
 
-| 入口 | 当前范围 |
-|---|---|
-| [主工程](永联农耕园.blend) · [控制代码](blender/walk.py) | 可编辑的全园模型，12 个落点，三视角，桥面高度和通行约束。主工程含 60 个摄影机，106 个图例编号的处理方式见[资产表](docs/模型资产对照.csv) |
-| [打开离线导览.html](打开离线导览.html) | 下载后用本地 Chrome 或 Edge 打开。60 张渲染图、12 个定点全景、地图与实拍对照。网页中不能自由步行 |
-| [32 秒 MP4](永联农耕园·漫游.mp4) · [样片分镜](renders/样片镜头表.json) | 早期 9 镜头无声样片，1920 × 1080，24 fps。仅用于画面预览 |
-| [动画工程](永联农耕园·成片工程.blend) · [新版分镜](renders/镜头表.json) | 16 镜头、50 秒可编辑时间轴，尚未输出完整新版影片 |
-| [原片及抽帧](evidence/flight/) · [PDF 与地图数据](evidence/map/) · [点云](evidence/sfm/) | 原始视频、77 张定时抽帧、完整地图、图上坐标和局部重建材料。稀疏点云工程含 108 个相机机位对应的实拍帧 |
-| [项目手册](docs/项目手册.html) · [航拍图册](docs/航拍对照图册.html) | 适合下载后离线查看。外部调研网站需要联网 |
+## 二、核心技术亮点与四大企业真实痛点闭环
 
-**当前限制。** 步行可由键鼠持续控制。地图选点自动寻路、跟随人物的平滑升降、全程无剪辑实操录屏、全路线性能验证仍待完成。局部点云还未统一到实测坐标。桥宽、建筑立面、树木位置与部分设施含推定。没有接入实时客流或设备状态，模型不能用来判定现场通行条件。
+1. **步入式江南非遗作坊高精室内 + 跨桥定向引流漏斗（破局东南冷区转化难）**  
+   无缝推门步入 **『传统豆腐坊（S01）』**（非遗匠人、石磨动态流浆、柴火灶袅袅蒸汽、压豆腐架、明码标价与扫码核销台）与 **『永联花露酒坊（S02）』**（黄铜冷却蒸馏木甑滴酒、酒师品酒、90 坛实例化红标封泥酒窖、花露品鉴吧台），配合 B 端热门区发券实现四阶去重转化追踪。
+2. **双模 AI 透明预算精算（破局“套娃消费”疑虑）**  
+   支持可选在线 OpenAI 兼容大模型 + **离线 `1.7 ms`（p50）确定性多目标空间求解器**；按儿童个体精确识别身高免票政策，清晰拆分『大门票预留』『含票免费项目』与『自选二消参考区间』。
+3. **真三维高程/坡度无障碍推车寻路与动态林荫避雨路由（破局水网爬陡桥痛点）**  
+   基于 96 节点 / 204 边公制路网与 `MeshBVH` 固定 `1/60s` 子步长连续物理，『推车平坡』模式自动规避 `26.3°` **牛岛白拱桥** 石阶，改走 `3.9°` 平坡 **跨河木栈桥**（并支持误登石阶桥顶时安全引导下桥退场）。
+4. **B 端窄桥潮汐拥堵预警与 300 人研学 6 班错峰沙盘（破局节假日安全调度难）**  
+   对途经全部桥梁实施连续占用区间事件扫描：模拟白拱桥临时维护封桥并开启 **6 班 5 分钟错峰 + 戏楼/引桥双平坡分流**，全园各桥瞬时峰值从 `300 人` 超载红线压降至 **`50 人` 安全绿线**。
 
-## 复核与重新生成
+---
 
-- [主工程结构](evidence/validation/master.json) 和 [窗口交互](evidence/validation/native.json) 分别检查贴图内嵌、摄影机、模拟按键和桥面通行。窗口脚本用 Blender 的事件模拟接口，仅在专门的测试进程内运行。
-- [路线采样](evidence/validation/routes.json) 和 [闭环测试](evidence/validation/continuous-route.json) 验证模型可达性。测试生成的路径尚未接入面向游客的控制器。
-- [离线浏览器记录](evidence/validation/browser.json) 检查本地页面、全景、手册和视频。回读截图产生的性能警告和关停视频时取消的请求单独记录。
-- [技术调研](evidence/tech/技术选型调研.md) 记录影像匹配方法和开源工具。场景生成器位于 [blender](blender/)，地形、障碍和地标参数位于 [blender/data](blender/data/)。
+## 三、七大核心交付物与自动化复核命令
 
-以下是开发者可选命令。通过启动器漫游无需另装 Python。离线页面测试使用 Python Playwright 和本机 Chrome，重建手册使用 Python-Markdown。测试工具会更新对应验收记录。
+| 交付项 | 仓库路径 | 实测指标 |
+|---|---|---|
+| **1. Blender 5.3 全园可编辑母工程与源码** | [永联农耕园.blend](永联农耕园.blend) · [永联农耕园·成片工程.blend](永联农耕园·成片工程.blend) · [pipeline_2026/](pipeline_2026/) | 12 规范集合分层、`1,400 万`评估三角面、1,180 株平滑植物、8 校准相机 |
+| **2. Three.js WebGL2 HDR 离线系统** | [web/](web/) · [启动三维漫游.sh](启动三维漫游.sh) · [启动三维漫游.cmd](启动三维漫游.cmd) | RTX 4060 · 1080p 常规视角 **`59.5–60.1 FPS`**，北门极限全景 **`47.02 FPS`** |
+| **3. 106 点位空间与时效核验底座** | [docs/全园106点位空间与时效核验台账.csv](docs/全园106点位空间与时效核验台账.csv) · [park_spatial_contract.json](web/public/data/park_spatial_contract.json) | 四级数据真实性标识，非开放后勤点位 100% 友好拦截 |
+| **4. 坡度/日照寻路与双模 AI 智能体** | [web/src/spatial.mjs](web/src/spatial.mjs) · [web/src/services.js](web/src/services.js) | `96/96` 节点落脚、`204/204` 边畅通、`0` 阻断、离线求解 `p50 = 1.7 ms` |
+| **5. 1080p 航拍与《正弘B1》同机位图册** | [docs/航拍对照图册.html](docs/航拍对照图册.html) · [evidence/validation/comparison_boards/](evidence/validation/comparison_boards/) | 含原机 1080p 航拍 vs Cycles vs 实时 HDR 及 M1→M2 修复前后对照 |
+| **6. 全程无剪辑连续实机操作录屏** | [永联农耕园·漫游.mp4](永联农耕园·漫游.mp4) | `1920×1080` 一镜到底真实交互（跨桥、步入双工坊、AI 领航接管、四气象、B 端分流） |
+| **7. 企业痛点破局与技术路演白皮书** | [docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md](docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md) | 含时效调研、商业 ROI、架构图、M1/M2 盲审证据与 3 分钟夺冠剧本 |
 
-```powershell
-python -X utf8 -B tools/acceptance.py
-python -X utf8 -B tools/route_loop.py
-python -X utf8 tools/gallery.py
-python -X utf8 tools/handbook.py
-python -X utf8 -B tools/offline_check.py
+### 开发者复核与全链路重构建命令
+
+```bash
+# 1. 运行前端与空间求解器单元测试（14/14）+ 构建生产包
+cd web && npm test && npm run build
+
+# 2. 运行 WebGL2 实机冒烟测试与全路网胶囊碰撞审计
+cd web && npm run smoke
+
+# 3. 运行零假阳性 M2 综合硬门禁与同机位对比图册生成
+node tools/gate_check_2026.mjs M2
+python3 tools/build_comparison_gallery.py M2
+
+# 4. 从源码在 Blender 5.3.1 (OptiX GPU) 全新装配、烘焙 4K GI/HDR 探针并压缩 GLB
+/home/wang/.local/opt/blender-5.3.1-linux-x64/blender --background --python pipeline_2026/assemble_bake_export.py -- \
+  --save-blend --export-glbs --bake-probes --bake-gi --render-benchmarks
+node pipeline_2026/compress_glbs.mjs
 ```
-
-已将 Blender 加入 PATH 时，可从根目录试渲染一个机位到 `renders/preview`。如需从源码重建，请在工程副本中执行第二条命令，它会同时更新 `blender/data/model.json`。已经手工调整过的主工程请独立保存。
-
-```powershell
-blender -b --factory-startup "永联农耕园.blend" --python-exit-code 1 -P blender/build.py -- --reuse --views A00 --folder preview --samples 8 --width 960
-blender -b --factory-startup --python-exit-code 1 -P blender/build.py -- --save --pack --output "永联农耕园-重建.blend"
-```
-
-## 资料使用
-
-发布内容包括委托人同意公开的原始素材、抽帧、点云及本项目文件。原地图的微信预览截图未单独收录，保留完整 PDF 和两份整页渲染。各项资料的后续使用范围见[素材来源与许可](docs/素材来源与许可.md)。

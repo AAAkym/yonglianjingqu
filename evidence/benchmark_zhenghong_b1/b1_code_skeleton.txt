@@ -1,0 +1,388 @@
+1: <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>TwinFlow 智巡 · 花园路商圈数字孪生 ... [LEN=25411]
+2: <canvas id="canvas" aria-label="花园路商圈三维数字孪生模型。左键拖动平移，右键拖动转向，滚轮朝指针缩放。" tabindex="0"></canvas>
+3: <div class="pins" aria-hidden="true"><button id="pin-north" hidden>正弘城</button><button id="pin-bank" hidden>交行钟楼</button><button id="pin-south" hidden>国贸 360</button></div>
+4: 
+5: <!-- Zone 4: 3D White Landmark Badges + Leader Lines -->
+6: <div class="ops-labels" id="opsLabelsLayer" aria-label="三维空间地标标牌">
+7:   <svg class="ops-leader-svg" id="opsLeaderSvg" aria-hidden="true"></svg>
+8:   <div id="opsTagList"></div>
+9: </div>
+10: 
+11: <!-- Zone 1: Google AI Studio Minimal Pure-White Top Bar (44px) -->
+12: <header class="ops-topbar" id="opsTopbar">
+13:   <div class="ops-top-left">
+14:     <div class="ops-brand">
+15:       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M10.9 7 7.1 16M13.1 7l3.8 9M8.2 18h7.6"/></svg>
+16:       <span>TwinFlow</span>
+17:     </div>
+18:     <span class="ops-sep" aria-hidden="true"></span>
+19:     <div class="ops-search" id="opsSearchWrap">
+20:       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.5 13.5 3.6 3.6"/></svg>
+21:       <input id="opsSearchInput" type="search" placeholder="搜索门店 / 锚点" autocomplete="off" aria-label="搜索门店或空间锚点">
+22:       <div class="ops-search-results" id="opsSearchResults" hidden></div>
+23:     </div><button disabled id="s03Entry" type="button" title="进入正弘 B1 暖食店" aria-label="进入正弘 B1 暖食店"><svg viewBox="0 0 40 40" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h30C31 34 10 34 5 21Zm9 13h12M19 16c5-5-5-6 1-12M12 16c4-4-4-5 0-9M27 16c4-4-4-5 0-9"/></svg><span>正弘 B1 暖食</span></button>
+24:   </div>
+25: 
+26:   <div class="ops-top-center">
+27:     <div class="ops-seg" id="opsRoleSwitch" role="tablist" aria-label="运行视角">
+28:       <button type="button" class="ops-seg-btn is-active" id="opsRoleB" data-role="B" role="tab" aria-selected="true">
+29:         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8"/><path d="M7 16.5h6M10 13.5v3"/></svg>
+30:         <span>B 端指挥</span>
+31:       </button>
+32:       <button type="button" class="ops-seg-btn" id="opsRoleC" data-role="C" role="tab" aria-selected="false">
+33:         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 14.8h2"/></svg>
+34:         <span>C 端随行</span>
+35:       </button>
+36:     </div>
+37:   </div>
+38: 
+39:   <div class="ops-top-right">
+40:     <button type="button" class="ops-tool-btn" id="opsCleanBtn" aria-label="隐藏界面" title="隐藏所有面板，只看 3D 画面（Esc 退出）">
+41:       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/><path d="M3.5 16.5 16.5 3.5"/></svg>
+42:       <span>隐藏界面</span>
+43:     </button>
+44:     <span class="ops-sep" aria-hidden="true"></span>
+45:     <button type="button" class="ops-tool-btn" id="opsRenderModeBtn" aria-label="切换实景与点云" title="切换实景蓝调与全局混合 LiDAR 点云">
+46:       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 2.5 7 10 11l7.5-4L10 3Z"/><path d="M2.5 10.5 10 14.5l7.5-4M2.5 14 10 18l7.5-4"/></svg>
+47:       <span class="ops-mode-split"><span class="ops-mode-part is-on" id="opsRenderCinema">实景</span><span class="ops-mode-div" aria-hidden="true"></span><span class="ops-mode-part" id="opsRenderCloud">点云</span></span>
+48:     </button>
+49:     <span class="ops-sep" aria-hidden="true"></span>
+50:     <div class="ops-pop-wrap">
+51:       <button type="button" class="ops-tool-btn tnum" id="opsEnvBtn" title="天气、光照与视角预设" aria-expanded="false" aria-controls="opsEnvPopover">
+52:         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.2 13h8.1a3.2 3.2 0 0 0 .5-6.36A4.5 4.5 0 0 0 6 7.4a2.8 2.8 0 0 0 .2 5.6Z"/><path d="M7.2 15.5 6.4 17M10.4 15.5l-.8 1.5M13.6 15.5l-.8 1.5"/></svg>
+53:         <span id="opsEnvLabel">细雨</span>
+54:       </button>
+55:       <div class="ops-popover" id="opsEnvPopover" hidden>
+56:         <div>
+57:           <div class="ops-pop-label" id="region">郑州 · 金水区</div>
+58:           <div style="font-size:13px;font-weight:600;color:var(--ops-ink)" id="name">花园路商圈</div>
+59:           <div style="font-size:11px;color:var(--ops-ink-2)" id="desc">正弘城至新田 360 广场国贸店</div>
+60:         </div>
+61:         <div>
+62:           <div class="ops-pop-label">场景时段</div>
+63:           <div class="env-group" role="group" aria-label="时间">
+64:             <button type="button" data-time="0" aria-pressed="false">午后<time>16:30</time></button>
+65:             <button type="button" data-time="1" aria-pressed="false">日落<time>18:10</time></button>
+66:             <button type="button" data-time="2" aria-pressed="true">蓝调<time>18:50</time></button>
+67:             <button type="button" data-time="3" aria-pressed="false">深宵<time>21:30</time></button>
+68:           </div>
+69:         </div>
+70:         <div>
+71:           <div class="ops-pop-label">气象状态</div>
+72:           <div class="env-group" role="group" aria-label="天气">
+73:             <button type="button" data-weather="clear" aria-pressed="false">晴朗</button>
+74:             <button type="button" data-weather="wet" aria-pressed="true">雨后</button>
+75:             <button type="button" data-weather="drizzle" aria-pressed="false">细雨</button>
+76:             <button type="button" data-weather="snow" aria-pressed="false">雪天</button>
+77:           </div>
+78:         </div>
+79:         <details id="jumps">
+80:           <summary>位置与视角预设 ▾</summary>
+81:           <div class="jumpmenu">
+82:             <div class="locs">
+83:               <button type="button" id="all">商圈全景</button>
+84:               <button type="button" id="north">正弘城</button>
+85:               <button type="button" id="facade">正弘城转角幕墙</button>
+86:               <button type="button" id="streetCorner">正弘城街面仰视</button>
+87:               <button type="button" id="entry">正弘城入口</button>
+88:               <button type="button" id="dongfeng">东风路站 F 口</button>
+89:               <button type="button" id="guanhutun">关虎屯站 H 口</button>
+90:               <button type="button" id="bank">路口 · 交行钟楼</button>
+91:               <button type="button" id="bankReflection">钟楼路面倒影</button>
+92:               <button type="button" id="skyline">花园路天际线</button>
+93:               <button type="button" id="shixi">东风路西段</button>
+94:               <button type="button" id="shixiStreet">东风路沿街橱窗</button>
+95:               <button type="button" id="kaixuan">凯旋广场</button>
+96:               <button type="button" id="wanda">万达坊街面</button>
+97:               <button type="button" id="dennis">丹尼斯花园店</button>
+98:               <button type="button" id="guomaoAerial">国贸 360 俯瞰</button>
+99:               <button type="button" id="guomaoArc">国贸 360 弧屏</button>
+100:               <button type="button" id="south">国贸 360</button>
+101:               <button type="button" id="guomaoEast">国贸 360 花园路侧</button>
+102:               <button type="button" id="corner">国贸街角</button>
+103:             </div>
+104:             <div id="saved"></div>
+105:             <button type="button" id="saveView">＋ 保存当前视角</button>
+106:           </div>
+107:         </details>
+108:         <div class="ops-pop-foot">
+109:           <button type="button" class="ops-mini-btn" id="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M2 1l9 5-9 5z"/></svg><span id="playText">播放巡游</span></button>
+110:           <button type="button" class="ops-mini-btn" id="sourceButton">模型说明</button>
+111:         </div>
+112:       </div>
+113:     </div>
+114:   </div>
+115: </header>
+116: 
+117: <button type="button" class="ops-restore-clean" id="opsRestoreCleanBtn" hidden>显示界面（Esc）</button>
+118: 
+119: <!-- Zone 2: Top-Left Compact Pure-White Card (~304px) -->
+120: <aside class="ops-panel" id="opsPanel" aria-label="运营调度控制台">
+121:   <!-- B-Side Command View -->
+122:   <div id="opsPanelB">
+123:     <div class="ops-card-head">
+124:       <div class="ops-hero-wrap">
+125:         <svg class="ops-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-7"/></svg>
+126:         <div>
+127:           <div class="ops-hero-val tnum" id="opsHeroValue">81.0%</div>
+128:           <div class="ops-hero-sub" id="opsHeroSub">25 分钟内入座率</div>
+129:         </div>
+130:       </div>
+131:       <div class="ops-head-right">
+132:         <span class="ops-delta-pill tnum" id="opsHeroDelta" title="AI 全局最优比人工基线高出的百分点">较人工 +17.8 个点</span>
+133:         <button type="button" class="ops-icon-btn" id="opsCollapseBtn" title="收起/展开面板" aria-expanded="true">
+134:           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+135:         </button>
+136:       </div>
+137:     </div>
+138: 
+139:     <div class="ops-panel-body" id="opsPanelBodyB">
+140:       <div class="ops-strats" id="opsStratList" role="radiogroup" aria-label="调度策略对比">
+141:         <button type="button" class="ops-strat-row" data-strategy="baseline">
+142:           <span class="ops-strat-name">人工基线</span>
+143:           <span class="ops-bar-track"><span class="ops-bar-fill" id="opsBarBaseline" style="width:63.2%"></span></span>
+144:           <span class="ops-strat-pct tnum" id="opsPctBaseline">63.2%</span>
+145:         </button>
+146:         <button type="button" class="ops-strat-row" data-strategy="greedy">
+147:           <span class="ops-strat-name">局部贪心</span>
+148:           <span class="ops-bar-track"><span class="ops-bar-fill" id="opsBarGreedy" style="width:80.2%"></span></span>
+149:           <span class="ops-strat-pct tnum" id="opsPctGreedy">80.2%</span>
+150:         </button>
+151:         <button type="button" class="ops-strat-row is-active" data-strategy="mcmf">
+152:           <span class="ops-strat-name">AI 全局最优</span>
+153:           <span class="ops-bar-track"><span class="ops-bar-fill" id="opsBarMcmf" style="width:81.0%"></span></span>
+154:           <span class="ops-strat-pct tnum" id="opsPctMcmf">81.0%</span>
+155:         </button>
+156:       </div>
+157: 
+158:       <div class="ops-chips" id="opsEventChips" aria-label="突发情景事件">
+159:         <button type="button" class="ops-chip is-active is-triggered" data-event="drizzle" aria-pressed="true"><span>✓ 18:35</span><span>细雨</span></button>
+160:         <button type="button" class="ops-chip is-active is-armed" data-event="jhClosure" aria-pressed="true"><span>18:50</span><span>封控</span></button>
+161:         <button type="button" class="ops-chip is-active is-armed" data-event="metroPulse" aria-pressed="true"><span>19:20</span><span>脉冲</span></button>
+162:         <button type="button" class="ops-chip is-active is-armed" data-event="mallClosing" aria-pressed="true"><span>21:15</span><span>闭店</span></button>
+163:       </div>
+164: 
+165:       <button type="button" class="ops-cta" id="opsSwapBtn">⇄ 查看 3D 置换链</button>
+166: 
+167:       <div class="ops-swap-box" id="opsSwapBox" hidden>
+168:         <div class="ops-swap-title">
+169:           <span title="固定的复现快照，不随时间轴变化">置换链证明 · 快照 18:40 细雨</span>
+170:           <button type="button" class="ops-icon-btn" id="opsSwapCloseBtn" title="关闭">✕</button>
+171:         </div>
+172:         <div class="ops-swap-meta" id="opsSwapSummary"></div>
+173:         <button type="button" class="ops-cta is-secondary" id="opsCounterfactualBtn">反事实校验：强制把正弘 B1 给 A 组</button>
+174:         <div class="ops-swap-cf" id="opsCounterfactualOut" hidden></div>
+175:       </div>
+176: 
+177:       <div class="ops-subtabs" id="opsSubTabs">
+178:         <button type="button" class="ops-subtab" data-tab="stores" aria-expanded="false"><span>门店路网</span><svg class="ops-subtab-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+179:         <button type="button" class="ops-subtab" data-tab="copilot" aria-expanded="false"><span>副驾驶</span><svg class="ops-subtab-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+180:         <button type="button" class="ops-subtab" data-tab="ledger" aria-expanded="false"><span>台账·报告</span><svg class="ops-subtab-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+181:       </div>
+182: 
+183:       <div class="ops-drawer" id="opsDrawerBody" hidden>
+184:         <div id="opsTabStores" hidden></div>
+185:         <div id="opsTabCopilot" hidden></div>
+186:         <div id="opsTabLedger" hidden></div>
+187:       </div>
+188:     </div>
+189:   </div>
+190: 
+191:   <!-- C-Side Follow & Dining Loop View (replaces B-Side cleanly) -->
+192:   <div id="opsPanelC" hidden>
+193:     <div class="ops-c-head">
+194:       <div>
+195:         <div class="ops-c-title">C 端随行导航与锁桌闭环</div>
+196:         <div class="ops-c-sub" id="opsCStatusSub" aria-live="polite">模拟取号 → 报价锁桌 → 3D 街面跟拍 → 核销</div>
+197:       </div>
+198:       <button type="button" class="ops-mini-btn" id="opsCResetBtn">重置</button>
+199:     </div>
+200:     <div class="ops-panel-body" id="opsPanelBodyC">
+201:       <div class="ops-step-box" id="opsCForm">
+202:         <div class="ops-field">
+203:           <label for="opsCOriginSelect">出发锚点 / 原排队店</label>
+204:           <select id="opsCOriginSelect"></select>
+205:         </div>
+206:         <div class="ops-btn-row">
+207:           <div class="ops-field">
+208:             <label for="opsCSizeSelect">就餐人数</label>
+209:             <select id="opsCSizeSelect">
+210:               <option value="2" selected>2 人桌</option>
+211:               <option value="4">4 人桌</option>
+212:               <option value="6">6 人桌</option>
+213:             </select>
+214:           </div>
+215:           <div class="ops-field">
+216:             <label for="opsCOutdoorSelect">雨雪露天上限</label>
+217:             <select id="opsCOutdoorSelect">
+218:               <option value="0" selected>0 秒（未带伞）</option>
+219:               <option value="180">≤ 3 分钟</option>
+220:               <option value="360">≤ 6 分钟</option>
+221:             </select>
+222:           </div>
+223:         </div>
+224:         <label class="ops-check"><input type="checkbox" id="opsCAccessibleCheck"> 需要无障碍 / 零高架通道</label>
+225:         <button type="button" class="ops-cta" id="opsCTicketBtn">模拟取号并获取 AI 推荐</button>
+226:       </div>
+227: 
+228:       <div class="ops-step-box" id="opsCQuotesBox" hidden>
+229:         <div class="ops-kv-row"><strong>推荐方案与排除说明</strong><span class="ops-badge is-blue tnum" id="opsCPartyBadge"></span></div>
+230:         <div class="ops-list" id="opsCQuotesList"></div>
+231:         <div class="ops-note" id="opsCExclusionsNote"></div>
+232:       </div>
+233: 
+234:       <div class="ops-step-box" id="opsCJourneyBox" hidden>
+235:         <div class="ops-kv-row"><strong id="opsCJourneyStore"></strong><span class="ops-badge is-ok tnum" id="opsCLockTimer" title="锁桌保留倒计时（分:秒），到期自动释放">锁桌剩 22:00</span></div>
+236:         <div class="ops-note tnum" id="opsCJourneyMeta"></div>
+237:         <div class="ops-kv-row ops-note tnum"><span>步行进度</span><span id="opsCWalkPct">0%</span></div>
+238:         <div class="ops-bar-track" title="沿推荐路线的步行进度"><div class="ops-bar-fill" id="opsCWalkProgress" style="width:0%" role="progressbar" aria-label="步行进度" aria-valuenow="0"></div></div>
+239:         <div class="ops-walk-ctrl-row" role="group" aria-label="街面跟拍控制">
+240:           <button id="opsCWalkSpeedBtn" type="button" class="ops-walk-ctrl-btn" title="切换街面步行跟拍倍速">跟拍 1×</button>
+241:           <button id="opsCWalkPauseBtn" type="button" class="ops-walk-ctrl-btn" title="暂停或继续街面跟拍">暂停跟拍</button>
+242:         </div>
+243:         <div class="ops-btn-row">
+244:           <button type="button" class="ops-mini-btn" id="opsCRerouteBtn">触发在途封控重算</button>
+245:           <button type="button" class="ops-mini-btn" id="opsCPreorderBtn">模拟预点单</button>
+246:         </div>
+247:         <div class="ops-swap-cf" id="opsCRerouteConfirm" hidden></div>
+248:         <div class="ops-note" id="opsCPreorderNote" hidden></div>
+249:         <button type="button" class="ops-cta" id="opsCCheckinBtn">模拟到店核销入座</button>
+250:       </div>
+251:     </div>
+252:   </div>
+253: </aside>
+254: 
+255: <!-- Zone 4: Point-Cloud Bottom-Left Legend -->
+256: <div class="ops-legend" id="opsCloudLegend" data-mode="cinema" hidden>
+257:   <span class="ops-legend-item" data-legend="cinema"><span class="ops-dot is-hot"></span>排队预警</span>
+258:   <span class="ops-legend-item" data-legend="cinema"><span class="ops-dot is-ok"></span>余桌可承接</span>
+259:   <span class="ops-legend-item" data-legend="cinema"><span class="ops-line-swatch"></span>分流路线</span>
+260:   <span class="ops-legend-item" data-legend="cloud"><span class="ops-dot is-hot"></span>密度峰值</span>
+261:   <span class="ops-legend-item" data-legend="cloud"><span class="ops-dot is-ok"></span>余桌承接</span>
+262:   <span class="ops-legend-item" data-legend="cloud"><span class="ops-dot is-blue"></span>高程点云</span>
+263:   <span class="ops-note">模拟仿真</span>
+264: </div>
+265: 
+266: <!-- Zone 3: Bottom Slim Timeline Bar -->
+267: <div class="ops-timeline" id="opsTimeline" aria-label="16:00 至 23:00 仿真时间轴">
+268:   <button type="button" class="ops-play-btn" id="opsSimPlayBtn" title="播放/暂停仿真时钟" aria-label="播放/暂停">
+269:     <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path id="opsSimPlayIcon" d="M2 1.2 10.5 6 2 10.8z"/></svg>
+270:   </button>
+271:   <span class="ops-time-end tnum">16:00</span>
+272:   <div class="ops-slider-wrap">
+273:     <div class="ops-time-pill tnum" id="opsTimePill">18:35</div>
+274:     <input id="opsTimeSlider" type="range" min="57600" max="82800" step="60" value="66900" aria-label="仿真时刻">
+275:     <button type="button" class="ops-tick-btn is-label-end" style="left: 36.90%" data-label="细雨" data-jump-sec="66900" title="跳至 18:35 突发细雨"></button>
+276:     <button type="button" class="ops-tick-btn is-label-start" style="left: 40.48%" data-label="封控" data-jump-sec="67800" title="跳至 18:50 关虎屯 J/H 封控"></button>
+277:     <button type="button" class="ops-tick-btn is-label-start" style="left: 47.62%" data-label="脉冲" data-jump-sec="69600" title="跳至 19:20 东风路地铁脉冲"></button>
+278:     <button type="button" class="ops-tick-btn" style="left: 75.00%" data-label="闭店" data-jump-sec="76500" title="跳至 21:15 双 Mall 闭店接力"></button>
+279:   </div>
+280:   <span class="ops-time-end tnum">23:00</span>
+281:   <button type="button" class="ops-speed-btn tnum" id="opsSpeedBtn" title="切换仿真倍速">1× ▾</button>
+282: </div>
+283: 
+284: <div class="credit">© OpenStreetMap 贡献者 · Shi et al. / Overture · Wu et al. / CNBH-10m · 车辆 vicent091036 / CC BY 4.0 · 商圈运营数据均为纯仿真模拟</div>
+285: <div class="line" id="line" hidden></div>
+286: <div id="loading" class="status" role="status"><b>TwinFlow</b><span id="loadingText">正在准备商圈模型…</span></div>
+287: 
+288: <dialog id="info">
+289:   <h2>模型与仿真口径说明</h2>
+290:   <p>左键拖动平移，右键或 Shift+左键转向，滚轮朝光标缩放，Alt+左键绕构件旋转。右上角可切换实景蓝调 / 全局混合 LiDAR 点云、纯净视口、时段天气与预设机位。</p>
+291:   <p>本系统所有 12 家餐饮门店名称、排队队列、余桌令牌、预点单及核销流均为<strong>纯离线仿真模拟数据</strong>，不接入任何真实商业系统、不涉及真实支付；18:50 关虎屯 J/H 过街通道封控为锚定公开维修公告的假设推演开关。</p>
+292:   <p>正弘城转角、交行钟楼、国贸 360 临街面和东风路站 F 口参考现场照片及 2025–2026 年公开图文重建。局部尺寸、灯光与广告内容为示意。选择「正弘城街面仰视」，搭配「深宵」与「细雨」可查看雨夜效果。雪天会模拟飘雪、积雪与车辙，步速和露天限制沿用细雨规则。</p>
+293:   <p>三维模型覆盖郑州金水区花园路核心商圈（约 1.91 × 0.75 km），道路与轮廓源自 OpenStreetMap（ODbL）、Shi 等人东亚建筑数据（CC BY 4.0 via Overture）、Wu 等人 CNBH-10m（CC BY 4.0）、Poly Haven（CC0）及 Ferrari 458 Italia（vicent091036 / CC BY 4.0）。</p>
+294:   <form method="dialog"><button>关闭</button></form>
+295: </dialog>
+296: 
+297: <script type="text/plain" id="opsWorkerJS">(()=>{var Ee="2026.12.v1",Me="huayuan-tiered-v1",ke="mcmf-v1";var X=e=>e==="drizzle"||e==="snow";var j={drizzle:{id:"drizzle",title:"\u7A81\u53D1\u7EC6\u96E8",shortLabel:"18:35  ... [LEN=72927]
+298: </script><script type="application/octet-stream" id="dracoJS" data-compression="gzip">H4sIAAAAAAACA81d+3Paurb+nb+CcPfl2AeXHdI2uweqZEhC2rRJSBPoKzfD+MWjGEOwSUIT/ve79LAt2xIY0u6zpzONLS19+rS0tPREvtOn+T9+eOZ4NEHs79PT46LGnsvw/8 ... [LEN=106887]
+299: </script><script id="s03Programs" type="application/octet-stream">H4sIAAAAAAACA9y9iZIjyXEo+Csp0VYGJBLZyMTNGlBWB6q7VtVVtVXoHg4PK8sCsqqSgwIwOKoLTY3Z6vHxkvhIiXpL6iBFHdSTVm8lPUpP11DcZ7bfou6e+Yt1j/tKANU9HB00abqQ4eHh4eHh4eHh4f ... [LEN=73338]
+300: #s03Entry{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid #d6b99477;border-radius:18px;background:#fff7ed;color:#79502d;line-height:1.3;font-family:inherit;font-size:12px;font-weight:550;white-space:nowrap;padding:0 11px;cursor:pointer;height:30px}
+301: #s03Entry:hover{background:#feecd6}
+302: #s03Entry:disabled{opacity:.52}
+303: #s03Entry svg{width:17px;height:17px}
+304: #s03Dialog{position:fixed;inset:0;margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:#251c15;color:#fff8ef;overflow:hidden}
+305: #s03Dialog::backdrop{background:#251c15}
+306: #s03Frame{display:block;width:100%;height:100%;border:0;color-scheme:normal}
+307: #s03Message{position:absolute;inset:0;display:flex;flex-direction:column;gap:19px;align-items:center;justify-content:center;background:#251c15;font-size:14px}
+308: #s03Message[hidden]{display:none}
+309: #s03Message strong{font:700 36px serif;color:#f6cc8e}
+310: #s03Message button{border:1px solid #fff4d865;color:#ffefd9;border-radius:25px;cursor:pointer;background:none;padding:8px 17px}
+311: @media(max-width:1390px){.ops-top-left #opsSearchWrap{width:clamp(117px,14vw,220px)}}
+312: @media(max-width:1120px){#s03Entry span{display:none}#s03Entry{padding:0 7px}}
+313: </style>
+314: <dialog id="s03Dialog" aria-label="正弘 B1 暖食店三维体验">
+315:   <iframe id="s03Frame" title="正弘 B1 暖食" allow="fullscreen"></iframe>
+316:   <div id="s03Message"><strong>暖 食</strong><span role="status">正弘 B1 · 正在进入三维空间</span><div><button id="s03Retry" hidden>重新进入</button> <button id="s03Back">返回商圈</button></div></div>
+317: </dialog>
+318: <script>(()=>{function G(){let e=document.getElementById("s03Programs"),n=e?window.S03Decoder.inflate(e.textContent).json().catch(()=>null):null;e?.remove();let i=!1,t,c=new Map;function o(s,l){let u=t.createShader(s);re ... [LEN=521]
+319: `);for(let[h,y,g]of M){let S=V(h),v=V(y),j=w(S,v,g);if(c.has(j))continue;let O=o(t.VERTEX_SHADER,S),F=o(t.FRAGMENT_SHADER,v),_=t.createProgram();t.attachShader(_,O),t.attachShader(_,F),g!=null&&t.bindAttribLocation(_,0,g ... [LEN=3918]
+320: </script>
+321: <script type="application/octet-stream" id="appJS" data-compression="gzip">H4sIAAAAAAACA+S9CXfbuq4w+lfSrH17PNCuh4xO1a40SdvsnTTZGTpl5fpTZNpWK0uuJMd2Wr/f/gCQlEhJTtLunvPu/V4HiwRIEJxAkATJUqlsvfh+a4cr/sw6ufnCnbje433X56dhMOZhP ... [LEN=531544]
+322: (() => {
+323:   const domReady = document.readyState === 'loading'
+324:     ? new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }))
+325:     : Promise.resolve();
+326:   async function inflateEl(id) {
+327:     const el = document.getElementById(id);
+328:     if (!el) throw new Error('Missing payload element #' + id);
+329:     const comp = el.dataset.compression || '';
+330:     const b64 = el.textContent.trim();
+331:     el.textContent = '';
+332:     el.remove();
+333:     const u8 = Uint8Array.fromBase64
+334:       ? Uint8Array.fromBase64(b64)
+335:       : Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+336:     return comp
+337:       ? new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream(comp))).arrayBuffer()
+338:       : u8.buffer;
+339:   }
+340:   const showBootError = (() => {
+341:     let logged = false;
+342:     return (err) => {
+343:       if (logged) return;
+344:       logged = true;
+345:       console.error(err);
+346:       const t = document.getElementById('loadingText');
+347:       if (t) t.textContent = '模型脚本解压失败，请使用现代桌面浏览器。';
+348:     };
+349:   })();
+350:   const appPromise = inflateEl('appJS');
+351:   const dracoJS = inflateEl('dracoJS');
+352:   const dracoWASM = inflateEl('dracoWASM');
+353:   appPromise.catch(showBootError);
+354:   dracoJS.catch(() => {});
+355:   dracoWASM.catch(() => {});
+356:   window.__twinPreload = { domReady, dracoJS, dracoWASM };
+357:   window.__twinBootModel = () => {
+358:     delete window.__twinBootModel;
+359:     const modelPromise = inflateEl('modelbytes');
+360:     modelPromise.catch(() => {});
+361:     window.__twinPreload.modelbytes = modelPromise;
+362:     appPromise.then((buf) => {
+363:       const s = document.createElement('script');
+364:       s.textContent = new TextDecoder().decode(buf);
+365:       document.head.appendChild(s);
+366:     }).catch(showBootError);
+367:   };
+368: })();
+369: </script><script type="application/octet-stream" id="modelbytes" data-compression="gzip">H4sIAAAAAAACA+y97c5ky3UeJvgCcg2DAySRgXcKVatWfemfxDi2A9syItlBEMyPY/mEJkCRBEkJEQTfQy7Zz6ra31172Gv3dPfuPkPbNM9M7/f0++yq9b2e55e//tv//V/ ... [LEN=32409788]
+370: 
+371: <script type="application/octet-stream" id="roomGLB">H4sIAAAAAAACA9S93ZNlV3Un6OiX+TeIepqJSaX39wdvNrZjusc2HcD09IQjw1FIZah2qUpRKhnTDkUAahASQhIIJAQSkpAwYJsPAQ1CAhQxf4sys+p1nuZx1jqZee/+rXNyr3POvRI9D4i6N+/Z5+yz9l77t75+61M3PvE ... [LEN=7106918]
+372: 
+373: 
+374: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=298537]
+375: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=310529]
+376: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=299441]
+377: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=240573]
+378: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=145073]
+379: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=375421]
+380: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=245629]
+381: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=430253]
+382: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=265553]
+383: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=1127325]
+384: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=1312889]
+385: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=244157]
+386: <script type="application/octet-stream" data-s03-image="image/jpeg">/9j/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM ... [LEN=247625]
+387: <script type="application/octet-stream" id="roomProbe">H4sIAAAAAAACA0y3Y5RmwbK1W7Zt27Zt27Zt28bbZdu2bds2utRVXXV7n33Gud/zP8fKGXNGZCx8YipOTg52VhZmJgZ6OhomHgERCRkFFQ0dAxMLQ53/BwNTawc374CwmMR0QFF9cWaMv7O5trwwOw0u4v8DDMT/AxgIM ... [LEN=2571054]
+388: 

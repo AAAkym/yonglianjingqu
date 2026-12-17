@@ -28,3 +28,13 @@ Desktop.ini
 /assets/textures/aerial_rocks_04.jpg
 /assets/textures/grass_path_3.jpg
 /*.zip
+/DJI_0720.MP4
+/pipeline_2026/raw_glbs/
+/assets/textures_pbr/
+/evidence/raw_2026/3D精度对标样板_正弘B1.html
+/evidence/flight/frames/*.jpg
+!/evidence/flight/frames/*[05].jpg
+/renders/2026_realtime/M3_*/
+/evidence/validation/comparison_boards/M3_*/
+/web/node_modules/
+/web/.qa/

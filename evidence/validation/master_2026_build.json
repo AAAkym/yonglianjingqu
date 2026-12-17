@@ -1,0 +1,131 @@
+{
+  "gpu": "OPTIX:NVIDIA GeForce RTX 4060 Laptop GPU",
+  "modules": {
+    "squad1_terrain_water_bridges": {
+      "01_Terrain_And_Paving": {
+        "meshes": 57,
+        "triangles": 617116
+      },
+      "02_Water_And_Riparian": {
+        "meshes": 1391,
+        "triangles": 609423
+      },
+      "03_Bridges_Hero": {
+        "meshes": 98,
+        "triangles": 291408
+      }
+    },
+    "squad2_workshops_indoors": {
+      "exterior_objects": 693,
+      "interior_objects": 243,
+      "courtyard_shops": 30,
+      "walkin_interiors": [
+        "S01",
+        "S02"
+      ],
+      "stone_mill_glb": true
+    },
+    "squad3_landmarks_rides_gates": {
+      "collections": {
+        "06_FerrisWheel_And_Rides": {
+          "meshes": 53,
+          "triangles": 248744
+        },
+        "07_CowIsland_Hero": {
+          "meshes": 11,
+          "triangles": 58188
+        },
+        "08_Gates_And_SportsHall": {
+          "meshes": 21,
+          "triangles": 108018
+        }
+      },
+      "fence_posts": 89,
+      "cow": "ColabAI_cow_statue",
+      "ox_plow": "ColabAI_ox_plow"
+    },
+    "squad4_zones_foliage_skyline": {
+      "collections": {
+        "09_WaterPark_And_PetPark": 101,
+        "10_Agriculture_And_Camp": 190,
+        "11_Foliage_And_Trees": 4286,
+        "12_Surrounding_Skyline": 2
+      },
+      "ai_animal_instances": 9,
+      "rice_patches": 176,
+      "wildflower_patches": 246,
+      "tree_instances": 2020,
+      "plant_species": {
+        "Camphor_Tree": 852,
+        "Weeping_Willow": 193,
+        "Dawn_Redwood": 509,
+        "Osmanthus_Shrub": 346,
+        "Plum_Blossom_Tree": 46,
+        "Flower_Planter": 74
+      },
+      "planting_areas": {
+        "Liugan_Redwood_Avenue": 44,
+        "Ranch_Redwood_Row": 35,
+        "Feimili_Plum_Grove": 46,
+        "North_Woodland": 510,
+        "Feimili_Camphor": 198,
+        "F06_Magnolia_Avenue": 24,
+        "Shelterbelt": 149,
+        "Ferris_Backdrop": 103,
+        "West_Wharf_Bank": 86,
+        "Workshop_Quay": 37,
+        "Canal_West_Bank": 94,
+        "Canal_East_Bank": 102,
+        "Canal": 147,
+        "Feimili_Garden": 64,
+        "Feimili_Island": 69,
+        "Park": 312
+      },
+      "min_clearance_m": {
+        "nav": 3.895,
+        "bridge_edge": 4.157,
+        "poi_center": 7.508
+      },
+      "avenues": 2,
+      "town_delegated_to": "gen_yonglian_town"
+    },
+    "squad5_yonglian_town": {
+      "collections": {
+        "13_Yonglian_Town_Hero": 40,
+        "14_Yonglian_Town_Districts": 688,
+        "15_Yonglian_Horizon_And_Industry": 52
+      },
+      "golden_finger_three_xyz": [
+        -556.24,
+        0.45,
+        -489.32
+      ],
+      "plaza_center_three_xyz": [
+        -544.78,
+        0.45,
+        -520.8
+      ],
+      "roundabout_three_xyz": [
+        -388.0,
+        0.45,
+        -98.0
+      ],
+      "shophouses": 68,
+      "villas_5f": 61,
+      "slabs_11f": 16,
+      "highrises": 28,
+      "town_trees": 395,
+      "parked_cars": 52
+    }
+  },
+  "scene_audit": {
+    "mesh_objects": 7894,
+    "unique_meshes": 1164,
+    "uv2_lightmapped_objects": 0,
+    "materials": 278,
+    "images": 77,
+    "evaluated_triangles": 36055908,
+    "missing_uv_objects": 0
+  },
+  "elapsed_sec": 175.43
+}

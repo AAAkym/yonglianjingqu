@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#123e38" />
+    <title>苏州江南农耕文化园 · 永联游园志</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="park" aria-label="江南农耕文化园三维实景"></canvas>
+    <section id="loading">
+      <div>
+        <b>永联</b>
+        <h1>江南农耕文化园</h1>
+        <p id="progress">铺开江南水乡</p>
+      </div>
+    </section>
+    <main id="ui" hidden>
+      <div id="pins"></div>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 44 52" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="50" rx="6" fill="#a4422f" />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              d="M6 27q8 3 15-8q8 10 17 7M10 26v11m24-11v10M16 25v10m12-10v10M7 38q7-4 15-1t15 0M7 43q7-4 15-1t15 0"
+            />
+            <circle cx="28" cy="13" r="5" fill="currentColor" />
+          </svg>
+          <div>
+            <h1>江南农耕文化园</h1>
+            <small>苏州 · 张家港　/　永联</small>
+          </div>
+        </div>
+        <div id="roles" class="glass switch">
+          <button data-action="role:C">C端 · 沉浸导览</button
+          ><button data-action="role:B">B端 · 智慧运营沙盘</button>
+        </div>
+        <div class="glass tools">
+          <button data-action="weather">
+            <i data-icon="sun"></i><span id="weatherName">江南晴昼</span>⌄</button
+          ><button data-action="audio" title="开启空间声景" aria-label="空间声景">
+            <i data-icon="mute"></i></button
+          ><button data-action="clean" title="纯享画质 · Esc" aria-label="纯享画质">
+            <i data-icon="clean"></i>
+          </button>
+        </div>
+      </header>
+      <div id="weatherList" class="paper" hidden></div>
+      <aside id="drawer" class="paper" hidden></aside>
+      <div class="views glass">
+        <button data-action="home" title="全园总览"><span id="compass">北</span></button>
+        <button data-action="view:god"><i data-icon="map"></i>俯瞰</button>
+        <button data-action="view:fp"><i data-icon="walk"></i>步行</button>
+      </div>
+      <div id="status"></div>
+      <div id="nav" class="glass" hidden></div>
+      <button id="opsStatus" class="glass" data-action="ops" aria-live="polite" hidden></button>
+      <footer class="glass">
+        <button data-action="search"><i data-icon="search"></i>找景点</button>
+        <button data-action="ai" class="primary"><i data-icon="spark"></i>AI 行程</button>
+        <button data-action="craft"><i data-icon="craft"></i>非遗工坊</button>
+        <button data-action="demos"><i data-icon="play"></i>演示</button>
+      </footer>
+      <div id="toast" role="status" hidden></div>
+      <div id="pad" hidden>
+        <button data-key="KeyW">↑</button><button data-key="KeyA">←</button
+        ><button data-key="KeyS">↓</button><button data-key="KeyD">→</button>
+      </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

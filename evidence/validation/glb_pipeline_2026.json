@@ -1,0 +1,103 @@
+{
+  "chunks": {
+    "park_landmarks_rides.glb": {
+      "raw_mb": 44.66,
+      "draco_mb": 17.94,
+      "meshes": 74,
+      "primitives": 526,
+      "materials": 54,
+      "textures": 21,
+      "vertices": 779078,
+      "triangles": 527350,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_draco_mesh_compression"
+      ]
+    },
+    "park_terrain_water_bridges.glb": {
+      "raw_mb": 139.44,
+      "draco_mb": 32.43,
+      "meshes": 184,
+      "primitives": 339,
+      "materials": 35,
+      "textures": 28,
+      "vertices": 3168655,
+      "triangles": 1761655,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_draco_mesh_compression"
+      ]
+    },
+    "park_workshops_indoors.glb": {
+      "raw_mb": 436.56,
+      "draco_mb": 79.23,
+      "meshes": 688,
+      "primitives": 2839,
+      "materials": 53,
+      "textures": 36,
+      "vertices": 10649352,
+      "triangles": 6297448,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_texture_transform",
+        "KHR_draco_mesh_compression"
+      ]
+    },
+    "park_yonglian_town.glb": {
+      "raw_mb": 24.39,
+      "draco_mb": 20.17,
+      "meshes": 56,
+      "primitives": 279,
+      "materials": 55,
+      "textures": 42,
+      "vertices": 142436,
+      "triangles": 101060,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_texture_transform",
+        "KHR_draco_mesh_compression"
+      ]
+    },
+    "park_zones_foliage_skyline.glb": {
+      "raw_mb": 66.41,
+      "draco_mb": 25.37,
+      "meshes": 112,
+      "primitives": 600,
+      "materials": 69,
+      "textures": 28,
+      "vertices": 1369823,
+      "triangles": 980496,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_draco_mesh_compression"
+      ]
+    }
+  },
+  "totals": {
+    "raw_mb": 711.46,
+    "draco_mb": 175.14,
+    "meshes": 1114,
+    "primitives": 4583,
+    "materials": 266,
+    "textures": 155,
+    "vertices": 16109344,
+    "triangles": 9668009,
+    "extensions_used": [
+      "EXT_texture_webp",
+      "KHR_draco_mesh_compression",
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
+      "KHR_texture_transform"
+    ]
+  }
+}

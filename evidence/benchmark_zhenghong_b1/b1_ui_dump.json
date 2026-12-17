@@ -1,0 +1,726 @@
+{
+  "uiDump": {
+    "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+    "buttons": [
+      {
+        "i": 0,
+        "id": "pin-north",
+        "cls": "label-left",
+        "text": "正弘城",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 1,
+        "id": "pin-bank",
+        "cls": "",
+        "text": "交行钟楼",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 2,
+        "id": "pin-south",
+        "cls": "",
+        "text": "国贸 360",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 3,
+        "id": "",
+        "cls": "ops-tag",
+        "text": "正弘城 · 排队预警",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 4,
+        "id": "",
+        "cls": "ops-tag",
+        "text": "万达坊餐吧 · 接力中",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 5,
+        "id": "",
+        "cls": "ops-tag",
+        "text": "国贸360 · 余桌可承接",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 6,
+        "id": "s03Entry",
+        "cls": "",
+        "text": "正弘 B1 暖食",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 7,
+        "id": "opsRoleB",
+        "cls": "ops-seg-btn is-active",
+        "text": "B 端指挥",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "role": "B"
+        }
+      },
+      {
+        "i": 8,
+        "id": "opsRoleC",
+        "cls": "ops-seg-btn",
+        "text": "C 端随行",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "role": "C"
+        }
+      },
+      {
+        "i": 9,
+        "id": "opsCleanBtn",
+        "cls": "ops-tool-btn",
+        "text": "隐藏界面",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 10,
+        "id": "opsRenderModeBtn",
+        "cls": "ops-tool-btn",
+        "text": "实景 点云",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 11,
+        "id": "opsEnvBtn",
+        "cls": "ops-tool-btn tnum",
+        "text": "细雨",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 12,
+        "id": "",
+        "cls": "",
+        "text": "午后16:30",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "time": "0"
+        }
+      },
+      {
+        "i": 13,
+        "id": "",
+        "cls": "",
+        "text": "日落18:10",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "time": "1"
+        }
+      },
+      {
+        "i": 14,
+        "id": "",
+        "cls": "",
+        "text": "蓝调18:50",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "time": "2"
+        }
+      },
+      {
+        "i": 15,
+        "id": "",
+        "cls": "",
+        "text": "深宵21:30",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "time": "3"
+        }
+      },
+      {
+        "i": 16,
+        "id": "",
+        "cls": "",
+        "text": "晴朗",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "weather": "clear"
+        }
+      },
+      {
+        "i": 17,
+        "id": "",
+        "cls": "",
+        "text": "雨后",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "weather": "wet"
+        }
+      },
+      {
+        "i": 18,
+        "id": "",
+        "cls": "",
+        "text": "细雨",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "weather": "drizzle"
+        }
+      },
+      {
+        "i": 19,
+        "id": "",
+        "cls": "",
+        "text": "雪天",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "weather": "snow"
+        }
+      },
+      {
+        "i": 20,
+        "id": "all",
+        "cls": "",
+        "text": "商圈全景",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 21,
+        "id": "north",
+        "cls": "",
+        "text": "正弘城",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 22,
+        "id": "facade",
+        "cls": "",
+        "text": "正弘城转角幕墙",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 23,
+        "id": "streetCorner",
+        "cls": "",
+        "text": "正弘城街面仰视",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 24,
+        "id": "entry",
+        "cls": "",
+        "text": "正弘城入口",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 25,
+        "id": "dongfeng",
+        "cls": "",
+        "text": "东风路站 F 口",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 26,
+        "id": "guanhutun",
+        "cls": "",
+        "text": "关虎屯站 H 口",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 27,
+        "id": "bank",
+        "cls": "",
+        "text": "路口 · 交行钟楼",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 28,
+        "id": "bankReflection",
+        "cls": "",
+        "text": "钟楼路面倒影",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 29,
+        "id": "skyline",
+        "cls": "",
+        "text": "花园路天际线",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 30,
+        "id": "shixi",
+        "cls": "",
+        "text": "东风路西段",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 31,
+        "id": "shixiStreet",
+        "cls": "",
+        "text": "东风路沿街橱窗",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 32,
+        "id": "kaixuan",
+        "cls": "",
+        "text": "凯旋广场",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 33,
+        "id": "wanda",
+        "cls": "",
+        "text": "万达坊街面",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 34,
+        "id": "dennis",
+        "cls": "",
+        "text": "丹尼斯花园店",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 35,
+        "id": "guomaoAerial",
+        "cls": "",
+        "text": "国贸 360 俯瞰",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 36,
+        "id": "guomaoArc",
+        "cls": "",
+        "text": "国贸 360 弧屏",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 37,
+        "id": "south",
+        "cls": "",
+        "text": "国贸 360",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 38,
+        "id": "guomaoEast",
+        "cls": "",
+        "text": "国贸 360 花园路侧",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 39,
+        "id": "corner",
+        "cls": "",
+        "text": "国贸街角",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 40,
+        "id": "saveView",
+        "cls": "",
+        "text": "＋ 保存当前视角",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 41,
+        "id": "play",
+        "cls": "ops-mini-btn",
+        "text": "播放巡游",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 42,
+        "id": "sourceButton",
+        "cls": "ops-mini-btn",
+        "text": "模型说明",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 43,
+        "id": "opsRestoreCleanBtn",
+        "cls": "ops-restore-clean",
+        "text": "显示界面（Esc）",
+        "disabled": false,
+        "hidden": true,
+        "dataset": {}
+      },
+      {
+        "i": 44,
+        "id": "opsCollapseBtn",
+        "cls": "ops-icon-btn",
+        "text": "收起/展开面板",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 45,
+        "id": "",
+        "cls": "ops-strat-row",
+        "text": "人工基线 75.6%",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "strategy": "baseline"
+        }
+      },
+      {
+        "i": 46,
+        "id": "",
+        "cls": "ops-strat-row",
+        "text": "局部贪心 81.7%",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "strategy": "greedy"
+        }
+      },
+      {
+        "i": 47,
+        "id": "",
+        "cls": "ops-strat-row is-active",
+        "text": "AI 全局最优 84.1%",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "strategy": "mcmf"
+        }
+      },
+      {
+        "i": 48,
+        "id": "",
+        "cls": "ops-chip is-active is-triggered",
+        "text": "✓ 18:35 细雨",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "event": "drizzle"
+        }
+      },
+      {
+        "i": 49,
+        "id": "",
+        "cls": "ops-chip is-active is-armed",
+        "text": "18:50 封控",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "event": "jhClosure"
+        }
+      },
+      {
+        "i": 50,
+        "id": "",
+        "cls": "ops-chip is-active is-armed",
+        "text": "19:20 脉冲",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "event": "metroPulse"
+        }
+      },
+      {
+        "i": 51,
+        "id": "",
+        "cls": "ops-chip is-active is-armed",
+        "text": "21:15 闭店",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "event": "mallClosing"
+        }
+      },
+      {
+        "i": 52,
+        "id": "opsSwapBtn",
+        "cls": "ops-cta",
+        "text": "⇄ 查看 3D 置换链",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 53,
+        "id": "opsSwapCloseBtn",
+        "cls": "ops-icon-btn",
+        "text": "✕",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 54,
+        "id": "opsCounterfactualBtn",
+        "cls": "ops-cta is-secondary",
+        "text": "反事实校验：强制把正弘 B1 给 A 组",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 55,
+        "id": "",
+        "cls": "ops-subtab",
+        "text": "门店路网",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "tab": "stores"
+        }
+      },
+      {
+        "i": 56,
+        "id": "",
+        "cls": "ops-subtab",
+        "text": "副驾驶",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "tab": "copilot"
+        }
+      },
+      {
+        "i": 57,
+        "id": "",
+        "cls": "ops-subtab",
+        "text": "台账·报告",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "tab": "ledger"
+        }
+      },
+      {
+        "i": 58,
+        "id": "opsCResetBtn",
+        "cls": "ops-mini-btn",
+        "text": "重置",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 59,
+        "id": "opsCTicketBtn",
+        "cls": "ops-cta",
+        "text": "模拟取号并获取 AI 推荐",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 60,
+        "id": "opsCWalkSpeedBtn",
+        "cls": "ops-walk-ctrl-btn",
+        "text": "跟拍 1×",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 61,
+        "id": "opsCWalkPauseBtn",
+        "cls": "ops-walk-ctrl-btn",
+        "text": "暂停跟拍",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 62,
+        "id": "opsCRerouteBtn",
+        "cls": "ops-mini-btn",
+        "text": "触发在途封控重算",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 63,
+        "id": "opsCPreorderBtn",
+        "cls": "ops-mini-btn",
+        "text": "模拟预点单",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 64,
+        "id": "opsCCheckinBtn",
+        "cls": "ops-cta",
+        "text": "模拟到店核销入座",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 65,
+        "id": "opsSimPlayBtn",
+        "cls": "ops-play-btn",
+        "text": "播放/暂停仿真时钟",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 66,
+        "id": "",
+        "cls": "ops-tick-btn is-label-end is-passed",
+        "text": "跳至 18:35 突发细雨",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "label": "细雨",
+          "jumpSec": "66900"
+        }
+      },
+      {
+        "i": 67,
+        "id": "",
+        "cls": "ops-tick-btn is-label-start",
+        "text": "跳至 18:50 关虎屯 J/H 封控",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "label": "封控",
+          "jumpSec": "67800"
+        }
+      },
+      {
+        "i": 68,
+        "id": "",
+        "cls": "ops-tick-btn is-label-start",
+        "text": "跳至 19:20 东风路地铁脉冲",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "label": "脉冲",
+          "jumpSec": "69600"
+        }
+      },
+      {
+        "i": 69,
+        "id": "",
+        "cls": "ops-tick-btn",
+        "text": "跳至 21:15 双 Mall 闭店接力",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {
+          "label": "闭店",
+          "jumpSec": "76500"
+        }
+      },
+      {
+        "i": 70,
+        "id": "opsSpeedBtn",
+        "cls": "ops-speed-btn tnum",
+        "text": "1× ▾",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 71,
+        "id": "",
+        "cls": "",
+        "text": "关闭",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      },
+      {
+        "i": 72,
+        "id": "s03Retry",
+        "cls": "",
+        "text": "重新进入",
+        "disabled": false,
+        "hidden": true,
+        "dataset": {}
+      },
+      {
+        "i": 73,
+        "id": "s03Back",
+        "cls": "",
+        "text": "返回商圈",
+        "disabled": false,
+        "hidden": false,
+        "dataset": {}
+      }
+    ]
+  },
+  "logs": []
+}

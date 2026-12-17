@@ -7,3 +7,7 @@
 *.hdr binary
 *.pdf binary
 *.bin binary
+*.glb binary
+*.webp binary
+*.splat binary
+*.ply binary
