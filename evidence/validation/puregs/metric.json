@@ -1,0 +1,279 @@
+{
+  "inliers": 1500,
+  "n": 1500,
+  "time_offset_s": -0.1644439579921967,
+  "gps_horizontal_m": {
+    "p50": 5.78358,
+    "p90": 9.79184,
+    "p99": 10.9488,
+    "max": 11.61542
+  },
+  "relative_altitude_m": {
+    "p50": 0.42625,
+    "p90": 1.12408,
+    "p99": 2.04765,
+    "max": 2.41445
+  },
+  "home_range_m": {
+    "p50": 0.72614,
+    "p90": 1.74804,
+    "p99": 2.43726,
+    "max": 3.16187
+  },
+  "reference_centre_delta_m": {
+    "p50": 0.0632,
+    "p90": 0.22066,
+    "p99": 0.66227,
+    "max": 2.01555
+  },
+  "reference_inliers": 1496,
+  "scale": 26.736956899017954,
+  "rotation": [
+    [
+      -0.3595536349485316,
+      0.26821532807428516,
+      -0.8937458930710123
+    ],
+    [
+      0.06803286950995302,
+      -0.9477151435943509,
+      -0.311781229820174
+    ],
+    [
+      -0.9306410222322781,
+      -0.1729061722089237,
+      0.32250696635967147
+    ]
+  ],
+  "translation": [
+    -86.56104138942092,
+    37.81409679081714,
+    -67.32661553242433
+  ],
+  "source_video_sha256": "e720fff1af9d23a22a5b49a1ac366eeac83836e7d04e358b132dc7ed764adabd",
+  "transport_sha256": "46fe2ea3f2657760193f47c8e9c3fd2c9846ac1f9e0d62fd95e5e6becebe4090",
+  "registered_video": 1500,
+  "input_video": 1500,
+  "colmap_views": 1506,
+  "colmap_points": 327021,
+  "mean_colmap_error_px": 0.6525605769834052,
+  "unregistered_video": [],
+  "geometric_pairs": 18281,
+  "loop_pairs_over_12s": 1905,
+  "hd_matches": {
+    "hd/0_workshop_courtyards_theatre.jpg": 8,
+    "hd/1_amuse_ferris_northgate_sportshall.jpg": 0,
+    "hd/2_waterpark_commercial_wavepool.jpg": 1,
+    "hd/3_pet_island_deck_swanlake_aviary.jpg": 70,
+    "hd/4_central_cowisland_ferris_skyline.jpg": 6,
+    "hd/5_south_horseranch_aviary_skyline.jpg": 7
+  },
+  "wide_baseline_survey": {
+    "original_views": 352,
+    "registered": 1480,
+    "pnp_inlier_counts": {
+      "p50": 1602.5,
+      "p90": 2972.0,
+      "p99": 3852.12,
+      "max": 4402.0
+    }
+  },
+  "resection_after_triangulation": {
+    "registered": [
+      {
+        "name": "video/v0238.png",
+        "tracks": 144,
+        "inliers": 142
+      },
+      {
+        "name": "video/v0239.png",
+        "tracks": 133,
+        "inliers": 128
+      },
+      {
+        "name": "video/v0242.png",
+        "tracks": 74,
+        "inliers": 71
+      },
+      {
+        "name": "video/v0243.png",
+        "tracks": 152,
+        "inliers": 105
+      },
+      {
+        "name": "video/v0240.png",
+        "tracks": 154,
+        "inliers": 130
+      },
+      {
+        "name": "video/v0244.png",
+        "tracks": 142,
+        "inliers": 118
+      },
+      {
+        "name": "video/v0241.png",
+        "tracks": 130,
+        "inliers": 106
+      },
+      {
+        "name": "video/v0245.png",
+        "tracks": 142,
+        "inliers": 116
+      },
+      {
+        "name": "video/v0248.png",
+        "tracks": 111,
+        "inliers": 100
+      },
+      {
+        "name": "video/v0247.png",
+        "tracks": 142,
+        "inliers": 111
+      },
+      {
+        "name": "video/v0246.png",
+        "tracks": 151,
+        "inliers": 115
+      },
+      {
+        "name": "video/v0249.png",
+        "tracks": 133,
+        "inliers": 93
+      },
+      {
+        "name": "video/v0250.png",
+        "tracks": 106,
+        "inliers": 97
+      },
+      {
+        "name": "video/v0252.png",
+        "tracks": 119,
+        "inliers": 82
+      },
+      {
+        "name": "video/v0251.png",
+        "tracks": 120,
+        "inliers": 91
+      },
+      {
+        "name": "video/v0254.png",
+        "tracks": 115,
+        "inliers": 95
+      },
+      {
+        "name": "video/v0255.png",
+        "tracks": 126,
+        "inliers": 96
+      },
+      {
+        "name": "video/v0256.png",
+        "tracks": 118,
+        "inliers": 95
+      },
+      {
+        "name": "video/v0253.png",
+        "tracks": 129,
+        "inliers": 98
+      },
+      {
+        "name": "video/v0257.png",
+        "tracks": 119,
+        "inliers": 91
+      }
+    ],
+    "missing": []
+  },
+  "hd": [
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 38,
+      "inliers_12px": 38,
+      "residual_px": {
+        "p50": 2.54985,
+        "p90": 7.20067,
+        "p99": 7.80727,
+        "max": 7.82586
+      },
+      "name": "hd/0_workshop_courtyards_theatre.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.11505685277826266,
+      "direct_tracks": 23
+    },
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 13,
+      "inliers_12px": 13,
+      "residual_px": {
+        "p50": 2.12316,
+        "p90": 6.62137,
+        "p99": 6.98758,
+        "max": 7.01376
+      },
+      "name": "hd/1_amuse_ferris_northgate_sportshall.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.090245014099122,
+      "direct_tracks": 0
+    },
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 38,
+      "inliers_12px": 38,
+      "residual_px": {
+        "p50": 3.34407,
+        "p90": 7.31198,
+        "p99": 9.73169,
+        "max": 10.0116
+      },
+      "name": "hd/2_waterpark_commercial_wavepool.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.10029881094320632,
+      "direct_tracks": 0
+    },
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 31,
+      "inliers_12px": 31,
+      "residual_px": {
+        "p50": 0.91676,
+        "p90": 2.04619,
+        "p99": 6.53876,
+        "max": 7.02489
+      },
+      "name": "hd/3_pet_island_deck_swanlake_aviary.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.03635179797896812,
+      "direct_tracks": 180
+    },
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 10,
+      "inliers_12px": 10,
+      "residual_px": {
+        "p50": 2.05398,
+        "p90": 4.56114,
+        "p99": 6.29102,
+        "max": 6.48323
+      },
+      "name": "hd/4_central_cowisland_ferris_skyline.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.12971818338023444,
+      "direct_tracks": 18
+    },
+    {
+      "source": "COLMAP with 3D control resection",
+      "controls": 12,
+      "inliers_12px": 11,
+      "residual_px": {
+        "p50": 1.88266,
+        "p90": 4.16399,
+        "p99": 12.19917,
+        "max": 13.18885
+      },
+      "name": "hd/5_south_horseranch_aviary_skyline.jpg",
+      "direct_colmap": false,
+      "colmap_offset_m": 0.14388382353511098,
+      "direct_tracks": 21
+    }
+  ],
+  "seed_points": 324279
+}

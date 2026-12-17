@@ -1,0 +1,105 @@
+{
+  "registered": [
+    {
+      "name": "video/v0238.png",
+      "tracks": 144,
+      "inliers": 142
+    },
+    {
+      "name": "video/v0239.png",
+      "tracks": 133,
+      "inliers": 128
+    },
+    {
+      "name": "video/v0242.png",
+      "tracks": 74,
+      "inliers": 71
+    },
+    {
+      "name": "video/v0243.png",
+      "tracks": 152,
+      "inliers": 105
+    },
+    {
+      "name": "video/v0240.png",
+      "tracks": 154,
+      "inliers": 130
+    },
+    {
+      "name": "video/v0244.png",
+      "tracks": 142,
+      "inliers": 118
+    },
+    {
+      "name": "video/v0241.png",
+      "tracks": 130,
+      "inliers": 106
+    },
+    {
+      "name": "video/v0245.png",
+      "tracks": 142,
+      "inliers": 116
+    },
+    {
+      "name": "video/v0248.png",
+      "tracks": 111,
+      "inliers": 100
+    },
+    {
+      "name": "video/v0247.png",
+      "tracks": 142,
+      "inliers": 111
+    },
+    {
+      "name": "video/v0246.png",
+      "tracks": 151,
+      "inliers": 115
+    },
+    {
+      "name": "video/v0249.png",
+      "tracks": 133,
+      "inliers": 93
+    },
+    {
+      "name": "video/v0250.png",
+      "tracks": 106,
+      "inliers": 97
+    },
+    {
+      "name": "video/v0252.png",
+      "tracks": 119,
+      "inliers": 82
+    },
+    {
+      "name": "video/v0251.png",
+      "tracks": 120,
+      "inliers": 91
+    },
+    {
+      "name": "video/v0254.png",
+      "tracks": 115,
+      "inliers": 95
+    },
+    {
+      "name": "video/v0255.png",
+      "tracks": 126,
+      "inliers": 96
+    },
+    {
+      "name": "video/v0256.png",
+      "tracks": 118,
+      "inliers": 95
+    },
+    {
+      "name": "video/v0253.png",
+      "tracks": 129,
+      "inliers": 98
+    },
+    {
+      "name": "video/v0257.png",
+      "tracks": 119,
+      "inliers": 91
+    }
+  ],
+  "missing": []
+}

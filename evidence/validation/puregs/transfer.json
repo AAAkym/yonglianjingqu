@@ -1,0 +1,100 @@
+{
+  "scope": "HEVC transfer only, not 3DGS",
+  "frames": 1500,
+  "shape": [
+    1920,
+    1080
+  ],
+  "transfer_psnr_db": {
+    "min": 34.88537024530109,
+    "p5": 35.61272989224644,
+    "p50": 38.19465971266448,
+    "p95": 40.98059754624594,
+    "max": 44.972488210045036
+  },
+  "benchmarks": {
+    "15": {
+      "frame": 450,
+      "name": "video/v0015.png",
+      "transfer_psnr": 40.8062
+    },
+    "35": {
+      "frame": 1049,
+      "name": "video/v0143.png",
+      "transfer_psnr": 36.0747
+    },
+    "39": {
+      "frame": 1169,
+      "name": "video/v0163.png",
+      "transfer_psnr": 36.1357
+    },
+    "65": {
+      "frame": 1948,
+      "name": "video/v0288.png",
+      "transfer_psnr": 39.0584
+    },
+    "108": {
+      "frame": 3237,
+      "name": "video/v0464.png",
+      "transfer_psnr": 37.2027
+    },
+    "149": {
+      "frame": 4466,
+      "name": "video/v0611.png",
+      "transfer_psnr": 35.8571
+    },
+    "195": {
+      "frame": 5844,
+      "name": "video/v0808.png",
+      "transfer_psnr": 37.8862
+    },
+    "210": {
+      "frame": 6294,
+      "name": "video/v0901.png",
+      "transfer_psnr": 36.231
+    },
+    "305": {
+      "frame": 9141,
+      "name": "video/v1325.png",
+      "transfer_psnr": 38.8365
+    },
+    "345": {
+      "frame": 10340,
+      "name": "video/v1463.png",
+      "transfer_psnr": 39.1249
+    }
+  },
+  "transfer_bytes": 429877986,
+  "hd": [
+    {
+      "name": "hd/0_workshop_courtyards_theatre.jpg",
+      "sha256": "370fa8b8a9731e3fcd30a62b5aa0d7ece8fe52acc5749a4ad36d48603347f2ff",
+      "weight": 4
+    },
+    {
+      "name": "hd/1_amuse_ferris_northgate_sportshall.jpg",
+      "sha256": "a61e8639e71d1742738fbf8e33c1b8513b3da547ff151dcf6571ad72eb967055",
+      "weight": 4
+    },
+    {
+      "name": "hd/2_waterpark_commercial_wavepool.jpg",
+      "sha256": "6d1f37abc2243392947e1c7a097f3bd55d4113e08bd92ec6ac7a04c6ad0c3e5c",
+      "weight": 4
+    },
+    {
+      "name": "hd/3_pet_island_deck_swanlake_aviary.jpg",
+      "sha256": "85280ff8b0ac266019f40c7c79d7b4e483d51fd6e7b01b02c345837377d4c3ea",
+      "weight": 4
+    },
+    {
+      "name": "hd/4_central_cowisland_ferris_skyline.jpg",
+      "sha256": "9d5d22b741006a40e63c8af2d47e372c6abec4cc251f18cea080e2b6040591d1",
+      "weight": 4
+    },
+    {
+      "name": "hd/5_south_horseranch_aviary_skyline.jpg",
+      "sha256": "563c6aa5d0f17e0af05720ed6aff34671dd7fc697ddff69f9c3e177be69efbeb",
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "tofu_indoor": {
+    "distance_m": 1.15,
+    "ao_node_samples": 16,
+    "resolution": 4096,
+    "ao_bake_samples": 8,
+    "indirect_samples": 96,
+    "coverage": 0.3451,
+    "ao_on_surfaces": {
+      "mean": 0.53836,
+      "std": 0.32697,
+      "below_0.18_pct": 0.0,
+      "above_0.90_pct": 25.9165,
+      "p01_p05_p25_p50_p75_p95_p99": [
+        0.205,
+        0.205,
+        0.2071,
+        0.4367,
+        0.9142,
+        1.0,
+        1.0
+      ]
+    },
+    "ao_padded": {
+      "mean": 0.4394,
+      "std": 0.27693,
+      "below_0.18_pct": 0.0,
+      "above_0.90_pct": 12.4172,
+      "p01_p05_p25_p50_p75_p95_p99": [
+        0.205,
+        0.205,
+        0.2056,
+        0.3043,
+        0.6207,
+        1.0,
+        1.0
+      ]
+    },
+    "indirect_p96": 0.35154,
+    "seconds": 67.03
+  },
+  "wine_indoor": {
+    "distance_m": 1.15,
+    "ao_node_samples": 16,
+    "resolution": 4096,
+    "ao_bake_samples": 8,
+    "indirect_samples": 96,
+    "coverage": 0.42659,
+    "ao_on_surfaces": {
+      "mean": 0.5512,
+      "std": 0.32712,
+      "below_0.18_pct": 0.0,
+      "above_0.90_pct": 27.1432,
+      "p01_p05_p25_p50_p75_p95_p99": [
+        0.205,
+        0.205,
+        0.2104,
+        0.4629,
+        0.9321,
+        1.0,
+        1.0
+      ]
+    },
+    "ao_padded": {
+      "mean": 0.48618,
+      "std": 0.29615,
+      "below_0.18_pct": 0.0,
+      "above_0.90_pct": 16.6427,
+      "p01_p05_p25_p50_p75_p95_p99": [
+        0.205,
+        0.205,
+        0.2084,
+        0.3635,
+        0.7636,
+        1.0,
+        1.0
+      ]
+    },
+    "indirect_p96": 0.25393,
+    "seconds": 67.37
+  }
+}

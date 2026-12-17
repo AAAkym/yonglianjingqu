@@ -1,0 +1,105 @@
+{
+  "input_steps": 20000,
+  "budget": 510000,
+  "source": "HEVC and original HD / RGB+ED",
+  "sha256": "fa8d508fd688340f12b31efb8b3471d5b25da62c9f2b6a4356c2425b2ade4b05",
+  "cameras_sha256": "d18fcece41acfee6a219c0a005f06751067de69f9d9c0099cab440efbd3469bd",
+  "training_views": [
+    {
+      "name": "video/v0015.png",
+      "train_psnr_db": 31.78,
+      "eligible": 311309,
+      "proposals": 2872
+    },
+    {
+      "name": "video/v0143.png",
+      "train_psnr_db": 29.284,
+      "eligible": 376225,
+      "proposals": 63058
+    },
+    {
+      "name": "video/v0163.png",
+      "train_psnr_db": 31.13,
+      "eligible": 363880,
+      "proposals": 5222
+    },
+    {
+      "name": "video/v0288.png",
+      "train_psnr_db": 30.408,
+      "eligible": 392926,
+      "proposals": 16208
+    },
+    {
+      "name": "video/v0464.png",
+      "train_psnr_db": 29.307,
+      "eligible": 364452,
+      "proposals": 61500
+    },
+    {
+      "name": "video/v0611.png",
+      "train_psnr_db": 30.44,
+      "eligible": 389866,
+      "proposals": 18461
+    },
+    {
+      "name": "video/v0808.png",
+      "train_psnr_db": 31.129,
+      "eligible": 347996,
+      "proposals": 3992
+    },
+    {
+      "name": "video/v0901.png",
+      "train_psnr_db": 28.682,
+      "eligible": 401053,
+      "proposals": 122509
+    },
+    {
+      "name": "video/v1325.png",
+      "train_psnr_db": 29.387,
+      "eligible": 416861,
+      "proposals": 57145
+    },
+    {
+      "name": "video/v1463.png",
+      "train_psnr_db": 30.706,
+      "eligible": 400325,
+      "proposals": 14039
+    },
+    {
+      "name": "hd/0_workshop_courtyards_theatre.jpg",
+      "train_psnr_db": 39.593,
+      "eligible": 363806,
+      "proposals": 0
+    },
+    {
+      "name": "hd/1_amuse_ferris_northgate_sportshall.jpg",
+      "train_psnr_db": 33.286,
+      "eligible": 646728,
+      "proposals": 45
+    },
+    {
+      "name": "hd/2_waterpark_commercial_wavepool.jpg",
+      "train_psnr_db": 36.297,
+      "eligible": 301663,
+      "proposals": 1
+    },
+    {
+      "name": "hd/3_pet_island_deck_swanlake_aviary.jpg",
+      "train_psnr_db": 30.955,
+      "eligible": 550945,
+      "proposals": 13040
+    },
+    {
+      "name": "hd/4_central_cowisland_ferris_skyline.jpg",
+      "train_psnr_db": 27.485,
+      "eligible": 430513,
+      "proposals": 130320
+    },
+    {
+      "name": "hd/5_south_horseranch_aviary_skyline.jpg",
+      "train_psnr_db": 33.249,
+      "eligible": 353976,
+      "proposals": 1588
+    }
+  ]
+}

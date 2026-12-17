@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: a street photograph can never change the free flight envelope or aerial search
+ok 1 - a street photograph can never change the free flight envelope or aerial search
+  ---
+  duration_ms: 45.736517
+  type: 'test'
+  ...
+# Subtest: street captures require matching camera, field and both native image scores
+ok 2 - street captures require matching camera, field and both native image scores
+  ---
+  duration_ms: 0.743433
+  type: 'test'
+  ...
+# Subtest: shared workshop approach never substitutes another unverified shopfront
+ok 3 - shared workshop approach never substitutes another unverified shopfront
+  ---
+  duration_ms: 0.261154
+  type: 'test'
+  ...
+# Subtest: street camera panning and zoom remain inside the observed sensor on every device
+ok 4 - street camera panning and zoom remain inside the observed sensor on every device
+  ---
+  duration_ms: 1.605262
+  type: 'test'
+  ...
+# Subtest: flight frame preserves all 106 POIs and the registered road graph
+ok 5 - flight frame preserves all 106 POIs and the registered road graph
+  ---
+  duration_ms: 3.764041
+  type: 'test'
+  ...
+# Subtest: each public stop is routable from the main gate with bridges open
+ok 6 - each public stop is routable from the main gate with bridges open
+  ---
+  duration_ms: 5.637018
+  type: 'test'
+  ...
+# Subtest: staff and logistics sites are excluded from visitor routes
+ok 7 - staff and logistics sites are excluded from visitor routes
+  ---
+  duration_ms: 14.920588
+  type: 'test'
+  ...
+# Subtest: both rooms route to their own doorstep, no walk through a wall
+ok 8 - both rooms route to their own doorstep, no walk through a wall
+  ---
+  duration_ms: 2.905252
+  type: 'test'
+  ...
+# Subtest: hot zone referral is a real walk across the timber bridge
+ok 9 - hot zone referral is a real walk across the timber bridge
+  ---
+  duration_ms: 3.526074
+  type: 'test'
+  ...
+# Subtest: closing tofu switches offer and prevents a stale direct route
+ok 10 - closing tofu switches offer and prevents a stale direct route
+  ---
+  duration_ms: 18.458433
+  type: 'test'
+  ...
+# Subtest: spoken child heights keep centimetres and the 120 cm boundary
+ok 11 - spoken child heights keep centimetres and the 120 cm boundary
+  ---
+  duration_ms: 0.969201
+  type: 'test'
+  ...
+# Subtest: height and age are independent, mixed children remain itemized
+ok 12 - height and age are independent, mixed children remain itemized
+  ---
+  duration_ms: 0.231255
+  type: 'test'
+  ...
+# Subtest: time and budget hard bounds incl. party gate fares
+ok 13 - time and budget hard bounds incl. party gate fares
+  ---
+  duration_ms: 6.455889
+  type: 'test'
+  ...
+# Subtest: unknown fare eligibility is flagged, never promised as half fare
+ok 14 - unknown fare eligibility is flagged, never promised as half fare
+  ---
+  duration_ms: 7.487768
+  type: 'test'
+  ...
+# Subtest: very low budget or time produces no misleading navigation
+ok 15 - very low budget or time produces no misleading navigation
+  ---
+  duration_ms: 2.693834
+  type: 'test'
+  ...
+# Subtest: optional tofu experience is billed once and cannot silently exceed budget
+ok 16 - optional tofu experience is billed once and cannot silently exceed budget
+  ---
+  duration_ms: 9.193753
+  type: 'test'
+  ...
+# Subtest: offline solver is deterministic without a model endpoint
+ok 17 - offline solver is deterministic without a model endpoint
+  ---
+  duration_ms: 12.904903
+  type: 'test'
+  ...
+# Subtest: stroller option reaches a shore without inventing an island crossing
+ok 18 - stroller option reaches a shore without inventing an island crossing
+  ---
+  duration_ms: 4.056128
+  type: 'test'
+  ...
+# Subtest: cool route weighs canopy and sheltered corridors
+ok 19 - cool route weighs canopy and sheltered corridors
+  ---
+  duration_ms: 2.886084
+  type: 'test'
+  ...
+# Subtest: closing and reopening bridge invalidates the route cache
+ok 20 - closing and reopening bridge invalidates the route cache
+  ---
+  duration_ms: 2.716203
+  type: 'test'
+  ...
+# Subtest: simulated dispatch counts adjacent halves as one class
+ok 21 - simulated dispatch counts adjacent halves as one class
+  ---
+  duration_ms: 6.080393
+  type: 'test'
+  ...
+# Subtest: congestion distributes six cohorts and closure leaves no crossing
+ok 22 - congestion distributes six cohorts and closure leaves no crossing
+  ---
+  duration_ms: 11.687187
+  type: 'test'
+  ...
+# Subtest: no executable schedule when all receiving facilities are closed
+ok 23 - no executable schedule when all receiving facilities are closed
+  ---
+  duration_ms: 4.165034
+  type: 'test'
+  ...
+# Subtest: only ordered unique visitor events convert to virtual entry
+ok 24 - only ordered unique visitor events convert to virtual entry
+  ---
+  duration_ms: 0.379666
+  type: 'test'
+  ...
+# Subtest: campaign revision isolates conversions across two visitor sessions
+ok 25 - campaign revision isolates conversions across two visitor sessions
+  ---
+  duration_ms: 0.677416
+  type: 'test'
+  ...
+# Subtest: OpenCV w2c is converted to the same Three.js optical axis including roll
+ok 26 - OpenCV w2c is converted to the same Three.js optical axis including roll
+  ---
+  duration_ms: 0.762319
+  type: 'test'
+  ...
+# Subtest: worker WASM and JS fallback agree exactly over varying poses, holes and ties
+ok 27 - worker WASM and JS fallback agree exactly over varying poses, holes and ties
+  ---
+  duration_ms: 15.54008
+  type: 'test'
+  ...
+# Subtest: 16-bit radix order is stable across chunks, culls behind and lateral points
+ok 28 - 16-bit radix order is stable across chunks, culls behind and lateral points
+  ---
+  duration_ms: 0.479593
+  type: 'test'
+  ...
+# Subtest: near field and distant overview choose distinct spatial LOD
+ok 29 - near field and distant overview choose distinct spatial LOD
+  ---
+  duration_ms: 0.390552
+  type: 'test'
+  ...
+# Subtest: TSDF mesh is invisible, the occlusion proxy never writes colour
+ok 30 - TSDF mesh is invisible, the occlusion proxy never writes colour
+  ---
+  duration_ms: 6.34487
+  type: 'test'
+  ...
+# Subtest: capsule follows measured uphill triangles
+ok 31 - capsule follows measured uphill triangles
+  ---
+  duration_ms: 5.854247
+  type: 'test'
+  ...
+# Subtest: capsule steps up a low tread and rejects a high riser
+ok 32 - capsule steps up a low tread and rejects a high riser
+  ---
+  duration_ms: 6.487872
+  type: 'test'
+  ...
+# Subtest: fast movement cannot tunnel through a thin wall
+ok 33 - fast movement cannot tunnel through a thin wall
+  ---
+  duration_ms: 3.726334
+  type: 'test'
+  ...
+# Subtest: no walking on water or across an unmapped hole
+ok 34 - no walking on water or across an unmapped hole
+  ---
+  duration_ms: 2.823999
+  type: 'test'
+  ...
+# Subtest: bridge edge and closures constrain walking, including retreat
+ok 35 - bridge edge and closures constrain walking, including retreat
+  ---
+  duration_ms: 2.679767
+  type: 'test'
+  ...
+# Subtest: sparse DEM addresses negative coordinates and preserves unknown heights
+ok 36 - sparse DEM addresses negative coordinates and preserves unknown heights
+  ---
+  duration_ms: 0.350106
+  type: 'test'
+  ...
+# Subtest: navigation interpolation preserves gaps in the observation mask
+ok 37 - navigation interpolation preserves gaps in the observation mask
+  ---
+  duration_ms: 0.282791
+  type: 'test'
+  ...
+# Subtest: malformed collider is rejected before physics initialization
+ok 38 - malformed collider is rejected before physics initialization
+  ---
+  duration_ms: 0.197058
+  type: 'test'
+  ...
+# Subtest: BVH sidecar binds SHA-256 and triangle count and rejects tampering
+ok 39 - BVH sidecar binds SHA-256 and triangle count and rejects tampering
+  ---
+  duration_ms: 4.192898
+  type: 'test'
+  ...
+# Subtest: WasmRadix.uploadRaw matches centres() + upload() bit-for-bit
+ok 40 - WasmRadix.uploadRaw matches centres() + upload() bit-for-bit
+  ---
+  duration_ms: 1.009143
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.065692

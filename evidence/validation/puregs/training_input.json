@@ -1,0 +1,10 @@
+{
+  "common_cameras": 1480,
+  "max_residual_m": 4.943764164067647e-13,
+  "scale": 1.000847745708702,
+  "sparse": 324279,
+  "stereo": 1769551,
+  "initial": 2093830,
+  "views": 1506,
+  "sha256": "a9523924dafa8aba20c8f0bdd9dc2109e7179c9a2962ecf5468fcfe889b7faf4"
+}

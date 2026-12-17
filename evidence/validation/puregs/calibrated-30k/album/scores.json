@@ -1,0 +1,272 @@
+{
+  "steps": 30000,
+  "gaussians": 7796909,
+  "sha256": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+  "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+  "target_db": 28.5,
+  "training_views": true,
+  "method": "Full native RGB frames, uint8, no masks/crops. Ten pre-HEVC video frames rectified to the recovered pinhole cameras and six original unwarped JPGs. These are training views.",
+  "timing_note": "Screenshots are real browser drawing buffers after full LOD loading. FPS is measured separately.",
+  "passed_views": {
+    "browser_db": 16,
+    "cuda_db": 16
+  },
+  "views": [
+    {
+      "index": 15,
+      "name": "video/v0015.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 33.00732,
+      "cuda_db": 33.05819,
+      "browser_vs_cuda_db": 51.38123,
+      "input_sha256": "911d6d84cf23af57466c1848ab789f09a479a7d5c60972a27323f462cb190e51",
+      "webgl_sha256": "54f1dd3790d6ff9d719721fef0c31083e227fa0fba2730bab8dd3a77de6dc435",
+      "cuda_sha256": "7cbe29258e2aa49bcdf1037890c0fd450e710c379daea507d89a60a3719a8cdf",
+      "draw": 2791749
+    },
+    {
+      "index": 143,
+      "name": "video/v0143.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 30.12076,
+      "cuda_db": 30.13432,
+      "browser_vs_cuda_db": 50.38203,
+      "input_sha256": "9ac4092300899dc75d4a5ba3781403c48f85271d4088a42c6c8411714243b96d",
+      "webgl_sha256": "aa454939f67b1c43d546ac389f1d047b9ec11a651d7cbb7fa0e25d2084286de6",
+      "cuda_sha256": "80ad59debe7d18749d07527e40e498892b3681a21d84ec25dcf2ac4a904a42b2",
+      "draw": 1877713
+    },
+    {
+      "index": 163,
+      "name": "video/v0163.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 31.22912,
+      "cuda_db": 31.27107,
+      "browser_vs_cuda_db": 50.66061,
+      "input_sha256": "cf58ea82f244af8d4eb8bdd2f97ce45478239d07812fc8cedab7de3dc2fad0f2",
+      "webgl_sha256": "52a1317ba790489901ce55441d358ab402ac9ccfa63802b4090e0f98804a004a",
+      "cuda_sha256": "fb5ce95d1c05b095065924a774771b50c0f54e6b127d15505b67dfe897ad6258",
+      "draw": 1616891
+    },
+    {
+      "index": 288,
+      "name": "video/v0288.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 31.51734,
+      "cuda_db": 31.5447,
+      "browser_vs_cuda_db": 48.90414,
+      "input_sha256": "1d8b84f73aee47996110b9253ba38979a0f8fc223912ed83fbfa6d677a81ec4c",
+      "webgl_sha256": "d9dc2532ad6607b36319ed79e09b5a318d7679927e66f725e32f6674bd530bfa",
+      "cuda_sha256": "d194fc61648e3be35c3967fa1ce797ae6400d7f9ed17cc6f2247f48dfde42bfb",
+      "draw": 3865554
+    },
+    {
+      "index": 464,
+      "name": "video/v0464.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 30.86246,
+      "cuda_db": 30.90895,
+      "browser_vs_cuda_db": 50.56094,
+      "input_sha256": "93dd6d15b059a9d2c76f007c2efe66e97b0b8a6a72a4b6361d296cb276556b68",
+      "webgl_sha256": "ace2cec3fd95d31fecebe632c9f9c26cd99d29a81a6b3a606c4a720321a68b00",
+      "cuda_sha256": "7fb07dfa8f19bf605b2468c38e1c73defb24cd0a2f8ea16cc389c396cb668ebb",
+      "draw": 1269119
+    },
+    {
+      "index": 611,
+      "name": "video/v0611.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 30.59473,
+      "cuda_db": 30.61101,
+      "browser_vs_cuda_db": 51.33092,
+      "input_sha256": "d9cf8936cd5129eeae3c881e4d7a54d48c7264c5ca44ffaf4df787d346601c41",
+      "webgl_sha256": "7173330a9cbe4b96bdc7adf0db8213b4553985f98254340119d6b8eb02403824",
+      "cuda_sha256": "ba02db1c704bb9328eb53f88dd5eaa0c3691a2e26972ac91c80fe0f0f698059e",
+      "draw": 1755362
+    },
+    {
+      "index": 808,
+      "name": "video/v0808.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 31.39078,
+      "cuda_db": 31.52505,
+      "browser_vs_cuda_db": 48.16718,
+      "input_sha256": "075206aea32333f12025b3f8235af88d7c2ff9235f6f420985812591d2d25d5d",
+      "webgl_sha256": "996fc2c6ce8dcc6f53b18e3fde2dd545b8227a8fe8b954b515efdbf1f91aff4b",
+      "cuda_sha256": "83e12e869fcddcdbc85f93a2db27c6ef40cad453db102abffe62bd4fb3cb9b61",
+      "draw": 812609
+    },
+    {
+      "index": 901,
+      "name": "video/v0901.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 29.66999,
+      "cuda_db": 29.69877,
+      "browser_vs_cuda_db": 50.73863,
+      "input_sha256": "5e86f40c6cf3bdba48807f9382dfd3c6a8091ffbfa9af2392637193ab78f733b",
+      "webgl_sha256": "1c7f4f7e11bc149570ad12b68b0e8cd562e8bf2f56d2fcbac3d0a1b5a20c740b",
+      "cuda_sha256": "0c729999c3e3347cd7768694ffa11e8a47010440dc168c312b3f47637edca9f5",
+      "draw": 4013235
+    },
+    {
+      "index": 1325,
+      "name": "video/v1325.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 29.79257,
+      "cuda_db": 29.81303,
+      "browser_vs_cuda_db": 50.12153,
+      "input_sha256": "7d490aa745bafffa181d0fad3bd982391b8259bcf9109e91ed6923264fa4c60b",
+      "webgl_sha256": "1c8db680a8511cf2fc65d871d7c1d4d684373a3fa527806d72599f2f17fe6907",
+      "cuda_sha256": "008f97dc782e00a3a36c552c2022e08f38f7919d6d4711f8e628fc180d599759",
+      "draw": 2482988
+    },
+    {
+      "index": 1463,
+      "name": "video/v1463.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "hd": false,
+      "browser_db": 31.47612,
+      "cuda_db": 31.52115,
+      "browser_vs_cuda_db": 49.56481,
+      "input_sha256": "92e06f485224b3946328c2d16be09f7c8cdd73b50f8ec17128548cd944066830",
+      "webgl_sha256": "189f13555e4fd68bff3cc252d10f3c0569046ae0022b45acfb31b69063a9256c",
+      "cuda_sha256": "0bd895f0b9ac940456138fd3ad0e3eb417f1c00386a01df08bd282568b63e5aa",
+      "draw": 227432
+    },
+    {
+      "index": 1500,
+      "name": "hd/0_workshop_courtyards_theatre.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 41.03511,
+      "cuda_db": 41.61183,
+      "browser_vs_cuda_db": 49.18478,
+      "input_sha256": "370fa8b8a9731e3fcd30a62b5aa0d7ece8fe52acc5749a4ad36d48603347f2ff",
+      "webgl_sha256": "8fa5c087700b61c12ddf457bd75430b9bf9932e2ba0ee257fc80b309a28c8fba",
+      "cuda_sha256": "29e37d47a222969922843069091ee62230bed50569348ce239357b29ef05a2aa",
+      "draw": 887159
+    },
+    {
+      "index": 1501,
+      "name": "hd/1_amuse_ferris_northgate_sportshall.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 37.63661,
+      "cuda_db": 37.91846,
+      "browser_vs_cuda_db": 48.4421,
+      "input_sha256": "a61e8639e71d1742738fbf8e33c1b8513b3da547ff151dcf6571ad72eb967055",
+      "webgl_sha256": "947715f6b6d5f66281a59ea73550152b6642bfc7d602449526c9880b40cd8958",
+      "cuda_sha256": "d7b76d04ad0eeba45f786026384a29ef1aaab41f7330a41456d5503a00052363",
+      "draw": 1913501
+    },
+    {
+      "index": 1502,
+      "name": "hd/2_waterpark_commercial_wavepool.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 37.4542,
+      "cuda_db": 37.78537,
+      "browser_vs_cuda_db": 48.12359,
+      "input_sha256": "6d1f37abc2243392947e1c7a097f3bd55d4113e08bd92ec6ac7a04c6ad0c3e5c",
+      "webgl_sha256": "bcd279f9d2695c9aa9e0b746461d0c2013525cbff3e8c80456a4b4174ce59976",
+      "cuda_sha256": "1629263fe87c414124f449c07281933a257fa091643bb640e880877e42898f4e",
+      "draw": 832851
+    },
+    {
+      "index": 1503,
+      "name": "hd/3_pet_island_deck_swanlake_aviary.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 34.51728,
+      "cuda_db": 34.82495,
+      "browser_vs_cuda_db": 43.72026,
+      "input_sha256": "85280ff8b0ac266019f40c7c79d7b4e483d51fd6e7b01b02c345837377d4c3ea",
+      "webgl_sha256": "8877533a68b3fc6afd0ca962022f4761dc6693e19a8dc9b16a625d7535adbdc2",
+      "cuda_sha256": "1f2a4baffd2b6adb0ddfd5473310f96b06777ed4f57fae0652bf2f04c857994f",
+      "draw": 3156144
+    },
+    {
+      "index": 1504,
+      "name": "hd/4_central_cowisland_ferris_skyline.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 30.18513,
+      "cuda_db": 30.3336,
+      "browser_vs_cuda_db": 45.54634,
+      "input_sha256": "9d5d22b741006a40e63c8af2d47e372c6abec4cc251f18cea080e2b6040591d1",
+      "webgl_sha256": "fbfcdbb54183f44ccd0fae5bc51e673a38e85145ebacb576a00c951b2b435f76",
+      "cuda_sha256": "4a8a419a06e56eec3a5d023e20633da243eca27345ce54d937753f3084d0b338",
+      "draw": 5039762
+    },
+    {
+      "index": 1505,
+      "name": "hd/5_south_horseranch_aviary_skyline.jpg",
+      "size": [
+        2000,
+        1500
+      ],
+      "hd": true,
+      "browser_db": 35.98146,
+      "cuda_db": 36.08397,
+      "browser_vs_cuda_db": 51.05535,
+      "input_sha256": "563c6aa5d0f17e0af05720ed6aff34671dd7fc697ddff69f9c3e177be69efbeb",
+      "webgl_sha256": "dd7c3598e2ef85b425a854a3a113a4f6699675d510d3ddc8c48cfbe37200f720",
+      "cuda_sha256": "237b9288e4b45584578cf27e97d16ced7879927b2beee3981c66f8861e09b25c",
+      "draw": 6048225
+    }
+  ]
+}

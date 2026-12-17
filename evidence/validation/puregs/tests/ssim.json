@@ -1,0 +1,100 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "data": [
+    {
+      "width": 1,
+      "height": 1,
+      "reference_fp64": 0.9755897759486514,
+      "result": 0.9755897521972656,
+      "absolute_delta": 2.3751385747061704e-08,
+      "torch_fp32": 0.9755897521972656,
+      "torch_gradient_l1_relative": 0.0001062846845560075,
+      "gradient_l1_relative": 5.021762534507536e-07,
+      "gradient_max_absolute": 1.414152563938842e-07,
+      "torch": {
+        "ms": 0.0993,
+        "peak_MiB": 0.01
+      },
+      "fused": {
+        "ms": 0.0092,
+        "peak_MiB": 0.0
+      }
+    },
+    {
+      "width": 13,
+      "height": 19,
+      "reference_fp64": 0.9089068797917111,
+      "result": 0.908906877040863,
+      "absolute_delta": 2.7508481048599265e-09,
+      "torch_fp32": 0.9089067578315735,
+      "torch_gradient_l1_relative": 1.020930960949021e-06,
+      "gradient_l1_relative": 1.7623332086624213e-07,
+      "gradient_max_absolute": 2.621569409472224e-09,
+      "torch": {
+        "ms": 0.1188,
+        "peak_MiB": 0.06
+      },
+      "fused": {
+        "ms": 0.1833,
+        "peak_MiB": 0.02
+      }
+    },
+    {
+      "width": 544,
+      "height": 89,
+      "reference_fp64": 0.9995363253475381,
+      "result": 0.9995363354682922,
+      "absolute_delta": 1.0120754123654763e-08,
+      "torch_fp32": 0.9984943866729736,
+      "torch_gradient_l1_relative": 0.03673781333130153,
+      "gradient_l1_relative": 1.8294815518712735e-07,
+      "gradient_max_absolute": 2.6979113387781695e-13,
+      "torch": {
+        "ms": 0.4567,
+        "peak_MiB": 12.19
+      },
+      "fused": {
+        "ms": 0.078,
+        "peak_MiB": 3.33
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "reference_fp64": 0.8317513378542538,
+      "result": 0.83175128698349,
+      "absolute_delta": 5.087076382359612e-08,
+      "torch_fp32": 0.8317464590072632,
+      "torch_gradient_l1_relative": 0.0001673780588551697,
+      "gradient_l1_relative": 2.042417799319402e-07,
+      "gradient_max_absolute": 8.901409557365847e-12,
+      "torch": {
+        "ms": 113.5279,
+        "peak_MiB": 522.07
+      },
+      "fused": {
+        "ms": 6.7707,
+        "peak_MiB": 142.38
+      }
+    },
+    {
+      "width": 2080,
+      "height": 1184,
+      "reference_fp64": 0.9123718126292719,
+      "result": 0.912371814250946,
+      "absolute_delta": 1.6216741283159308e-09,
+      "torch_fp32": 0.912371814250946,
+      "torch_gradient_l1_relative": 1.09382550309717e-06,
+      "gradient_l1_relative": 1.7000482380698598e-07,
+      "gradient_max_absolute": 3.580045164077681e-13,
+      "torch": {
+        "ms": 158.4937,
+        "peak_MiB": 620.04
+      },
+      "fused": {
+        "ms": 20.6397,
+        "peak_MiB": 169.1
+      }
+    }
+  ]
+}

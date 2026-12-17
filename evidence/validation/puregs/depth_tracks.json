@@ -1,0 +1,10 @@
+{
+  "views_sha256": "d18fcece41acfee6a219c0a005f06751067de69f9d9c0099cab440efbd3469bd",
+  "source": "Observed COLMAP tracks only, camera Z in metres",
+  "observations": 3590355,
+  "participating_views": 1504,
+  "anchor_pixels_median": 2407,
+  "validation_observations": 192344,
+  "depth_median_m": 111.105,
+  "sha256": "5f0c26b90311a07f5e4d1d6a80017b65bf5c7f7b3d69e817bc843a520059c9ca"
+}

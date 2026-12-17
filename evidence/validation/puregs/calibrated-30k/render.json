@@ -1,0 +1,376 @@
+{
+  "sha256": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+  "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+  "views": [
+    {
+      "state": {
+        "ready": true,
+        "received": 5778549,
+        "draw": 2791749,
+        "levels": [
+          0,
+          0,
+          4787558
+        ],
+        "complete": true,
+        "ms": 127.90000000596046,
+        "revision": 1,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0015",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 6869.19999999553
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 7186633,
+        "draw": 1877713,
+        "levels": [
+          0,
+          0,
+          2854075
+        ],
+        "complete": true,
+        "ms": 70.39999999850988,
+        "revision": 2,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0143",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 2601.8000000044703
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 7275819,
+        "draw": 1616891,
+        "levels": [
+          0,
+          0,
+          2764118
+        ],
+        "complete": true,
+        "ms": 64.5,
+        "revision": 3,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0163",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 444.1000000014901
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 7992817,
+        "draw": 3865554,
+        "levels": [
+          0,
+          0,
+          5558634
+        ],
+        "complete": true,
+        "ms": 155,
+        "revision": 4,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0288",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 1586.2999999970198
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8366710,
+        "draw": 1269119,
+        "levels": [
+          0,
+          0,
+          2287211
+        ],
+        "complete": true,
+        "ms": 49.79999999701977,
+        "revision": 5,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0464",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 718
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8403008,
+        "draw": 1755362,
+        "levels": [
+          0,
+          0,
+          3147778
+        ],
+        "complete": true,
+        "ms": 67.89999999850988,
+        "revision": 6,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0611",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 322.30000000447035
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8403008,
+        "draw": 812609,
+        "levels": [
+          0,
+          0,
+          2203780
+        ],
+        "complete": true,
+        "ms": 36.29999999701977,
+        "revision": 7,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0808",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 167.79999999701977
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8748178,
+        "draw": 4013235,
+        "levels": [
+          0,
+          0,
+          5322248
+        ],
+        "complete": true,
+        "ms": 162.10000000149012,
+        "revision": 8,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v0901",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 1173.5
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8748178,
+        "draw": 2482988,
+        "levels": [
+          0,
+          0,
+          3926837
+        ],
+        "complete": true,
+        "ms": 97.30000000447035,
+        "revision": 9,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v1325",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 273.6000000014901
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8748178,
+        "draw": 227432,
+        "levels": [
+          0,
+          0,
+          1426945
+        ],
+        "complete": true,
+        "ms": 16.5,
+        "revision": 10,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "v1463",
+      "size": [
+        1920,
+        1080
+      ],
+      "loadMs": 167.10000000149012
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8780427,
+        "draw": 887159,
+        "levels": [
+          0,
+          0,
+          2014093
+        ],
+        "complete": true,
+        "ms": 41.100000001490116,
+        "revision": 11,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "0_workshop_courtyards_theatre",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 380.8999999985099
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8787900,
+        "draw": 1913501,
+        "levels": [
+          0,
+          0,
+          3412509
+        ],
+        "complete": true,
+        "ms": 82.20000000298023,
+        "revision": 12,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "1_amuse_ferris_northgate_sportshall",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 359.79999999701977
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8787900,
+        "draw": 832851,
+        "levels": [
+          0,
+          0,
+          2036855
+        ],
+        "complete": true,
+        "ms": 38.5,
+        "revision": 13,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "2_waterpark_commercial_wavepool",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 279.19999999552965
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8787900,
+        "draw": 3156144,
+        "levels": [
+          0,
+          0,
+          4756614
+        ],
+        "complete": true,
+        "ms": 132.10000000149012,
+        "revision": 14,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "3_pet_island_deck_swanlake_aviary",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 396.29999999701977
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8787900,
+        "draw": 5039762,
+        "levels": [
+          0,
+          0,
+          6330789
+        ],
+        "complete": true,
+        "ms": 186.70000000298023,
+        "revision": 15,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "4_central_cowisland_ferris_skyline",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 443
+    },
+    {
+      "state": {
+        "ready": true,
+        "received": 8787900,
+        "draw": 6048225,
+        "levels": [
+          0,
+          0,
+          6753760
+        ],
+        "complete": true,
+        "ms": 231.30000000447035,
+        "revision": 16,
+        "blend": "rgba16f"
+      },
+      "error": 0,
+      "name": "5_south_horseranch_aviary_skyline",
+      "size": [
+        2000,
+        1500
+      ],
+      "loadMs": 471.70000000298023
+    }
+  ],
+  "errors": [],
+  "external": []
+}

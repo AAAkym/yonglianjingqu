@@ -1,0 +1,153 @@
+{
+  "steps": 30000,
+  "gaussians": 7796909,
+  "images": [
+    {
+      "index": 15,
+      "view": "video/v0015.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 33.0582,
+      "alpha_gt_05_fraction": 0.72381,
+      "passed": true
+    },
+    {
+      "index": 143,
+      "view": "video/v0143.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 30.1343,
+      "alpha_gt_05_fraction": 0.80862,
+      "passed": true
+    },
+    {
+      "index": 163,
+      "view": "video/v0163.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 31.2711,
+      "alpha_gt_05_fraction": 0.78939,
+      "passed": true
+    },
+    {
+      "index": 288,
+      "view": "video/v0288.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 31.5447,
+      "alpha_gt_05_fraction": 0.8739,
+      "passed": true
+    },
+    {
+      "index": 464,
+      "view": "video/v0464.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 30.9089,
+      "alpha_gt_05_fraction": 0.87076,
+      "passed": true
+    },
+    {
+      "index": 611,
+      "view": "video/v0611.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 30.611,
+      "alpha_gt_05_fraction": 0.93154,
+      "passed": true
+    },
+    {
+      "index": 808,
+      "view": "video/v0808.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 31.525,
+      "alpha_gt_05_fraction": 0.86541,
+      "passed": true
+    },
+    {
+      "index": 901,
+      "view": "video/v0901.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 29.6988,
+      "alpha_gt_05_fraction": 0.84104,
+      "passed": true
+    },
+    {
+      "index": 1325,
+      "view": "video/v1325.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 29.813,
+      "alpha_gt_05_fraction": 0.98139,
+      "passed": true
+    },
+    {
+      "index": 1463,
+      "view": "video/v1463.png",
+      "width": 1920,
+      "height": 1080,
+      "psnr_db": 31.5211,
+      "alpha_gt_05_fraction": 0.99981,
+      "passed": true
+    },
+    {
+      "index": 1500,
+      "view": "hd/0_workshop_courtyards_theatre.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 41.6118,
+      "alpha_gt_05_fraction": 0.97247,
+      "passed": true
+    },
+    {
+      "index": 1501,
+      "view": "hd/1_amuse_ferris_northgate_sportshall.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 37.9185,
+      "alpha_gt_05_fraction": 0.97,
+      "passed": true
+    },
+    {
+      "index": 1502,
+      "view": "hd/2_waterpark_commercial_wavepool.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 37.7854,
+      "alpha_gt_05_fraction": 0.93146,
+      "passed": true
+    },
+    {
+      "index": 1503,
+      "view": "hd/3_pet_island_deck_swanlake_aviary.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 34.825,
+      "alpha_gt_05_fraction": 0.9981,
+      "passed": true
+    },
+    {
+      "index": 1504,
+      "view": "hd/4_central_cowisland_ferris_skyline.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 30.3336,
+      "alpha_gt_05_fraction": 0.80122,
+      "passed": true
+    },
+    {
+      "index": 1505,
+      "view": "hd/5_south_horseranch_aviary_skyline.jpg",
+      "width": 2000,
+      "height": 1500,
+      "psnr_db": 36.084,
+      "alpha_gt_05_fraction": 0.8268,
+      "passed": true
+    }
+  ],
+  "target_db": 28.5,
+  "evaluation": "Training views. Full-frame RGB, no masks. Input video benchmark decoded before HEVC and rectified. HD originals unchanged.",
+  "passed": true
+}

@@ -1,0 +1,719 @@
+{
+  "steps": [
+    {
+      "name": "1080p 原生实景开场",
+      "ok": true,
+      "actual": {
+        "width": 1920,
+        "height": 1080,
+        "model": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+        "steps": 30000,
+        "count": 7796909,
+        "trainingViews": 1506,
+        "poi": 106,
+        "nodes": 131,
+        "visible": false,
+        "depthColor": false,
+        "faces": 3107980,
+        "outdoor": [
+          "RawShaderMaterial"
+        ],
+        "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "vr": true,
+        "immersive": false,
+        "test": false,
+        "survey": {
+          "type": "gsplat RGB+ED → TSDF",
+          "ground_survey": false,
+          "source_note": "航拍三维重建估计。缺测路段沿用导览图估值，林冠投影不代表实时日照或避雨能力。",
+          "nodes": 131,
+          "measured_nodes": 67,
+          "canopy_nodes": 121,
+          "slope_nodes": 64,
+          "slope_and_canopy_nodes": 64,
+          "edges": 280,
+          "slope_edges": 144,
+          "canopy_edges": 264,
+          "grids": {
+            "bridges": {
+              "url": "bridges.dem.gz",
+              "shape_zx": [
+                992,
+                1200
+              ],
+              "voxel_m": 0.09,
+              "origin_voxel_xz": [
+                -1672,
+                -2224
+              ],
+              "layers": [
+                "ground_cm",
+                "surface_cm",
+                "canopy_top_cm",
+                "views"
+              ],
+              "nodata": -32768,
+              "sha256": "5b2e491ec20b2e00ec65081db13be8bdd88ff723cf83159cd80d6894fa75ccfd"
+            },
+            "park": {
+              "url": "park.dem.gz",
+              "shape_zx": [
+                2960,
+                2432
+              ],
+              "voxel_m": 0.24,
+              "origin_voxel_xz": [
+                -1152,
+                -1472
+              ],
+              "layers": [
+                "ground_cm",
+                "surface_cm",
+                "canopy_top_cm",
+                "views"
+              ],
+              "nodata": -32768,
+              "sha256": "11e075f37ff6952d526ca20fbaec028b36d6f1593476f30c184d8cf237417543"
+            }
+          },
+          "surface_sha256": "0deb00da2f3e8b3142432e6960859511e13c58b38e27296c8a7a899962e1a372",
+          "field_sha256": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+          "test": false
+        }
+      }
+    },
+    {
+      "name": "室外只绘制高斯，碰撞壳无颜色",
+      "ok": true,
+      "actual": {
+        "objects": [
+          "RawShaderMaterial"
+        ],
+        "visible": false,
+        "occluder": false,
+        "faces": 3107980
+      }
+    },
+    {
+      "name": "重建表面射线拾取",
+      "ok": true,
+      "actual": [
+        {
+          "id": "A04",
+          "hit": true,
+          "picked": "A04",
+          "height": 6.12
+        },
+        {
+          "id": "F03",
+          "hit": true,
+          "picked": "F03",
+          "height": 5.28
+        },
+        {
+          "id": "S01",
+          "hit": true,
+          "picked": "S01",
+          "height": 4.99
+        },
+        {
+          "id": "S02",
+          "hit": true,
+          "picked": "S02",
+          "height": 3.2
+        },
+        {
+          "id": "P08",
+          "hit": true,
+          "picked": "P33",
+          "height": 10.66
+        },
+        {
+          "id": "F01",
+          "hit": false,
+          "picked": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "name": "热门区顺路跨桥",
+      "ok": true,
+      "actual": {
+        "start": "FERRIS_PLAZA",
+        "bridges": [
+          "BR_02_TIMBER_SLUICE",
+          "BR_07_WORKSHOP_INNER"
+        ],
+        "to": "WORKSHOP_TOFU_DOOR",
+        "support": 59
+      }
+    },
+    {
+      "name": "室内资产与门扇 S01",
+      "ok": true,
+      "actual": {
+        "id": "S01",
+        "baked": 259,
+        "leaves": 2,
+        "probe": true,
+        "prefixes": [
+          "S01"
+        ],
+        "outside": "air"
+      }
+    },
+    {
+      "name": "室内体验透明计价 S01",
+      "ok": true,
+      "actual": "传统豆腐坊\n体验价目\n古法现磨热豆花（甜/咸）\n¥10\n亲子非遗石磨豆腐 DIY 体验（含带走）\n¥38\n永联农家香干礼盒\n¥25\n\n单份参考价 · 参观免费，体验自选，以门店当日公示为准。\n\n出门回街口"
+    },
+    {
+      "name": "室内手动行走 S01",
+      "ok": true,
+      "actual": {
+        "before": [
+          1.1999999999999997,
+          1.59,
+          -0.48
+        ],
+        "after": [
+          1.4319674661007982,
+          1.59,
+          0.18021509582534945
+        ]
+      }
+    },
+    {
+      "name": "出门精确恢复外景 S01",
+      "ok": true,
+      "actual": {
+        "positionError": 0,
+        "angle": 2.9802322387695312e-8,
+        "mode": "air",
+        "draw": 672082
+      }
+    },
+    {
+      "name": "曝光、详情、导航、虚拟进店去重",
+      "ok": true,
+      "actual": {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rate": 100
+      }
+    },
+    {
+      "name": "室内资产与门扇 S02",
+      "ok": true,
+      "actual": {
+        "id": "S02",
+        "baked": 177,
+        "leaves": 2,
+        "probe": true,
+        "prefixes": [
+          "S02"
+        ],
+        "outside": "air"
+      }
+    },
+    {
+      "name": "室内体验透明计价 S02",
+      "ok": true,
+      "actual": "永联花露酒坊\n体验价目\n江南桂花米露小盏品鉴\n¥12\n手工封坛花露酒体验（500ml 专属题字）\n¥58\n酒酿桂花圆子甜汤\n¥15\n\n单份参考价 · 参观免费，体验自选，以门店当日公示为准。酒类体验仅面向成年人。\n\n出门回街口"
+    },
+    {
+      "name": "室内手动行走 S02",
+      "ok": true,
+      "actual": {
+        "before": [
+          -1.36,
+          1.57,
+          0.96
+        ],
+        "after": [
+          -1.153471194038724,
+          1.57,
+          1.658723623906374
+        ]
+      }
+    },
+    {
+      "name": "出门精确恢复外景 S02",
+      "ok": true,
+      "actual": {
+        "positionError": 0,
+        "angle": 0,
+        "mode": "air",
+        "draw": 1083775
+      }
+    },
+    {
+      "name": "儿童口语身高、票务与时限",
+      "ok": true,
+      "actual": {
+        "free": 1,
+        "gate": 120,
+        "total": 120,
+        "time": 159,
+        "solver": 8.4,
+        "stops": [
+          "W04",
+          "S01",
+          "S02",
+          "G11",
+          "G06",
+          "F03"
+        ],
+        "distance": 1279.4
+      }
+    },
+    {
+      "name": "领航实际沿路移动",
+      "ok": true,
+      "actual": {
+        "distance": 0.2934799999999872,
+        "mode": "escort",
+        "support": 36
+      }
+    },
+    {
+      "name": "WASD 立即接管",
+      "ok": true,
+      "actual": {
+        "active": false,
+        "paused": true,
+        "route": 1279.4,
+        "mode": "air"
+      }
+    },
+    {
+      "name": "半价未核实时保留费用上界",
+      "ok": true,
+      "actual": [
+        150,
+        180,
+        true
+      ]
+    },
+    {
+      "name": "超预算不生成误导路线",
+      "ok": true,
+      "actual": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "原路线经白拱桥",
+      "ok": true,
+      "actual": {
+        "mode": "balanced",
+        "stops": [
+          "F03",
+          "S01"
+        ],
+        "bridges": [
+          "BR_01_WHITE_ARCH",
+          "BR_07_WORKSHOP_INNER"
+        ],
+        "meters": 511.8,
+        "maxSlope": 22.046,
+        "shade": 9,
+        "slopeCoverage": 75,
+        "shadeCoverage": 99,
+        "hit": 67
+      }
+    },
+    {
+      "name": "平坡改走木栈桥并停在对岸",
+      "ok": true,
+      "actual": {
+        "mode": "stroller",
+        "stops": [
+          "COW_OVERLOOK",
+          "S01"
+        ],
+        "bridges": [
+          "BR_02_TIMBER_SLUICE",
+          "BR_07_WORKSHOP_INNER"
+        ],
+        "meters": 542,
+        "maxSlope": 16.657,
+        "shade": 17,
+        "slopeCoverage": 57,
+        "shadeCoverage": 98,
+        "hit": 46
+      }
+    },
+    {
+      "name": "林荫路线对比与室内停靠",
+      "ok": true,
+      "actual": {
+        "mode": "shade",
+        "stops": [
+          "F03",
+          "S01"
+        ],
+        "bridges": [
+          "BR_01_WHITE_ARCH",
+          "BR_07_WORKSHOP_INNER"
+        ],
+        "meters": 511.8,
+        "maxSlope": 22.046,
+        "shade": 9,
+        "slopeCoverage": 75,
+        "shadeCoverage": 99,
+        "hit": 67
+      }
+    },
+    {
+      "name": "运营态显式模拟与峰值预警",
+      "ok": true,
+      "actual": {
+        "badge": true,
+        "team": 6,
+        "warning": {
+          "id": "BR_01_WHITE_ARCH",
+          "name": "牛岛白拱桥",
+          "before": 300,
+          "after": 300,
+          "threshold": 65,
+          "closed": false
+        },
+        "after": [
+          {
+            "team": 1,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 2,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 3,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 4,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 5,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 6,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          }
+        ],
+        "layers": 9
+      }
+    },
+    {
+      "name": "白拱桥拥堵触发六班分流",
+      "ok": true,
+      "actual": {
+        "badge": true,
+        "team": 6,
+        "warning": {
+          "id": "BR_01_WHITE_ARCH",
+          "name": "牛岛白拱桥",
+          "before": 300,
+          "after": 50,
+          "threshold": 65,
+          "closed": false
+        },
+        "after": [
+          {
+            "team": 1,
+            "delay": 0,
+            "bridges": [
+              "BR_01_WHITE_ARCH",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 2,
+            "delay": 2,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 3,
+            "delay": 4,
+            "bridges": []
+          },
+          {
+            "team": 4,
+            "delay": 6,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 5,
+            "delay": 10,
+            "bridges": [
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 6,
+            "delay": 10,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE"
+            ]
+          }
+        ],
+        "layers": 13
+      }
+    },
+    {
+      "name": "对比分流前后热力",
+      "ok": true,
+      "actual": [
+        true,
+        1
+      ]
+    },
+    {
+      "name": "封桥后所有班级绕行",
+      "ok": true,
+      "actual": {
+        "badge": true,
+        "team": 6,
+        "warning": {
+          "id": "BR_01_WHITE_ARCH",
+          "name": "牛岛白拱桥",
+          "before": 300,
+          "after": 0,
+          "threshold": 65,
+          "closed": true
+        },
+        "after": [
+          {
+            "team": 1,
+            "delay": 0,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 2,
+            "delay": 2,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 3,
+            "delay": 4,
+            "bridges": []
+          },
+          {
+            "team": 4,
+            "delay": 6,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE",
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 5,
+            "delay": 10,
+            "bridges": [
+              "BR_07_WORKSHOP_INNER"
+            ]
+          },
+          {
+            "team": 6,
+            "delay": 10,
+            "bridges": [
+              "BR_02_TIMBER_SLUICE"
+            ]
+          }
+        ],
+        "layers": 12
+      }
+    },
+    {
+      "name": "独立导览页无需刷新即改道",
+      "ok": true,
+      "actual": {
+        "bridges": [
+          "BR_02_TIMBER_SLUICE",
+          "BR_07_WORKSHOP_INNER"
+        ],
+        "stops": [
+          "COW_OVERLOOK",
+          "S01"
+        ],
+        "rerouted": true
+      }
+    },
+    {
+      "name": "跨窗口引流更新",
+      "ok": true,
+      "actual": "跨桥优享 · 演示模拟态\n永联花露酒坊\n\n从摩天轮广场出发，跨过木栈桥，顺访枇杷小院。\n\n396 米 · 约 6 分钟 · 比直达多 0 米\n\n看工艺与价目"
+    },
+    {
+      "name": "暂停接待后撤下商户推荐",
+      "ok": true,
+      "actual": "S01"
+    },
+    {
+      "name": "真实碰撞壳存在可用落脚面",
+      "ok": true,
+      "actual": [
+        {
+          "id": "FERRIS_PLAZA",
+          "pos": [
+            -159.835,
+            1.903536822904857,
+            -178.799
+          ],
+          "forward": 1.3005921180653877,
+          "blocked": null
+        },
+        {
+          "id": "GATE_WEST",
+          "pos": [
+            -226.081,
+            1.350827825703655,
+            -82.523
+          ],
+          "forward": 1.309029064430931,
+          "blocked": null
+        },
+        {
+          "id": "BR_01_WHITE_ARCH_A",
+          "pos": [
+            -70.449,
+            1.3788324831467906,
+            -125.234
+          ],
+          "forward": 1.2008850704477136,
+          "blocked": "obstacle"
+        },
+        {
+          "id": "BR_02_TIMBER_SLUICE_A",
+          "pos": [
+            -133.738,
+            2.171846309121163,
+            -166.539
+          ],
+          "forward": 1.3023980684077674,
+          "blocked": null
+        }
+      ]
+    },
+    {
+      "name": "原地升空",
+      "ok": true,
+      "actual": [
+        "air",
+        49.903536822904854
+      ]
+    },
+    {
+      "name": "原位降落与朝向恢复",
+      "ok": true,
+      "actual": {
+        "orig": {
+          "pos": [
+            -159.835,
+            1.903536822904857,
+            -178.799
+          ],
+          "q": [
+            -0.02949099488745928,
+            0.4169006712033674,
+            0.013534990549028679,
+            0.9083726744027296
+          ],
+          "mode": "walk"
+        },
+        "now": {
+          "pos": [
+            -159.835,
+            1.903536822904857,
+            -178.799
+          ],
+          "q": [
+            -0.02949099488745928,
+            0.4169006712033674,
+            0.013534990549028679,
+            0.9083726744027296
+          ],
+          "mode": "walk"
+        }
+      }
+    },
+    {
+      "name": "手机面板与底部工具不重叠",
+      "ok": true,
+      "actual": {
+        "dock": [
+          15,
+          755.625,
+          375,
+          824
+        ],
+        "panel": [
+          15,
+          195.75,
+          375,
+          745
+        ],
+        "inner": 390,
+        "width": 390
+      }
+    },
+    {
+      "name": "离线无外部请求、无脚本错误",
+      "ok": true,
+      "actual": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "started": "2026-12-17T11:54:44.449Z",
+  "passed": true,
+  "model": "5d1ff3484e3aac86caf1983e318e5c7f9c40274e3ce0ac54c621a52a9557116f",
+  "finished": "2026-12-17T11:56:00.437Z"
+}

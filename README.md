@@ -1,5 +1,17 @@
 # 苏州江南农耕文化园（张家港永联农耕园）· 电影级 3D 智慧景区导览与运营决策系统
 
+## 实拍 3DGS 导览 · 航拍体验版
+
+安装 Node.js 18 或更高版本。Windows 双击 [启动实景VR.cmd](启动实景VR.cmd)，Linux 或 macOS 运行 [`bash 启动实景VR.sh`](启动实景VR.sh)。完整分支含离线资产，无需下载模型、运行 npm 或登录云端。默认打开 [本机实景导览](http://127.0.0.1:8769/)，如端口占用请使用终端显示的地址。
+
+本入口在室外只用实拍训练的 **7,796,909 个有效高斯** 绘制景观。网格只做不可见的碰撞、遮挡与拾取。两间非遗工坊为独立烘焙室内。空中参考机位通过了画质测试，地面、树荫下和背面仍有缺测。客流和调度标注为演示模拟态。
+
+- [版本依据、使用方法与复测命令](pipeline_2026/puregs/README.md)
+- [六组 2000×1500 原图与浏览器实拍重建对照](evidence/validation/puregs/calibrated-30k/album/index.html) 可在本地打开
+- [机位评分](evidence/validation/puregs/calibrated-30k/album/scores.json) · [全航线结果](evidence/validation/puregs/calibrated-30k/flight-audit.json) · [1080p 实测](evidence/validation/puregs/calibrated-30k/performance/performance.json)
+
+## 既有 Blender 精模版
+
 基于大疆 1080p 实拍航拍原片（含逐秒 GPS 与相对高度遥测）、Colab 云端三维视觉标定（`pycolmap` SfM + `Depth-Anything-V2-Large` + `TripoSR`）、**Blender 5.3.1 OptiX Cycles 4K 全局光照烘焙** 与 **Three.js WebGL2 HalfFloat HDR 实时渲染引擎** 原生构建的 **492.1 亩全尺度江南水乡数字孪生、AI 空间导览与 B/C 一体化运营调度系统**。
 
 - **白皮书与路演总册**：[docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md](docs/永联农耕园-企业痛点破局与技术架构路演白皮书.md)
