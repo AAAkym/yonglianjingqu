@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>永联农耕园 · 现场随行</title>
+  <link rel="stylesheet" href="/vr/style.css">
+  <link rel="stylesheet" href="/vr/visitor.css">
+  <link rel="stylesheet" href="/vr/journey.css">
+  <link rel="stylesheet" href="/vr/field-link.css">
+  <link rel="stylesheet" href="/vr/explore.css">
+  <link rel="stylesheet" href="/vr/guide-memory.css">
+  <link rel="stylesheet" href="/vr/onsite.css">
+</head>
+<body class="onsite">
+  <main>
+    <header class="visit-head"><button data-act="journey">永联农耕园 <small>现场随行</small></button><button data-act="myGuide">我的路线 <b id="bagSize"></b></button></header>
+    <section id="panel" aria-label="导览详情"><div class="scroller">读取园区路线…</div></section>
+    <section id="story-player" hidden aria-label="随站听览"></section>
+    <div id="snack" role="status" hidden></div>
+    <nav class="dock glass" id="dock" aria-label="现场导览">
+      <button data-act="journey"><span data-icon="calendar"></span>行程</button>
+      <button data-act="nearby"><span data-icon="pin"></span>附近</button>
+      <button data-act="scanSpot"><span data-icon="scan"></span>扫码</button>
+      <button data-act="photoSpots"><span data-icon="aperture"></span>拍照</button>
+      <button data-act="askPark"><span data-icon="voice"></span>导游</button>
+    </nav>
+  </main>
+  <script type="module" src="/vr/onsite.js"></script>
+</body>
+</html>

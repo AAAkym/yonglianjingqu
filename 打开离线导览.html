@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>永联农耕园 · 电影级 3D 智慧景区导览与运营决策系统</title>
+<title>永联智导 · 江南农耕文化园</title>
 <style>
   :root { --bg:#0d1415; --card:#152022; --ink:#eef4f2; --sub:#9bb2ac; --jade:#56c2a6; }
   * { box-sizing:border-box; }
@@ -21,22 +21,22 @@
   if (location.protocol === 'http:' || location.protocol === 'https:') {
     location.replace('./web/public/index.html');
   } else {
-    fetch('http://127.0.0.1:8765/data/park_spatial_contract.json', { mode: 'no-cors' })
-      .then(() => location.replace('http://127.0.0.1:8765/'))
+    fetch('http://127.0.0.1:8790/data/park_spatial_contract.json', { mode: 'no-cors' })
+      .then(() => location.replace('http://127.0.0.1:8790/'))
       .catch(() => {});
   }
 </script>
 </head>
 <body>
   <div class="box">
-    <span class="tag">Three.js WebGL2 HalfFloat HDR · 离线纯实景引擎</span>
-    <h1>苏州江南农耕文化园（永联农耕园）· 三维智慧导览与运营决策系统</h1>
-    <p>本系统采用 Draco 高精三维网格压缩（WASM 解码）与 Cycles 4K 全局光照贴图，需通过本地零依赖离线服务加载（无需连接互联网）：</p>
+    <span class="tag">作坊街漫游 · 全园地图 · 随行讲解</span>
+    <h1>永联 · 江南农耕文化园</h1>
+    <p>请先启动本机导览服务。地图、三维漫游和园区录音使用本地文件。DeepSeek 在线讲解在游客同意后启用。</p>
     <code>Linux / macOS：./启动三维漫游.sh
 Windows：双击 启动三维漫游.cmd</code>
     <div class="actions">
-      <a class="btn" href="http://127.0.0.1:8765/">进入已启动的本地三维系统 (127.0.0.1:8765)</a>
-      <a class="btn sec" href="./docs/航拍对照图册.html">查看实景航拍 vs 实机渲染对照图册</a>
+      <a class="btn" href="http://127.0.0.1:8790/">进入已启动的本地三维系统 (127.0.0.1:8790)</a>
+      <a class="btn sec" href="./docs/航拍对照图册.html">查看航拍与模型对照图册</a>
     </div>
   </div>
 </body>

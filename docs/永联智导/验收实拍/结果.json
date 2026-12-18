@@ -1,0 +1,4038 @@
+{
+  "schema": 1,
+  "generated": "2026-12-17T20:10:00.898Z",
+  "scope": "本机软件验收。距离和时间为模型估算，现场点位和可达性待核对。",
+  "main": "32e27a1f5f2a595909b8643a0dafb518681747ed",
+  "study": "6b401ff1413f54b8f2432cab6975675054a50101",
+  "checks": {
+    "tests": 154,
+    "pass": 154,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scenarios": [
+    {
+      "name": "small",
+      "title": "320 像素小屏",
+      "pass": true,
+      "elapsedMs": 2254,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:12.371Z"
+    },
+    {
+      "name": "continuity",
+      "title": "路线续接与撤销",
+      "pass": true,
+      "elapsedMs": 1612,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:14.782Z"
+    },
+    {
+      "name": "street",
+      "title": "作坊街与讲解",
+      "pass": true,
+      "elapsedMs": 4697,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:20.325Z"
+    },
+    {
+      "name": "atlas",
+      "title": "导览图与缩放",
+      "pass": true,
+      "elapsedMs": 4082,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:25.298Z"
+    },
+    {
+      "name": "trip",
+      "title": "亲子行程和返门",
+      "pass": true,
+      "elapsedMs": 3798,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:29.929Z"
+    },
+    {
+      "name": "services",
+      "title": "附近与拍照",
+      "pass": true,
+      "elapsedMs": 3220,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:33.985Z"
+    },
+    {
+      "name": "scan",
+      "title": "码牌图片回读",
+      "pass": true,
+      "elapsedMs": 11159,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T19:59:45.991Z"
+    },
+    {
+      "name": "access",
+      "title": "封路重算与恢复",
+      "pass": true,
+      "elapsedMs": 13041,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T19:59:59.977Z"
+    },
+    {
+      "name": "notice",
+      "title": "现场活动时效",
+      "pass": true,
+      "elapsedMs": 8148,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T20:00:08.964Z"
+    },
+    {
+      "name": "pairing",
+      "title": "同行与访客权限",
+      "pass": true,
+      "elapsedMs": 10017,
+      "glb": 0,
+      "injected": [],
+      "completed": "2026-12-17T20:00:19.844Z"
+    },
+    {
+      "name": "walkthrough",
+      "title": "门口、进店与试走",
+      "pass": true,
+      "elapsedMs": 34502,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T20:00:55.251Z"
+    },
+    {
+      "name": "exhibits",
+      "title": "三站九个看点",
+      "pass": true,
+      "elapsedMs": 50900,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T20:01:47.246Z"
+    },
+    {
+      "name": "physics",
+      "title": "三维全路网通行",
+      "pass": true,
+      "elapsedMs": 37073,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T20:02:25.413Z"
+    },
+    {
+      "name": "guide",
+      "title": "本地问答、记忆与工具",
+      "pass": true,
+      "elapsedMs": 21698,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T20:02:48.162Z"
+    },
+    {
+      "name": "fallback",
+      "title": "渲染中断与恢复",
+      "pass": true,
+      "elapsedMs": 9452,
+      "glb": 5,
+      "injected": [
+        "WebGL context lost"
+      ],
+      "completed": "2026-12-17T20:02:58.668Z"
+    },
+    {
+      "name": "online",
+      "title": "DeepSeek 联网跳转",
+      "pass": true,
+      "elapsedMs": 22521,
+      "glb": 5,
+      "injected": [],
+      "completed": "2026-12-17T20:03:22.097Z"
+    }
+  ],
+  "online": {
+    "query": "我现在想直接跳转到酒坊内部",
+    "engine": "DeepSeek",
+    "retrieval": "BGE-zh + 关键词",
+    "action": "inside",
+    "place": "S02"
+  },
+  "hashes": {
+    "app": "86d194d038cd75fd558bc9aef4e95bbdc43f17dc37dc3fc96ad2c544452c6060",
+    "styles": "ad9326f86e8f036bc7e7a33e992df28b13a39a26fc45f82f47d566fff718e49a",
+    "map": "17b58153c3c0e8ff842fcee96f16a9c974911f40aa91d88b00df131d5bef980c",
+    "spatial": "a5887d895c5aafa5acbaa022c83775206027e4032446a36deb602d45a7f83ab2"
+  },
+  "stats": {
+    "destinations": 125,
+    "numbered": 106,
+    "original": 103,
+    "distinct": 28,
+    "combinations": 46875,
+    "voice": 104,
+    "shops": 11,
+    "wc": 12,
+    "shots": 8
+  },
+  "models": {
+    "source": 183636704,
+    "visitor": 37011884,
+    "files": [
+      {
+        "file": "park_landmarks_rides.glb",
+        "source": "5081db7c10116c2da4f2fb58f3a2fa99a6719c506f04b21b450e8b20440ce155",
+        "sha256": "98a3a680de9dacc096b7578179653a722604bf6b28214ac1157005201fb7b33d",
+        "size": 4048888,
+        "originalBytes": 18812204,
+        "originalMeshes": 74,
+        "kept": 73
+      },
+      {
+        "file": "park_terrain_water_bridges.glb",
+        "source": "6dcca8a8e25b366dbc56851bc0e70806b5ebd8f5b6ba0fd97f20f98a1098a30f",
+        "sha256": "4d68adc9b2445cc8091a611fe00867dd9fd4a6445907d12ac49687ae13c73d96",
+        "size": 5881464,
+        "originalBytes": 34001460,
+        "originalMeshes": 184,
+        "kept": 140
+      },
+      {
+        "file": "park_workshops_indoors.glb",
+        "source": "43366a117cfcb2d767de27cfec87d7efdc045b80aed1dd15bdf82fb17cfec411",
+        "sha256": "3dbee82589fd1c6235d39d7c6bb70e65486d04d8402a7f9060ab3fe83067169f",
+        "size": 19228468,
+        "originalBytes": 83076352,
+        "originalMeshes": 688,
+        "kept": 468
+      },
+      {
+        "file": "park_yonglian_town.glb",
+        "source": "339e150a8376e385139814e09ab9f42b8364658098a0a001375c749e78cf32e5",
+        "sha256": "47bdc58b0855ddd346b473df3599aaec594769d528e1aafbf110c8c98aaabc58",
+        "size": 1822264,
+        "originalBytes": 21144696,
+        "originalMeshes": 56,
+        "kept": 56
+      },
+      {
+        "file": "park_zones_foliage_skyline.glb",
+        "source": "c70a5718c8ca46e1ab44adaa3086f4ba42f90a8c4f146a98ec77896a75bff04f",
+        "sha256": "ff6e73c2c091de8ac38c7cd5d9645c5df21fcf1df6fd53523622872e8d79de2d",
+        "size": 6030800,
+        "originalBytes": 26601992,
+        "originalMeshes": 112,
+        "kept": 112
+      }
+    ]
+  },
+  "physics": {
+    "n": 246,
+    "missing": [],
+    "failures": [],
+    "bypass": [
+      [
+        "AMUSE_SOUTH_HUB",
+        "BR_03_COW_NORTH_DECK_B",
+        1
+      ],
+      [
+        "CAROUSEL_PLAZA",
+        "BR_12_AMUSE_NORTH_A",
+        1
+      ],
+      [
+        "BR_03_COW_NORTH_DECK_B",
+        "AMUSE_SOUTH_HUB",
+        1
+      ],
+      [
+        "BR_09_SOUTH_CAMP_M_B",
+        "CAMP_MID_S",
+        1
+      ],
+      [
+        "BR_12_AMUSE_NORTH_A",
+        "CAROUSEL_PLAZA",
+        1
+      ],
+      [
+        "CAMP_MID_S",
+        "BR_09_SOUTH_CAMP_M_B",
+        1
+      ]
+    ],
+    "storage": {
+      "triangles": 4293766,
+      "vertices": 6595527,
+      "allocated": 134511552,
+      "previousVertexCopies": 309151152
+    },
+    "landings": 104
+  },
+  "trip": {
+    "meters": 106.3,
+    "minutes": 52,
+    "first": 47,
+    "detour": 99.3
+  },
+  "hidden": [
+    "C06",
+    "P20",
+    "S07"
+  ],
+  "rows": [
+    {
+      "id": "S01",
+      "name": "豆腐坊",
+      "group": "作坊区",
+      "kind": "手作",
+      "merchant": true,
+      "workshop": true,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_TOFU_INDOOR",
+      "oldField": "WORKSHOP_TOFU_DOOR",
+      "node": "WORKSHOP_TOFU_DOOR",
+      "approach": "传统豆腐坊门前青石街",
+      "marker": [
+        1020.04,
+        857.86
+      ],
+      "toward": [
+        1010,
+        850
+      ],
+      "gap": 7,
+      "near": false,
+      "photo": "豆腐坊门脸实拍",
+      "voice": true,
+      "shot": "白墙与黛瓦",
+      "policy": "门脸照片对照门牌。复核石桥后的转弯、门槛和豆腐坊外街。"
+    },
+    {
+      "id": "S02",
+      "name": "酒坊",
+      "group": "作坊区",
+      "kind": "手作",
+      "merchant": true,
+      "workshop": true,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_WINE_INDOOR",
+      "oldField": "WORKSHOP_WINE_DOOR",
+      "node": "WORKSHOP_WINE_DOOR",
+      "approach": "永联花露酒坊门前檐廊",
+      "marker": [
+        1091.42,
+        869.01
+      ],
+      "toward": [
+        1078,
+        862
+      ],
+      "gap": 8,
+      "near": false,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "木甑与酒坛",
+      "policy": "补酒坊独立门脸与入口近照，复核石板路、进店门槛和酒坊旁的卫生间。"
+    },
+    {
+      "id": "S09",
+      "name": "永联戏楼",
+      "group": "作坊区",
+      "kind": "文化",
+      "merchant": true,
+      "workshop": true,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_OPERA",
+      "oldField": "WORKSHOP_OPERA",
+      "node": "WORKSHOP_OPERA",
+      "approach": "永联戏楼前石板广场",
+      "marker": [
+        1015.52,
+        752.96
+      ],
+      "toward": [
+        1012,
+        776
+      ],
+      "gap": 13,
+      "near": true,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "戏台的框景",
+      "policy": "核对戏楼前广场集合面、观演范围和场次公示位置。仅展示外景。"
+    },
+    {
+      "id": "P16",
+      "name": "萌宠商店",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "零售",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_AVIARY_EAST",
+      "oldField": "PET_TRAIN_PLATFORM",
+      "node": "PET_AVIARY_EAST",
+      "approach": "百鸟园东广场步道",
+      "marker": [
+        551.5,
+        1293.5
+      ],
+      "toward": [
+        556,
+        1246
+      ],
+      "gap": 26,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实下车处与商店柜台之间的可走路线。"
+    },
+    {
+      "id": "S08",
+      "name": "永联美术馆",
+      "group": "作坊区",
+      "kind": "文化",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WORKSHOP_ART",
+      "oldField": "WORKSHOP_WINE_DOOR",
+      "node": "WORKSHOP_ART",
+      "approach": "永联美术馆临水街口",
+      "marker": [
+        1058.95,
+        803.96
+      ],
+      "toward": [
+        1054,
+        816
+      ],
+      "gap": 7,
+      "near": true,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "旧随行版指向酒坊门口。核实美术馆独立入口和连廊是否通行。"
+    },
+    {
+      "id": "A01",
+      "name": "海盗船",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "AMUSE_WEST_PATH",
+      "oldField": "FERRIS_WEST_WALK",
+      "node": "AMUSE_WEST_PATH",
+      "approach": "海盗船与碰碰车林荫道",
+      "marker": [
+        343.64,
+        501.48
+      ],
+      "toward": [
+        374,
+        435
+      ],
+      "gap": 39,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "A06",
+      "name": "飓风飞椅",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "AMUSE_WEST_PATH",
+      "oldField": "AMUSE_CHAIRS",
+      "node": "AMUSE_WEST_PATH",
+      "approach": "海盗船与碰碰车林荫道",
+      "marker": [
+        434.57,
+        367.19
+      ],
+      "toward": [
+        374,
+        435
+      ],
+      "gap": 49,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "A14",
+      "name": "儿童游船",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "BR_12_AMUSE_NORTH_A",
+      "oldField": "CAROUSEL_BEND",
+      "node": "BR_12_AMUSE_NORTH_A",
+      "approach": "旋转木马北连桥端A",
+      "marker": [
+        572.02,
+        333.63
+      ],
+      "toward": [
+        591,
+        394.6
+      ],
+      "gap": 34,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "A16",
+      "name": "欢乐喷球车",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "BR_12_AMUSE_NORTH_A",
+      "oldField": "CAROUSEL_NORTH",
+      "node": "BR_12_AMUSE_NORTH_A",
+      "approach": "旋转木马北连桥端A",
+      "marker": [
+        564.91,
+        399.16
+      ],
+      "toward": [
+        591,
+        394.6
+      ],
+      "gap": 14,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "A19",
+      "name": "迪斯科转盘",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "BR_12_AMUSE_NORTH_A",
+      "oldField": "N_GATE_APRON",
+      "node": "BR_12_AMUSE_NORTH_A",
+      "approach": "旋转木马北连桥端A",
+      "marker": [
+        643.72,
+        334.12
+      ],
+      "toward": [
+        591,
+        394.6
+      ],
+      "gap": 43,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "C01",
+      "name": "景观亭",
+      "group": "小森林营地",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WORKSHOP_CERAMIC",
+      "oldField": "BR_06_WORKSHOP_CANAL_A",
+      "node": "WORKSHOP_CERAMIC",
+      "approach": "永瓷工坊与古石桥头",
+      "marker": [
+        991.77,
+        1123.86
+      ],
+      "toward": [
+        1006,
+        1018
+      ],
+      "gap": 58,
+      "near": true,
+      "photo": "营地区实景参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "F04",
+      "name": "无动力设施",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "FARM_EAST_FORK",
+      "oldField": "N_MAGNOLIA_END",
+      "node": "FARM_EAST_FORK",
+      "approach": "白拱桥东桥头路口",
+      "marker": [
+        680.23,
+        534.42
+      ],
+      "toward": [
+        708,
+        578
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "F06",
+      "name": "紫玉兰大道",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "N_PLAZA_S",
+      "oldField": "N_MAGNOLIA_START",
+      "node": "N_PLAZA_S",
+      "approach": "紫玉兰林荫大道北口",
+      "marker": [
+        760.01,
+        399.49
+      ],
+      "toward": [
+        764,
+        386
+      ],
+      "gap": 8,
+      "near": false,
+      "photo": "园道实景参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "F08",
+      "name": "湿地",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PADDY_REST_ENTRY",
+      "oldField": "N_GATE_APRON",
+      "node": "PADDY_REST_ENTRY",
+      "approach": "稻田餐厅门前廊下",
+      "marker": [
+        677.97,
+        357.84
+      ],
+      "toward": [
+        682,
+        438
+      ],
+      "gap": 43,
+      "near": true,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "G02",
+      "name": "婆罗门鸡",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_NORTH_DECK",
+      "oldField": "PET_PLUM_ALLEY",
+      "node": "PET_NORTH_DECK",
+      "approach": "肥米粒北岸亲水平台",
+      "marker": [
+        557.79,
+        860.44
+      ],
+      "toward": [
+        518,
+        810
+      ],
+      "gap": 35,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "G07",
+      "name": "鸽子棚",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_WISTERIA",
+      "oldField": "BR_11_AVIARY_BRIDGE_A",
+      "node": "PET_WISTERIA",
+      "approach": "紫藤长廊（全林荫花架）",
+      "marker": [
+        498.69,
+        1036.05
+      ],
+      "toward": [
+        448,
+        1008
+      ],
+      "gap": 31,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P01",
+      "name": "兔豚鼠",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "BR_06_WORKSHOP_CANAL_B",
+      "oldField": "PET_EAST_SHORE",
+      "node": "BR_06_WORKSHOP_CANAL_B",
+      "approach": "临水作坊街古石桥端B",
+      "marker": [
+        864.02,
+        1053.97
+      ],
+      "toward": [
+        891,
+        1080
+      ],
+      "gap": 20,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P02",
+      "name": "海狸鼠",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "BR_06_WORKSHOP_CANAL_B",
+      "oldField": "PET_EAST_SHORE",
+      "node": "BR_06_WORKSHOP_CANAL_B",
+      "approach": "临水作坊街古石桥端B",
+      "marker": [
+        848.35,
+        1035.41
+      ],
+      "toward": [
+        891,
+        1080
+      ],
+      "gap": 33,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P03",
+      "name": "海狮表演场",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SWAN_EAST",
+      "oldField": "PET_SWAN_NE",
+      "node": "PET_SWAN_EAST",
+      "approach": "小浣熊餐厅与海狮剧场口",
+      "marker": [
+        822.19,
+        1005.07
+      ],
+      "toward": [
+        765,
+        1025
+      ],
+      "gap": 33,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P17",
+      "name": "嘟嘟小火车",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SWAN_SOUTH",
+      "oldField": "PET_TRAIN_PLATFORM",
+      "node": "PET_SWAN_SOUTH",
+      "approach": "萌宠东环南转角步道",
+      "marker": [
+        758.72,
+        1106.44
+      ],
+      "toward": [
+        768,
+        1084
+      ],
+      "gap": 13,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P18",
+      "name": "斑马",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SOUTH_SHOW",
+      "oldField": "PET_TRAIN_WEST",
+      "node": "PET_SOUTH_SHOW",
+      "approach": "动物表演场南环道",
+      "marker": [
+        512.42,
+        1351.13
+      ],
+      "toward": [
+        585,
+        1395
+      ],
+      "gap": 46,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P19",
+      "name": "动物表演场",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SOUTH_SHOW",
+      "oldField": "PET_TRAIN_TURN",
+      "node": "PET_SOUTH_SHOW",
+      "approach": "动物表演场南环道",
+      "marker": [
+        526.14,
+        1431.17
+      ],
+      "toward": [
+        585,
+        1395
+      ],
+      "gap": 37,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P26",
+      "name": "黇鹿",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SWAN_SOUTH",
+      "oldField": "PET_COURTYARD_WEST",
+      "node": "PET_SWAN_SOUTH",
+      "approach": "萌宠东环南转角步道",
+      "marker": [
+        767.77,
+        1147.74
+      ],
+      "toward": [
+        768,
+        1084
+      ],
+      "gap": 34,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P30",
+      "name": "白长角羚",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_SOUTH_SHOW",
+      "oldField": "PET_TRAIN_TURN",
+      "node": "PET_SOUTH_SHOW",
+      "approach": "动物表演场南环道",
+      "marker": [
+        536.32,
+        1378.89
+      ],
+      "toward": [
+        585,
+        1395
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "P31",
+      "name": "黑帽悬猴",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "PET_AVIARY_HUB",
+      "oldField": "BR_11_AVIARY_BRIDGE_B",
+      "node": "PET_AVIARY_HUB",
+      "approach": "百鸟园穹顶广场",
+      "marker": [
+        547.14,
+        1220.07
+      ],
+      "toward": [
+        522,
+        1218
+      ],
+      "gap": 14,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "W01",
+      "name": "售票处",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WATERPARK_TERRACE_N",
+      "oldField": "WATERPARK_TERRACE_MID",
+      "node": "WATERPARK_TERRACE_N",
+      "approach": "水上乐园北检票平台",
+      "marker": [
+        1040.55,
+        393.02
+      ],
+      "toward": [
+        950,
+        394
+      ],
+      "gap": 49,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "W02",
+      "name": "更衣楼",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WATERPARK_TERRACE_NW",
+      "oldField": "WATERPARK_TERRACE_MID",
+      "node": "WATERPARK_TERRACE_NW",
+      "approach": "漂流河北岸平台",
+      "marker": [
+        1032.46,
+        431.44
+      ],
+      "toward": [
+        950,
+        444
+      ],
+      "gap": 45,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "W03",
+      "name": "水上无动力设施",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WATERPARK_TERRACE_MID",
+      "oldField": "WATERPARK_TERRACE_NE",
+      "node": "WATERPARK_TERRACE_MID",
+      "approach": "海浪池主平台",
+      "marker": [
+        1128.42,
+        530.87
+      ],
+      "toward": [
+        1076,
+        520
+      ],
+      "gap": 29,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "W06",
+      "name": "舞台",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WATERPARK_TERRACE_EAST",
+      "oldField": "WATERPARK_TERRACE_PLANT_E",
+      "node": "WATERPARK_TERRACE_EAST",
+      "approach": "螺旋与彩虹滑梯东广场",
+      "marker": [
+        1270.07,
+        554.43
+      ],
+      "toward": [
+        1318,
+        534
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "W07",
+      "name": "海浪池",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "WATERPARK_TERRACE_EAST",
+      "oldField": "WATERPARK_TERRACE_PLANT_W",
+      "node": "WATERPARK_TERRACE_EAST",
+      "approach": "螺旋与彩虹滑梯东广场",
+      "marker": [
+        1227.11,
+        593.48
+      ],
+      "toward": [
+        1318,
+        534
+      ],
+      "gap": 59,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实海浪池对外入口和季节性开放范围，不沿水面方向指引。"
+    },
+    {
+      "id": "W10",
+      "name": "商业区",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": true,
+      "oldMesh": "COMMERCIAL_CORRIDOR",
+      "oldField": "WATERPARK_SOUTH_GATE",
+      "node": "COMMERCIAL_CORRIDOR",
+      "approach": "文体商业连廊西步道（遮阳）",
+      "marker": [
+        918.62,
+        673.54
+      ],
+      "toward": [
+        874,
+        678
+      ],
+      "gap": 24,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "沿用三维中可回放的公共路口，核对旧随行入口与现场门牌。"
+    },
+    {
+      "id": "C04",
+      "name": "农家土灶",
+      "group": "小森林营地",
+      "kind": "体验",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "CAMP_STOVE_HUB",
+      "oldField": "CAMP_STOVE_HUB",
+      "node": "CAMP_STOVE_HUB",
+      "approach": "农家土灶与南滨水平台口",
+      "marker": [
+        474.46,
+        1589.35
+      ],
+      "toward": [
+        512,
+        1576
+      ],
+      "gap": 22,
+      "near": true,
+      "photo": "马场南片区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "F01",
+      "name": "稻田餐厅",
+      "group": "农家乐园",
+      "kind": "餐饮",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PADDY_REST_ENTRY",
+      "oldField": "PADDY_REST_ENTRY",
+      "node": "PADDY_REST_ENTRY",
+      "approach": "稻田餐厅门前廊下",
+      "marker": [
+        676.83,
+        429.5
+      ],
+      "toward": [
+        682,
+        438
+      ],
+      "gap": 5,
+      "near": false,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "P05",
+      "name": "小浣熊餐厅",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "餐饮",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_EAST",
+      "oldField": "PET_SWAN_EAST",
+      "node": "PET_SWAN_EAST",
+      "approach": "小浣熊餐厅与海狮剧场口",
+      "marker": [
+        773.57,
+        1027.02
+      ],
+      "toward": [
+        765,
+        1025
+      ],
+      "gap": 5,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "S03",
+      "name": "老味道粉条坊",
+      "group": "作坊区",
+      "kind": "手作",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_NOODLE",
+      "oldField": "WORKSHOP_NOODLE",
+      "node": "WORKSHOP_NOODLE",
+      "approach": "老味道粉条坊石板巷",
+      "marker": [
+        988.55,
+        932.12
+      ],
+      "toward": [
+        988,
+        924
+      ],
+      "gap": 4,
+      "near": false,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "与书画社共用路口，核实两块招牌的左右关系和分岔。"
+    },
+    {
+      "id": "S04",
+      "name": "暨阳书画社",
+      "group": "作坊区",
+      "kind": "文化",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_NOODLE",
+      "oldField": "WORKSHOP_NOODLE",
+      "node": "WORKSHOP_NOODLE",
+      "approach": "老味道粉条坊石板巷",
+      "marker": [
+        951.56,
+        962.13
+      ],
+      "toward": [
+        988,
+        924
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "与粉条坊共用路口，核实从分岔口到书画社的末段。"
+    },
+    {
+      "id": "S06",
+      "name": "永瓷工坊",
+      "group": "作坊区",
+      "kind": "手作",
+      "merchant": true,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_CERAMIC",
+      "oldField": "WORKSHOP_CERAMIC",
+      "node": "WORKSHOP_CERAMIC",
+      "approach": "永瓷工坊与古石桥头",
+      "marker": [
+        1013.74,
+        1035.73
+      ],
+      "toward": [
+        1006,
+        1018
+      ],
+      "gap": 10,
+      "near": true,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A02",
+      "name": "鬼城",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_WEST_PATH",
+      "oldField": "AMUSE_WEST_PATH",
+      "node": "AMUSE_WEST_PATH",
+      "approach": "海盗船与碰碰车林荫道",
+      "marker": [
+        341.21,
+        431.11
+      ],
+      "toward": [
+        374,
+        435
+      ],
+      "gap": 18,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A03",
+      "name": "碰碰车",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_WEST_PATH",
+      "oldField": "AMUSE_WEST_PATH",
+      "node": "AMUSE_WEST_PATH",
+      "approach": "海盗船与碰碰车林荫道",
+      "marker": [
+        344.29,
+        354.29
+      ],
+      "toward": [
+        374,
+        435
+      ],
+      "gap": 46,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A04",
+      "name": "摩天轮",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "FERRIS_PLAZA",
+      "oldField": "FERRIS_PLAZA",
+      "node": "FERRIS_PLAZA",
+      "approach": "摩天轮仰视广场",
+      "marker": [
+        443.13,
+        499.22
+      ],
+      "toward": [
+        446,
+        514
+      ],
+      "gap": 8,
+      "near": false,
+      "photo": "摩天轮航拍",
+      "voice": true,
+      "shot": "树梢上的摩天轮",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "A05",
+      "name": "激战鲨鱼岛",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_WEST_PATH",
+      "oldField": "AMUSE_WEST_PATH",
+      "node": "AMUSE_WEST_PATH",
+      "approach": "海盗船与碰碰车林荫道",
+      "marker": [
+        418.09,
+        431.76
+      ],
+      "toward": [
+        374,
+        435
+      ],
+      "gap": 24,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A07",
+      "name": "霹雳转盘",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        408.24,
+        307.79
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 37,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A08",
+      "name": "丛林飞鼠",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        357.21,
+        252.28
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 61,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A09",
+      "name": "花果山漂流",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        467.5,
+        222.91
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 29,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A10",
+      "name": "欢乐跑马",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        491.89,
+        228.07
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 29,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A11",
+      "name": "梦幻蘑菇",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        520.17,
+        236.45
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 35,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A12",
+      "name": "太空漫步",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        562.33,
+        273.58
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 51,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A13",
+      "name": "自控飞机",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_12_AMUSE_NORTH_A",
+      "oldField": "BR_12_AMUSE_NORTH_A",
+      "node": "BR_12_AMUSE_NORTH_A",
+      "approach": "旋转木马北连桥端A",
+      "marker": [
+        617.87,
+        304.89
+      ],
+      "toward": [
+        591,
+        394.6
+      ],
+      "gap": 51,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A15",
+      "name": "旋转木马",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "CAROUSEL_PLAZA",
+      "oldField": "CAROUSEL_PLAZA",
+      "node": "CAROUSEL_PLAZA",
+      "approach": "双层旋转木马与临水长廊北口",
+      "marker": [
+        562.97,
+        434.66
+      ],
+      "toward": [
+        566,
+        442
+      ],
+      "gap": 4,
+      "near": false,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "A17",
+      "name": "欢乐战城",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        503.19,
+        312.33
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 27,
+      "near": true,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "A18",
+      "name": "迷你穿梭",
+      "group": "游乐区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "AMUSE_NORTH_LOOP",
+      "oldField": "AMUSE_NORTH_LOOP",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        473.98,
+        294.25
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 10,
+      "near": false,
+      "photo": "游乐区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "C02",
+      "name": "农耕长廊",
+      "group": "小森林营地",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "CAMP_CORRIDOR",
+      "oldField": "CAMP_CORRIDOR",
+      "node": "CAMP_CORRIDOR",
+      "approach": "农耕文化长廊前广场（遮阳避雨）",
+      "marker": [
+        819.77,
+        1432.62
+      ],
+      "toward": [
+        792,
+        1478
+      ],
+      "gap": 29,
+      "near": true,
+      "photo": "马场南片区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "C03",
+      "name": "无动力设施",
+      "group": "小森林营地",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "CAMP_MID_S",
+      "oldField": "CAMP_MID_S",
+      "node": "CAMP_MID_S",
+      "approach": "小森林营地南林荫道",
+      "marker": [
+        669.08,
+        1561.43
+      ],
+      "toward": [
+        625,
+        1575
+      ],
+      "gap": 25,
+      "near": true,
+      "photo": "马场南片区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "C05",
+      "name": "滨水平台",
+      "group": "小森林营地",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "CAMP_STOVE_HUB",
+      "oldField": "CAMP_STOVE_HUB",
+      "node": "CAMP_STOVE_HUB",
+      "approach": "农家土灶与南滨水平台口",
+      "marker": [
+        485.77,
+        1544.15
+      ],
+      "toward": [
+        512,
+        1576
+      ],
+      "gap": 22,
+      "near": true,
+      "photo": "马场南片区航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "F02",
+      "name": "枇杷小院",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "FARM_COURTYARD",
+      "oldField": "FARM_COURTYARD",
+      "node": "FARM_COURTYARD",
+      "approach": "枇杷小院路口",
+      "marker": [
+        632.41,
+        468.89
+      ],
+      "toward": [
+        642,
+        474
+      ],
+      "gap": 6,
+      "near": false,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "F03",
+      "name": "牛岛",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "COW_CENTER",
+      "oldField": "COW_CENTER",
+      "node": "COW_CENTER",
+      "approach": "牛岛七彩风车与木槿花下草坪",
+      "marker": [
+        577.5,
+        613.82
+      ],
+      "toward": [
+        582,
+        614
+      ],
+      "gap": 2,
+      "near": false,
+      "photo": "牛岛水岸航拍",
+      "voice": true,
+      "shot": "白拱桥的弧线",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "F05",
+      "name": "无动力设施",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "FARM_SOUTH_SHADE",
+      "oldField": "FARM_SOUTH_SHADE",
+      "node": "FARM_SOUTH_SHADE",
+      "approach": "农家乐园南林荫步道",
+      "marker": [
+        792.64,
+        656.59
+      ],
+      "toward": [
+        778,
+        686
+      ],
+      "gap": 18,
+      "near": true,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "F07",
+      "name": "农耕谚语林",
+      "group": "农家乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "N_MAGNOLIA",
+      "oldField": "N_MAGNOLIA",
+      "node": "N_MAGNOLIA",
+      "approach": "紫玉兰大道林荫段",
+      "marker": [
+        732.88,
+        409.32
+      ],
+      "toward": [
+        736,
+        446
+      ],
+      "gap": 20,
+      "near": true,
+      "photo": "牛岛及周边航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G01",
+      "name": "亲水平台",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_NORTH_DECK",
+      "oldField": "PET_NORTH_DECK",
+      "node": "PET_NORTH_DECK",
+      "approach": "肥米粒北岸亲水平台",
+      "marker": [
+        520.98,
+        794.27
+      ],
+      "toward": [
+        518,
+        810
+      ],
+      "gap": 9,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "G03",
+      "name": "孔雀园",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WISTERIA",
+      "oldField": "PET_WISTERIA",
+      "node": "PET_WISTERIA",
+      "approach": "紫藤长廊（全林荫花架）",
+      "marker": [
+        434.41,
+        924.36
+      ],
+      "toward": [
+        448,
+        1008
+      ],
+      "gap": 46,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G04",
+      "name": "爱情墙",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WISTERIA",
+      "oldField": "PET_WISTERIA",
+      "node": "PET_WISTERIA",
+      "approach": "紫藤长廊（全林荫花架）",
+      "marker": [
+        372.05,
+        955.85
+      ],
+      "toward": [
+        448,
+        1008
+      ],
+      "gap": 50,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G05",
+      "name": "松鼠乐园",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_11_AVIARY_BRIDGE_A",
+      "oldField": "BR_11_AVIARY_BRIDGE_A",
+      "node": "BR_11_AVIARY_BRIDGE_A",
+      "approach": "百鸟园平直步桥端A",
+      "marker": [
+        423.9,
+        1096.74
+      ],
+      "toward": [
+        466,
+        1100
+      ],
+      "gap": 23,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G06",
+      "name": "紫藤长廊",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WISTERIA",
+      "oldField": "PET_WISTERIA",
+      "node": "PET_WISTERIA",
+      "approach": "紫藤长廊（全林荫花架）",
+      "marker": [
+        446.03,
+        1015.55
+      ],
+      "toward": [
+        448,
+        1008
+      ],
+      "gap": 4,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "G08",
+      "name": "鸽子广场",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_PLAZA_CENTER",
+      "oldField": "PET_PLAZA_CENTER",
+      "node": "PET_PLAZA_CENTER",
+      "approach": "百花球与水豚互动广场",
+      "marker": [
+        517.74,
+        995.88
+      ],
+      "toward": [
+        548,
+        965
+      ],
+      "gap": 23,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G09",
+      "name": "百花球",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_PLAZA_CENTER",
+      "oldField": "PET_PLAZA_CENTER",
+      "node": "PET_PLAZA_CENTER",
+      "approach": "百花球与水豚互动广场",
+      "marker": [
+        541.81,
+        952.46
+      ],
+      "toward": [
+        548,
+        965
+      ],
+      "gap": 8,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "G10",
+      "name": "无动力设施",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_PLAZA_CENTER",
+      "oldField": "PET_PLAZA_CENTER",
+      "node": "PET_PLAZA_CENTER",
+      "approach": "百花球与水豚互动广场",
+      "marker": [
+        557.16,
+        979.73
+      ],
+      "toward": [
+        548,
+        965
+      ],
+      "gap": 9,
+      "near": false,
+      "photo": "游乐设施实景参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "G11",
+      "name": "水豚",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_PLAZA_CENTER",
+      "oldField": "PET_PLAZA_CENTER",
+      "node": "PET_PLAZA_CENTER",
+      "approach": "百花球与水豚互动广场",
+      "marker": [
+        590.09,
+        969.71
+      ],
+      "toward": [
+        548,
+        965
+      ],
+      "gap": 23,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G12",
+      "name": "滨水栈道",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WHITE_DEER",
+      "oldField": "PET_WHITE_DEER",
+      "node": "PET_WHITE_DEER",
+      "approach": "白鹿园栏外观赏步道",
+      "marker": [
+        626.61,
+        964.71
+      ],
+      "toward": [
+        614,
+        916
+      ],
+      "gap": 27,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G13",
+      "name": "白鹿园",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_10_SWAN_LAKE_A",
+      "oldField": "BR_10_SWAN_LAKE_A",
+      "node": "BR_10_SWAN_LAKE_A",
+      "approach": "天鹅湖中栈桥端A",
+      "marker": [
+        641.79,
+        894.02
+      ],
+      "toward": [
+        630,
+        905
+      ],
+      "gap": 9,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "G14",
+      "name": "六角亭",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_G14_SHORE",
+      "oldField": "PET_G14_SHORE",
+      "node": "PET_G14_SHORE",
+      "approach": "临湖六角亭栈道口",
+      "marker": [
+        748.22,
+        803.48
+      ],
+      "toward": [
+        682,
+        854
+      ],
+      "gap": 45,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G15",
+      "name": "羊驼",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WISTERIA",
+      "oldField": "PET_WISTERIA",
+      "node": "PET_WISTERIA",
+      "approach": "紫藤长廊（全林荫花架）",
+      "marker": [
+        435.7,
+        983.44
+      ],
+      "toward": [
+        448,
+        1008
+      ],
+      "gap": 15,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "G16",
+      "name": "驼羊",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_11_AVIARY_BRIDGE_A",
+      "oldField": "BR_11_AVIARY_BRIDGE_A",
+      "node": "BR_11_AVIARY_BRIDGE_A",
+      "approach": "百鸟园平直步桥端A",
+      "marker": [
+        488.03,
+        1080.92
+      ],
+      "toward": [
+        466,
+        1100
+      ],
+      "gap": 16,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "GATE_NORTH",
+      "name": "北门",
+      "group": "入园服务",
+      "kind": "出入口",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        786,
+        332
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 0,
+      "near": false,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "GATE_WEST",
+      "name": "西门",
+      "group": "入园服务",
+      "kind": "出入口",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_WEST",
+      "approach": "西门入口检票广场",
+      "marker": [
+        328,
+        728
+      ],
+      "toward": [
+        328,
+        728
+      ],
+      "gap": 0,
+      "near": false,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "N_BOX",
+      "name": "北门售票处",
+      "group": "入园服务",
+      "kind": "游客服务",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        751,
+        303
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 25,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "N_INFO",
+      "name": "游客中心",
+      "group": "入园服务",
+      "kind": "游客服务",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        751,
+        314
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 21,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "N_MED",
+      "name": "医务室",
+      "group": "入园服务",
+      "kind": "游客服务",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        752,
+        327
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 19,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "N_VOL",
+      "name": "志愿者服务V站",
+      "group": "入园服务",
+      "kind": "游客服务",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        739,
+        303
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 30,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P04",
+      "name": "儿童垂钓区",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_SOUTH",
+      "oldField": "PET_SWAN_SOUTH",
+      "node": "PET_SWAN_SOUTH",
+      "approach": "萌宠东环南转角步道",
+      "marker": [
+        793.93,
+        1062.38
+      ],
+      "toward": [
+        768,
+        1084
+      ],
+      "gap": 18,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P06",
+      "name": "栈桥",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_P06_SHORE",
+      "oldField": "PET_P06_SHORE",
+      "node": "PET_P06_SHORE",
+      "approach": "萌宠北岸亲水栈桥头",
+      "marker": [
+        783.1,
+        860.12
+      ],
+      "toward": [
+        786,
+        885
+      ],
+      "gap": 14,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P07",
+      "name": "荷塘",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_P06_SHORE",
+      "oldField": "PET_P06_SHORE",
+      "node": "PET_P06_SHORE",
+      "approach": "萌宠北岸亲水栈桥头",
+      "marker": [
+        740.31,
+        881.1
+      ],
+      "toward": [
+        786,
+        885
+      ],
+      "gap": 25,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P08",
+      "name": "天鹅湖",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_NE",
+      "oldField": "PET_SWAN_NE",
+      "node": "PET_SWAN_NE",
+      "approach": "天鹅湖东林荫步道",
+      "marker": [
+        744.51,
+        939.86
+      ],
+      "toward": [
+        806,
+        945
+      ],
+      "gap": 33,
+      "near": true,
+      "photo": "湖区航拍参考",
+      "voice": true,
+      "shot": "天鹅湖的两岸",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P09",
+      "name": "萌兔",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_EAST",
+      "oldField": "PET_SWAN_EAST",
+      "node": "PET_SWAN_EAST",
+      "approach": "小浣熊餐厅与海狮剧场口",
+      "marker": [
+        741.44,
+        1053.16
+      ],
+      "toward": [
+        765,
+        1025
+      ],
+      "gap": 20,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P10",
+      "name": "狐獴",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_SOUTH",
+      "oldField": "PET_SWAN_SOUTH",
+      "node": "PET_SWAN_SOUTH",
+      "approach": "萌宠东环南转角步道",
+      "marker": [
+        708.65,
+        1064.46
+      ],
+      "toward": [
+        768,
+        1084
+      ],
+      "gap": 34,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P11",
+      "name": "豪猪",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SWAN_SOUTH",
+      "oldField": "PET_SWAN_SOUTH",
+      "node": "PET_SWAN_SOUTH",
+      "approach": "萌宠东环南转角步道",
+      "marker": [
+        674.74,
+        1090.29
+      ],
+      "toward": [
+        768,
+        1084
+      ],
+      "gap": 50,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P12",
+      "name": "松鼠猴",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_MONKEY_SOUTH",
+      "oldField": "PET_MONKEY_SOUTH",
+      "node": "PET_MONKEY_SOUTH",
+      "approach": "嘟嘟小火车与猴岛南步道",
+      "marker": [
+        655.03,
+        1115.47
+      ],
+      "toward": [
+        658,
+        1200
+      ],
+      "gap": 46,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P13",
+      "name": "土拨鼠",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_MONKEY_SOUTH",
+      "oldField": "PET_MONKEY_SOUTH",
+      "node": "PET_MONKEY_SOUTH",
+      "approach": "嘟嘟小火车与猴岛南步道",
+      "marker": [
+        629.83,
+        1134.84
+      ],
+      "toward": [
+        658,
+        1200
+      ],
+      "gap": 38,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P14",
+      "name": "小猪跳水",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_11_AVIARY_BRIDGE_B",
+      "oldField": "BR_11_AVIARY_BRIDGE_B",
+      "node": "BR_11_AVIARY_BRIDGE_B",
+      "approach": "百鸟园平直步桥端B",
+      "marker": [
+        582.66,
+        1163.24
+      ],
+      "toward": [
+        542,
+        1183
+      ],
+      "gap": 24,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P15",
+      "name": "百鸟园",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_AVIARY_HUB",
+      "oldField": "PET_AVIARY_HUB",
+      "node": "PET_AVIARY_HUB",
+      "approach": "百鸟园穹顶广场",
+      "marker": [
+        493.51,
+        1232.64
+      ],
+      "toward": [
+        522,
+        1218
+      ],
+      "gap": 17,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P21",
+      "name": "小鸡历险记",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_SOUTH_SHOW",
+      "oldField": "PET_SOUTH_SHOW",
+      "node": "PET_SOUTH_SHOW",
+      "approach": "动物表演场南环道",
+      "marker": [
+        649.22,
+        1374.05
+      ],
+      "toward": [
+        585,
+        1395
+      ],
+      "gap": 36,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P22",
+      "name": "马厩",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_RANCH_CENTER",
+      "oldField": "PET_RANCH_CENTER",
+      "node": "PET_RANCH_CENTER",
+      "approach": "生态马场环形跑道口",
+      "marker": [
+        661.49,
+        1340.95
+      ],
+      "toward": [
+        622,
+        1308
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P23",
+      "name": "梅花鹿",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WATCHTOWER",
+      "oldField": "PET_WATCHTOWER",
+      "node": "PET_WATCHTOWER",
+      "approach": "马场木瞭望塔步道",
+      "marker": [
+        754.53,
+        1303.19
+      ],
+      "toward": [
+        728,
+        1262
+      ],
+      "gap": 26,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P24",
+      "name": "欧洲盘羊",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_DEER_EAST",
+      "oldField": "PET_DEER_EAST",
+      "node": "PET_DEER_EAST",
+      "approach": "梅花鹿与麋鹿东环道",
+      "marker": [
+        795.55,
+        1242.34
+      ],
+      "toward": [
+        796,
+        1222
+      ],
+      "gap": 11,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "P25",
+      "name": "麋鹿",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_DEER_EAST",
+      "oldField": "PET_DEER_EAST",
+      "node": "PET_DEER_EAST",
+      "approach": "梅花鹿与麋鹿东环道",
+      "marker": [
+        834.78,
+        1203.92
+      ],
+      "toward": [
+        796,
+        1222
+      ],
+      "gap": 23,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P27",
+      "name": "鸵鸟 鸸鹋",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_MONKEY_SOUTH",
+      "oldField": "PET_MONKEY_SOUTH",
+      "node": "PET_MONKEY_SOUTH",
+      "approach": "嘟嘟小火车与猴岛南步道",
+      "marker": [
+        719.78,
+        1196.18
+      ],
+      "toward": [
+        658,
+        1200
+      ],
+      "gap": 33,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P28",
+      "name": "观光塔",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_WATCHTOWER",
+      "oldField": "PET_WATCHTOWER",
+      "node": "PET_WATCHTOWER",
+      "approach": "马场木瞭望塔步道",
+      "marker": [
+        733.2,
+        1246.05
+      ],
+      "toward": [
+        728,
+        1262
+      ],
+      "gap": 9,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "P29",
+      "name": "马场",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_RANCH_CENTER",
+      "oldField": "PET_RANCH_CENTER",
+      "node": "PET_RANCH_CENTER",
+      "approach": "生态马场环形跑道口",
+      "marker": [
+        624.98,
+        1288.02
+      ],
+      "toward": [
+        622,
+        1308
+      ],
+      "gap": 11,
+      "near": false,
+      "photo": "马场实景参考",
+      "voice": true,
+      "shot": "牧场的白围栏",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "P32",
+      "name": "猕猴",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_AVIARY_EAST",
+      "oldField": "PET_AVIARY_EAST",
+      "node": "PET_AVIARY_EAST",
+      "approach": "百鸟园东广场步道",
+      "marker": [
+        547.14,
+        1247.98
+      ],
+      "toward": [
+        556,
+        1246
+      ],
+      "gap": 5,
+      "near": false,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "P33",
+      "name": "侏儒羊",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "BR_10_SWAN_LAKE_B",
+      "oldField": "BR_10_SWAN_LAKE_B",
+      "node": "BR_10_SWAN_LAKE_B",
+      "approach": "天鹅湖中栈桥端B",
+      "marker": [
+        697.66,
+        1007.97
+      ],
+      "toward": [
+        684,
+        966
+      ],
+      "gap": 24,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "P34",
+      "name": "陌上小院",
+      "group": "肥米粒/萌宠乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "PET_COURTYARD_WEST",
+      "oldField": "PET_COURTYARD_WEST",
+      "node": "PET_COURTYARD_WEST",
+      "approach": "陌上小院西侧游步道",
+      "marker": [
+        885.99,
+        1131.13
+      ],
+      "toward": [
+        850,
+        1134
+      ],
+      "gap": 19,
+      "near": true,
+      "photo": "萌宠乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "S05",
+      "name": "沙洲春晓",
+      "group": "作坊区",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WORKSHOP_PASTRY",
+      "oldField": "WORKSHOP_PASTRY",
+      "node": "WORKSHOP_PASTRY",
+      "approach": "沙洲春晓糕点坊街口",
+      "marker": [
+        1069.78,
+        965.36
+      ],
+      "toward": [
+        1052,
+        956
+      ],
+      "gap": 11,
+      "near": false,
+      "photo": "作坊街航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    },
+    {
+      "id": "SUNSHINE_LAWN_N",
+      "name": "阳光草坪北步道",
+      "group": "阳光草坪",
+      "kind": "步道",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "SUNSHINE_LAWN_N",
+      "approach": "阳光草坪北步道",
+      "marker": [
+        884,
+        756
+      ],
+      "toward": [
+        884,
+        756
+      ],
+      "gap": 0,
+      "near": false,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "草坪北侧步道仅供参考，集合位置由领队与园方核定。"
+    },
+    {
+      "id": "W_BOX",
+      "name": "西门售票处",
+      "group": "入园服务",
+      "kind": "游客服务",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_WEST",
+      "approach": "西门入口检票广场",
+      "marker": [
+        327,
+        746
+      ],
+      "toward": [
+        328,
+        728
+      ],
+      "gap": 10,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W_STORE",
+      "name": "西门商店",
+      "group": "入园服务",
+      "kind": "零售",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_WEST",
+      "approach": "西门入口检票广场",
+      "marker": [
+        342,
+        787
+      ],
+      "toward": [
+        328,
+        728
+      ],
+      "gap": 33,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W04",
+      "name": "永联文体馆",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "SPORTS_HALL_ENTRY",
+      "oldField": "SPORTS_HALL_ENTRY",
+      "node": "SPORTS_HALL_ENTRY",
+      "approach": "永联文体馆前广场",
+      "marker": [
+        806.2,
+        481.63
+      ],
+      "toward": [
+        772,
+        476
+      ],
+      "gap": 19,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W05",
+      "name": "螺旋滑梯",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_EAST",
+      "oldField": "WATERPARK_TERRACE_EAST",
+      "node": "WATERPARK_TERRACE_EAST",
+      "approach": "螺旋与彩虹滑梯东广场",
+      "marker": [
+        1296.71,
+        510.85
+      ],
+      "toward": [
+        1318,
+        534
+      ],
+      "gap": 17,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W08",
+      "name": "儿童水寨",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_NW",
+      "oldField": "WATERPARK_TERRACE_NW",
+      "node": "WATERPARK_TERRACE_NW",
+      "approach": "漂流河北岸平台",
+      "marker": [
+        949.63,
+        516.66
+      ],
+      "toward": [
+        950,
+        444
+      ],
+      "gap": 39,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W09",
+      "name": "大喇叭",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_NE",
+      "oldField": "WATERPARK_TERRACE_NE",
+      "node": "WATERPARK_TERRACE_NE",
+      "approach": "大喇叭与黄金沙滩北道",
+      "marker": [
+        1144.08,
+        485.67
+      ],
+      "toward": [
+        1192,
+        468
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W11",
+      "name": "滑梯",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_EAST",
+      "oldField": "WATERPARK_TERRACE_EAST",
+      "node": "WATERPARK_TERRACE_EAST",
+      "approach": "螺旋与彩虹滑梯东广场",
+      "marker": [
+        1363.24,
+        522.14
+      ],
+      "toward": [
+        1318,
+        534
+      ],
+      "gap": 25,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W12",
+      "name": "模拟冲浪",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_S",
+      "oldField": "WATERPARK_TERRACE_S",
+      "node": "WATERPARK_TERRACE_S",
+      "approach": "模拟冲浪南平台",
+      "marker": [
+        1055.57,
+        739.4
+      ],
+      "toward": [
+        1020,
+        702
+      ],
+      "gap": 28,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W13",
+      "name": "漂流河",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_NW",
+      "oldField": "WATERPARK_TERRACE_NW",
+      "node": "WATERPARK_TERRACE_NW",
+      "approach": "漂流河北岸平台",
+      "marker": [
+        928.62,
+        454.03
+      ],
+      "toward": [
+        950,
+        444
+      ],
+      "gap": 13,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "W14",
+      "name": "总台",
+      "group": "水上乐园",
+      "kind": "景点",
+      "merchant": false,
+      "workshop": false,
+      "added": false,
+      "diff": false,
+      "oldMesh": "WATERPARK_TERRACE_N",
+      "oldField": "WATERPARK_TERRACE_N",
+      "node": "WATERPARK_TERRACE_N",
+      "approach": "水上乐园北检票平台",
+      "marker": [
+        981.1,
+        418.51
+      ],
+      "toward": [
+        950,
+        394
+      ],
+      "gap": 21,
+      "near": true,
+      "photo": "水上乐园航拍 · 区域参考",
+      "voice": true,
+      "shot": "",
+      "policy": "只引至可达路口。记录最后一段的走法、岔路与坡坎。"
+    },
+    {
+      "id": "WC01",
+      "name": "北门服务区卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "GATE_NORTH",
+      "approach": "北门游客中心广场",
+      "marker": [
+        717,
+        295
+      ],
+      "toward": [
+        786,
+        332
+      ],
+      "gap": 42,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC02",
+      "name": "自控飞机旁卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "BR_12_AMUSE_NORTH_A",
+      "approach": "旋转木马北连桥端A",
+      "marker": [
+        646,
+        301
+      ],
+      "toward": [
+        591,
+        394.6
+      ],
+      "gap": 59,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC03",
+      "name": "作坊街酒坊旁卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WORKSHOP_WINE_DOOR",
+      "approach": "永联花露酒坊门前檐廊",
+      "marker": [
+        1124,
+        871
+      ],
+      "toward": [
+        1078,
+        862
+      ],
+      "gap": 25,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC04",
+      "name": "马场南侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "PET_SOUTH_SHOW",
+      "approach": "动物表演场南环道",
+      "marker": [
+        573,
+        1403
+      ],
+      "toward": [
+        585,
+        1395
+      ],
+      "gap": 8,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC05",
+      "name": "营地东侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "CAMP_EAST_BEND",
+      "approach": "野炊营地南岸林荫弯道",
+      "marker": [
+        1002,
+        1396
+      ],
+      "toward": [
+        888,
+        1456
+      ],
+      "gap": 70,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC06",
+      "name": "营地西侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "CAMP_STOVE_HUB",
+      "approach": "农家土灶与南滨水平台口",
+      "marker": [
+        396,
+        1575
+      ],
+      "toward": [
+        512,
+        1576
+      ],
+      "gap": 63,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC07",
+      "name": "更衣楼旁卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WATERPARK_TERRACE_MID",
+      "approach": "海浪池主平台",
+      "marker": [
+        1064,
+        442
+      ],
+      "toward": [
+        1076,
+        520
+      ],
+      "gap": 43,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC08",
+      "name": "戏楼北侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WATERPARK_SOUTH_GATE",
+      "approach": "水上乐园南出口步道",
+      "marker": [
+        990,
+        730
+      ],
+      "toward": [
+        986,
+        732
+      ],
+      "gap": 2,
+      "near": false,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC09",
+      "name": "水上乐园东北侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WATERPARK_TERRACE_NE",
+      "approach": "大喇叭与黄金沙滩北道",
+      "marker": [
+        1242,
+        474
+      ],
+      "toward": [
+        1192,
+        468
+      ],
+      "gap": 27,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC10",
+      "name": "游乐区西北侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "AMUSE_NORTH_LOOP",
+      "approach": "游乐区北林荫环道",
+      "marker": [
+        345,
+        304
+      ],
+      "toward": [
+        468,
+        276
+      ],
+      "gap": 68,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC11",
+      "name": "西门北侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WEST_TAKEOFF_PLAZA",
+      "approach": "西门跨水桥头（航拍起飞点）",
+      "marker": [
+        338,
+        628
+      ],
+      "toward": [
+        342,
+        718
+      ],
+      "gap": 49,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WC12",
+      "name": "萌宠区北侧卫生间",
+      "group": "公共设施",
+      "kind": "卫生间",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "PET_G14_SHORE",
+      "approach": "临湖六角亭栈道口",
+      "marker": [
+        671,
+        812
+      ],
+      "toward": [
+        682,
+        854
+      ],
+      "gap": 23,
+      "near": true,
+      "photo": "",
+      "voice": false,
+      "shot": "",
+      "policy": "根据图标定位。核对入口、台阶、家庭厕位和无障碍标识。"
+    },
+    {
+      "id": "WEST_PIER_HUB",
+      "name": "西门码头路口",
+      "group": "入园服务",
+      "kind": "码头",
+      "merchant": false,
+      "workshop": false,
+      "added": true,
+      "diff": false,
+      "oldMesh": "",
+      "oldField": "",
+      "node": "WEST_PIER_HUB",
+      "approach": "西门游船码头路口",
+      "marker": [
+        422,
+        674
+      ],
+      "toward": [
+        422,
+        674
+      ],
+      "gap": 0,
+      "near": false,
+      "photo": "西门码头区域航拍",
+      "voice": true,
+      "shot": "码头看远岸",
+      "policy": "核实门牌朝向、入口与公开名称，补正面照片。"
+    }
+  ],
+  "courses": [
+    {
+      "name": "大地密码 · 勇士生存营",
+      "count": 5,
+      "review": [
+        {
+          "location": "肥米粒萌宠乐园（南区）",
+          "options": [
+            "P26",
+            "P15",
+            "P29"
+          ]
+        },
+        {
+          "location": "小森林营地",
+          "options": [
+            "C01",
+            "C02",
+            "C04"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "稻田里的小小农场主",
+      "count": 7,
+      "review": [
+        {
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ]
+        },
+        {
+          "location": "滨水沙滩 / 亲水平台",
+          "options": [
+            "G01",
+            "C05"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "工会团建全天动线（20人）",
+      "count": 8,
+      "review": [
+        {
+          "location": "南门菜地",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "幼儿园农耕园趣味研学",
+      "count": 6,
+      "review": [
+        {
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "长者慢游康养研学线（40人）",
+      "count": 7,
+      "review": [
+        {
+          "location": "永瓷工坊 & 暨阳书画社",
+          "options": [
+            "S06",
+            "S04"
+          ]
+        },
+        {
+          "location": "肥米粒萌宠乐园（南区）",
+          "options": [
+            "P26",
+            "P15",
+            "P29"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "冠军之路 · 体育竞技 + 萌宠智库",
+      "count": 4,
+      "review": [
+        {
+          "location": "新农耕长廊 / 商业连廊",
+          "options": []
+        },
+        {
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "秋收稻田研学 · A/B 双线防拥堵标准线",
+      "count": 5,
+      "review": [
+        {
+          "location": "新农耕长廊",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "农耕园红线全景 · 17 分区踩点动线",
+      "count": 9,
+      "review": [
+        {
+          "location": "作坊街（豆腐坊 / 永联美术馆）",
+          "options": [
+            "S01",
+            "S08"
+          ]
+        },
+        {
+          "location": "小猪跳水 & 肥米粒萌宠乐园",
+          "options": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "location": "小森林营地 & 农家土灶",
+          "options": [
+            "C04",
+            "C02"
+          ]
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "file": "mesh1.jpg",
+      "sha256": "e74a94d395a37ccac4eb8c9a4659c575a7d539bb482d6e6407827d4f4f1068fb"
+    },
+    {
+      "file": "craftS010.jpg",
+      "sha256": "8dc1729e4ec88963b916e442f47b0c9dee471beae1b78de66174af023ec7b416"
+    },
+    {
+      "file": "walk2.jpg",
+      "sha256": "48c553370e00652a1331bff882b0ed693a6f71ad1bd6b647a969d8c7d6e4f545"
+    },
+    {
+      "file": "shop2.jpg",
+      "sha256": "057ef49aa815dffbd48a9b9aaaaff1e4abe07f9e4a18eede1cef72db66b38b9f"
+    },
+    {
+      "file": "craftS020.jpg",
+      "sha256": "24020058d364d8bf186227ff680d503984e32f4a4376449e61c27f793a997825"
+    },
+    {
+      "file": "craftS022.jpg",
+      "sha256": "5d69f7b6e5dba3568816e86cc1cfd6817c849d41fb5eb32e5c6aa2c208d1058e"
+    },
+    {
+      "file": "craftS091.jpg",
+      "sha256": "a1036d041b3589367a5e72fbce22714d1074fb334e149c1b499c7c752c205cb7"
+    },
+    {
+      "file": "craftS092.jpg",
+      "sha256": "8c991446c5d70b1b3f3f902e0a48eeeb493c7b4e7f2dff3a310d04bfa6337b20"
+    },
+    {
+      "file": "intro3d.jpg",
+      "sha256": "c928acba5c347f07bb9778a4e2355e1f446ca0fa73e17a1e82d8d4598d0c5079"
+    },
+    {
+      "file": "scan.jpg",
+      "sha256": "ab2aeb2239e94290e1308332e9456d2f5cb03525658684746cbca47d446abdda"
+    },
+    {
+      "file": "galleryReal.jpg",
+      "sha256": "11cbd55885b21a2fd359194adc4061e479d355abd65e07764b5cbc5cc9a8b7ec"
+    },
+    {
+      "file": "mapC.jpg",
+      "sha256": "09e35d3e9a389816377336b06c11330c0bbfb36483ebf0de61e35e3381122be1"
+    },
+    {
+      "file": "mapF.jpg",
+      "sha256": "46e9b1801da53dd98bc1e62c32a94212da161acf7c6bd9568f5a3592565e5e19"
+    },
+    {
+      "file": "qr3d.jpg",
+      "sha256": "bb4585695ebf1a07ea683ed7b86d97fe51c3f7ffcd1b4e7fd41544bbd55634ad"
+    },
+    {
+      "file": "planning.jpg",
+      "sha256": "2cd1a29affa4470c1d474a6b71650641bd252d3bfe8d2f364f095a908c17fe78"
+    },
+    {
+      "file": "propose.jpg",
+      "sha256": "0624fcbed47b37a3456a91f28cd32659bb8a7e256ed6e6df5a03a01357e16a9b"
+    },
+    {
+      "file": "answer.jpg",
+      "sha256": "a61c0fcc52738b929b8bdd4126558e444a6ac56528b9a14e86527b5554cf3c66"
+    },
+    {
+      "file": "agentwine.jpg",
+      "sha256": "a705583ec1f929d27bc02a5d2e40cbb99effe75e688b21c2729d5573e57f5c47"
+    },
+    {
+      "file": "agentJar.jpg",
+      "sha256": "8836ca0f52b4caa660c40c1735f22ee87bbfbda1bbc22d01bd16b47070e6d492"
+    },
+    {
+      "file": "nearwc.jpg",
+      "sha256": "fcefa5b5aa8b17068abd915a03183d76ca8d448e0255d8defbf5842e8919e1cf"
+    },
+    {
+      "file": "shots.jpg",
+      "sha256": "85b938465de22043e67bda2a90700aed71429f8141c1115444d615df14ab09b5"
+    },
+    {
+      "file": "roadnew.jpg",
+      "sha256": "eb0f9669592ab56b5604ad19bab00afb98e4fd565a184cdee1dd6124be3661e0"
+    },
+    {
+      "file": "studyready.jpg",
+      "sha256": "77b19a653847abedf2b716c6b56aa0edcd1013b3eed3ca364800bba49236db39"
+    },
+    {
+      "file": "phone.jpg",
+      "sha256": "90d83aa2ac8fea9a5c0a1dff141d8347c6a140ddc4a38b08e4a782b270bd0395"
+    }
+  ]
+}

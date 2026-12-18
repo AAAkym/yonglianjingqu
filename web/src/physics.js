@@ -22,12 +22,10 @@ export class Ground {
     this.extent = new T.Box3().setFromPoints(sites.map((p) => new V(...p))).expandByScalar(24)
     this.bridges = park.spans
     this.poles = []
-    const strips = [],
-      matrix = new T.Matrix4(),
-      a = new V(),
-      b = new V(),
-      c = new V()
-    let total = 0
+    // Count the collision faces first and reuse each indexed vertex once.
+    // The filter, transforms and face order are identical to the render meshes.
+    const parts = [], matrix = new T.Matrix4(), v = new V()
+    let count = 0, vertices = 0, largest = 0
     root.updateMatrixWorld(true)
     root.traverseVisible((o) => {
       if (
@@ -50,32 +48,51 @@ export class Ground {
         box.copy(g.boundingBox).applyMatrix4(matrix)
         if (box.min.y > 6 || box.max.y <= this.water + 0.05) continue
         const n = idx ? idx.count : pos.count
-        let data = new Float32Array(n * 3),
-          i = 0
-        for (let j = 0; j < n; j += 3) {
-          a.fromBufferAttribute(pos, idx ? idx.getX(j) : j).applyMatrix4(matrix)
-          b.fromBufferAttribute(pos, idx ? idx.getX(j + 1) : j + 1).applyMatrix4(matrix)
-          c.fromBufferAttribute(pos, idx ? idx.getX(j + 2) : j + 2).applyMatrix4(matrix)
-          if (Math.min(a.y, b.y, c.y) > 6 || Math.max(a.y, b.y, c.y) <= this.water + 0.05) continue
-          a.toArray(data, i)
-          b.toArray(data, i + 3)
-          c.toArray(data, i + 6)
-          i += 9
+        const lo = this.water + 0.05
+        let indices = idx?.array || null, size = n
+        if (box.max.y > 6 || box.min.y <= lo) {
+          const y = new Float64Array(pos.count)
+          for (let j = 0; j < pos.count; j++) y[j] = v.fromBufferAttribute(pos, j).applyMatrix4(matrix).y
+          const kept = pos.count < 65536 ? new Uint16Array(n) : new Uint32Array(n)
+          size = 0
+          for (let j = 0; j < n; j += 3) {
+            const a = idx ? idx.getX(j) : j
+            const b = idx ? idx.getX(j+1) : j+1
+            const c = idx ? idx.getX(j+2) : j+2
+            if (Math.min(y[a],y[b],y[c]) > 6 || Math.max(y[a],y[b],y[c]) <= lo) continue
+            kept[size++] = a; kept[size++] = b; kept[size++] = c
+          }
+          if (!size) continue
+          if (size < n) indices = size < n/2 ? kept.slice(0,size) : kept
         }
-        if (i) {
-          strips.push(data.subarray(0, i))
-          total += i
-        }
+        parts.push({pos,matrix:matrix.clone(),indices,size})
+        count += size
+        vertices += Math.min(pos.count,size)
+        largest = Math.max(largest,pos.count)
       }
     })
-    const g = new T.BufferGeometry(),
-      values = new Float32Array(total)
-    let i = 0
-    for (const s of strips) {
-      values.set(s, i)
-      i += s.length
+    const g = new T.BufferGeometry()
+    const values = new Float32Array(vertices*3), faces = new Uint32Array(count)
+    const remap = new Int32Array(largest)
+    let i = 0, used = 0
+    for(const part of parts){
+      const {pos,indices,size,matrix} = part
+      remap.fill(-1,0,pos.count)
+      for(let j=0;j<size;j++){
+        const old=indices?indices[j]:j
+        if(remap[old]===-1){
+          remap[old]=used
+          v.fromBufferAttribute(pos,old).applyMatrix4(matrix).toArray(values,used*3)
+          used++
+        }
+        faces[i++]=remap[old]
+      }
     }
-    g.setAttribute('position', new T.BufferAttribute(values, 3))
+    parts.length=0
+    g.setAttribute('position',new T.BufferAttribute(values.subarray(0,used*3),3))
+    g.setIndex(new T.BufferAttribute(faces,1))
+    this.storage = {triangles:count/3,vertices:used,allocated:values.byteLength+faces.byteLength,
+      previousVertexCopies:count*3*4*2}
     this.bvh = new MeshBVH(g, { targetLeafSize: 9, maxDepth: 56 })
   }
   height(x, z, expected, tolerance = stepMargin) {
@@ -310,9 +327,12 @@ export class Ground {
     const samples = []
     let meters = 0
     for (const e of route.edges) {
-      const a = new V(...(e.fromXYZ ?? this.park.nodes[e.from].three)),
-        b = new V(...this.park.nodes[e.to].three)
-      const n = Math.max(1, Math.ceil(e.length_m / (e.bridge_id ? 0.65 : 3)))
+      const points=[e.fromXYZ ?? this.park.nodes[e.from].three,...(e.via||[]),this.park.nodes[e.to].three]
+      const start=meters
+      for(let k=1;k<points.length;k++){
+      const a = new V(...points[k-1]), b = new V(...points[k])
+      const length=e.via?Math.hypot(b.x-a.x,b.z-a.z):e.length_m
+      const n = Math.max(1, Math.ceil(length / (e.bridge_id ? 0.65 : 3)))
       for (let j = 0; j <= n; j++) {
         const t = j / n,
           p = a.clone().lerp(b, t)
@@ -324,12 +344,14 @@ export class Ground {
         p.y = this.height(p.x, p.z, p.y, bridge ? 0.48 : 0.3) ?? p.y
         samples.push({
           p,
-          meters: meters + e.length_m * t,
+          meters: meters + length * t,
           shade: this.park.shade(e),
           slope: bridge?.max_slope_deg ?? e.slope_deg,
         })
       }
-      meters += e.length_m
+      meters += length
+      }
+      meters=start+e.length_m
     }
     return samples
   }

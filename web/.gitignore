@@ -1,2 +1,5 @@
 node_modules/
 .qa/
+.state/
+__pycache__/
+*.pyc

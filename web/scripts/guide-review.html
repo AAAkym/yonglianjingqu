@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>永联智导 · 作坊街与全园游览验收</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6ef;--ink:#19362d;--muted:#5c6a60;--line:#d5dbd1;--green:#154c40;--rust:#9e452b;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.32;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:6px;border:1px solid var(--line);background:#fffef9;padding:.53em .88em}
+button,a,input,select{touch-action:manipulation}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}button{cursor:pointer}button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #c17d33;outline-offset:3px}
+.content{width:min(1256px,91.5%);margin:auto}
+header{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.logo{background:var(--rust);color:#fff9ed;letter-spacing:2px;font-family:var(--serif);padding:5px 6px 5px 8px;border-radius:3px;font-size:18px}
+header strong{font-size:15px;font-weight:500}nav{margin-left:auto;display:flex;gap:23px;font-size:14px}nav a{text-decoration:none}
+section{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin:10px}
+#walk{display:grid;grid-template-columns:minmax(310px,.76fr) 1.5fr;align-items:center;gap:40px;padding:42px 0 36px}
+h1{font-size:clamp(35px,3.36vw,54px);letter-spacing:.02em;line-height:1.25;margin:12px 0 18px}
+h2{font-size:clamp(27px,2.3vw,36px)}h3{font-size:21px;margin-bottom:10px}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--rust);font-weight:700;margin-bottom:9px}
+p,li{color:#40564b}small,.muted,figcaption{display:block;color:var(--muted);font-size:13px}
+.links,.choices{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:20px 0 11px}
+.links a,.strong{display:inline-block;text-decoration:none;border-radius:6px;padding:10px 16px;border:1px solid var(--green)}
+.links a:first-child,.strong,button[aria-pressed=true]{background:var(--green);color:#fffdf5;border-color:var(--green)}
+.links a:hover,.strong:hover,button[aria-pressed=true]:hover{background:#266556;color:white}
+.image{border:0;padding:0;display:block;background:none;width:100%;cursor:zoom-in}
+.image img{display:block;width:100%;border-radius:9px}#main-shot{aspect-ratio:1.59;object-fit:contain;background:#e5e6dc}
+#gallery{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 9px}
+#gallery button{font-size:14px;padding:6px 11px}
+#label{min-height:2.1em}.fig-note{font-variant-numeric:tabular-nums}
+.band{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0 26px;gap:24px;border-bottom:1px solid var(--line)}
+.band div{border-right:1px solid var(--line);padding-right:8px}.band div:last-child{border:0}
+.band b{font:600 39px/1.25 Georgia,serif;color:var(--green)}.band span{padding-left:7px}.band small{margin-top:4px}
+.lead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.lead>p{max-width:565px}.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:21px}
+.phones figure{min-width:0}.phones img{aspect-ratio:393/852;object-fit:cover;border:1px solid var(--line)}
+.phones figcaption{margin-top:14px}.phones b{color:var(--ink);display:block;font-size:16px;margin-bottom:5px}
+.phones i{font:italic 14px Georgia;color:var(--rust);margin-right:8px}
+.dark{background:#153f35;color:white}.dark p,.dark figcaption{color:#d0ddd2}.dark .eyebrow{color:#f3bb8c}.dark .phones b,.dark .phones i{color:#fff9e7}
+.dark .phones img{border-color:#536c60}.dark section{border:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+details{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;color:var(--green);font-size:16px;font-weight:600}details p{margin-top:8px}
+ul{padding-left:1.1em}li{margin:6px 0}
+#checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;margin-top:18px}
+.case{display:flex;gap:8px;font-size:13px;align-items:center}.case span{color:var(--green);font-weight:700;white-space:nowrap}
+#courses li{font-size:14px}.flag{color:var(--rust)}#field .lead{margin-bottom:8px}
+#query{min-width:200px;flex:1}#filter{min-width:155px}#field .choices{margin:17px 0 9px}
+#summary{font-size:14px;color:var(--muted);min-height:1.8em}
+#rows{margin:18px 0;border-top:2px solid var(--green)}
+.entry{display:grid;grid-template-columns:1fr 1.1fr 1.4fr;gap:26px;padding:19px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.entry b{display:block;font-weight:600;font-size:17px}.entry a{display:inline-block;margin:8px 10px 0 0}
+.entry em{font-style:normal;color:var(--rust);display:block;font-size:13px}code{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.entry textarea{display:block;min-height:76px;margin-top:8px;resize:vertical;width:100%;padding:8px 10px}
+.entry select{font-size:14px;padding:6px 9px;width:100%}
+.entry small{margin-top:5px}.entry .steps{font-size:13px;color:var(--muted);margin-top:6px}
+#pages{display:flex;align-items:center;gap:18px;justify-content:center}
+button:disabled{opacity:.5;cursor:default}.hint{padding:16px 18px;background:#e7ecdf;border-left:3px solid #568475;font-size:14px}
+footer{padding:28px 0 55px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}footer small{margin-right:auto}
+dialog{border:0;padding:12px;background:var(--paper);color:var(--ink);max-width:96vw;max-height:97dvh;border-radius:9px}
+dialog::backdrop{background:#10261ee3}dialog img{display:block;max-width:90vw;max-height:80dvh;margin:auto;object-fit:contain}
+dialog form{display:flex;gap:20px;align-items:center;justify-content:space-between;font-size:14px;margin-top:8px}
+dialog button{flex-shrink:0}main[hidden]{display:none}
+@media(max-width:1000px){#walk{grid-template-columns:1fr;gap:25px}.intro{max-width:700px}#walk h1 br{display:none}.phones{grid-template-columns:repeat(3,1fr);gap:24px 16px}.split{grid-template-columns:1fr}.lead{align-items:start;flex-direction:column;gap:12px}.lead>p{max-width:800px}.entry{grid-template-columns:1fr 1fr;gap:10px 24px}.entry>div:last-child{grid-column:1/-1}.band{grid-template-columns:repeat(2,1fr)}.band div:nth-child(2){border:0}}
+@media(max-width:650px){body{font-size:14px}.content{width:91%}header{gap:10px;padding:15px 0}nav{width:100%;margin:2px 0 0;gap:9px;font-size:13px;justify-content:space-between}#walk{padding:25px 0 18px}#walk h1 br{display:block}h1{font-size:36px}.links a,.strong{padding:10px 12px}section{padding:31px 0}.band{gap:17px 13px}.band b{font-size:29px;display:block}.band span{padding:0}.band small{font-size:12px}.phones{grid-template-columns:1fr 1fr;gap:21px 11px}.phones b{font-size:14px}.phones i{margin-right:3px}.phones figcaption{font-size:12px;margin-top:8px}#checks{grid-template-columns:1fr}.entry{grid-template-columns:1fr;gap:10px}.choices>*{flex:auto}#pages{gap:10px}#gallery{gap:5px}#gallery button{padding:6px 8px;font-size:13px}footer{gap:12px}#query,#filter{width:100%}}
+@media print{.links,.choices,nav,dialog,#pages,footer,#gallery,.hint {display:none}body,.dark{background:white!important;color:#142819!important}.dark *{color:#142819!important}.entry,figure{break-inside:avoid}.entry textarea{height:92px}.entry{grid-template-columns:1fr 1fr 1.3fr}.content{width:100%}.phones{grid-template-columns:repeat(5,1fr)}section{padding:12px 0}.entry a{display:none}#field{break-before:page}}
+</style>
+<div class="content">
+<header><span class="logo">永联</span><strong>江南农耕文化园　/　导览验收</strong><nav><a href="#walk">作坊街</a><a href="#journey">游客体验</a><a href="#verify">实测记录</a><a href="#field">现场核对</a></nav></header>
+<section id="walk">
+<div class="intro"><p class="eyebrow">作坊街　·　第一段旅程</p>
+<h1>从豆腐坊出发，<br>沿街走到戏楼。</h1>
+<p>扫门牌，听石磨的故事。转过路牌去看酒坊的木甑，再到广场抬头看戏楼的飞檐。沿途可以切到地图，找洗手间、看下一站，或把路线发给家人。</p>
+<div class="links"><a href="http://127.0.0.1:8790/p/S01">从豆腐坊开始 ↗</a><a href="http://127.0.0.1:8790/">进入 3D 全园</a><a href="http://127.0.0.1:8790/map">看地图</a></div>
+<small>链接在这台电脑上打开。服务停止后，双击同目录的「启动永联智导.cmd」。本页的实测截图可离线查看。</small></div>
+<figure><button class="image" id="main-zoom" aria-label="放大当前画面"><img id="main-shot" alt="作坊街三维场景"></button><div id="gallery" aria-label="查看三维场景"></div><figcaption id="label" class="fig-note" aria-live="polite"></figcaption></figure></section>
+<div class="band" id="stats"></div>
+<section id="journey"><div class="lead"><div><p class="eyebrow">01　/　到园游览</p><h2>看清门牌，再确认我在哪儿</h2></div>
+<p>从印刷原图切到简明步行图，路线和站点保持同步。点景点图片可放大查看，进店预览不会把到访记录改掉。以下均为本机浏览器截图，可点击放大。</p></div>
+<div class="phones" id="onsite"></div></section>
+</div>
+<div class="dark"><div class="content"><section><div class="lead"><div><p class="eyebrow">02　/　行程与讲解</p><h2>一家四口，只有 45 分钟</h2></div>
+<p>试着说“2 大 2 小，45 分钟，推婴儿车，回北门”。路线会留出返门时间。想看某个细节，也可以在「讲解」里说“带我看看酒坊的封坛”。</p></div><div class="phones" id="planning"></div></section></div></div>
+<div class="content">
+<section><div class="lead"><div><p class="eyebrow">03　/　途中变化</p><h2>绕路、找服务、和同伴会合</h2></div>
+<p>路况变化来自本机维护端测试。手机画面用不同尺寸的浏览器模拟，已验证邀请和权限。正式门牌、实机摄像头和跨设备弱网仍要在现场测。</p></div>
+<div class="phones" id="changes"></div></section>
+<section id="verify"><div class="lead"><div><p class="eyebrow">04　/　可复查的结果</p><h2>这次实际跑了哪些测试</h2></div><p id="when"></p></div>
+<div class="split"><div><h3 id="test-title"></h3><div id="checks"></div>
+<details open><summary>联网讲解验收</summary><p>从豆腐坊确认位置，安排下一站戏楼。进入「讲解 → 联网讲解 → 同意并开启」，说“我现在想直接跳转到酒坊内部”。实测返回 DeepSeek 与 BGE-zh 检索，进入 S02 室内。当前站仍是 S01，下一站仍是 S09。</p></details>
+<details><summary>图中封路前后有什么变化</summary><p id="detour"></p><p><a href="http://127.0.0.1:8790/?manage=1">在本机维护路况和活动</a>。修改会影响已连接的游客端。试验后请恢复通行，并撤下测试内容。</p></details>
+<details><summary>模型加载与回退</summary><p id="bytes"></p></details></div>
+<div><h3>研学路线的接入边界</h3><p id="study-summary"></p><ul id="courses"></ul>
+<small>有候选的站点需手动选择。缺少落点时保留游客当前的路线。课程时段均来自样例，未对接售票和预约。</small>
+<div class="links"><a href="验收实拍/结果.json">原始验收摘要</a><a href="yonglianjingqu/开发进度.md">开发与调研记录</a></div></div></div></section>
+<section id="field"><div class="lead"><div><p class="eyebrow">05　/　现场踏勘表</p><h2>从地图上的点走到真正的门</h2></div>
+<p>路线终点是现有模型的可达节点。偏移为标记与路口的图上直线距离。先核对作坊街，再看两版入口不一致的 28 处和卫生间。此表为独立工作底稿，不会改动线上数据或游客行程。</p></div>
+<div class="choices"><input id="query" type="search" placeholder="搜索地点、编号或路口" aria-label="搜索核对表"><select id="filter" aria-label="选择核对范围"><option value="workshop">作坊街三站</option><option value="diff">两版入口差异</option><option value="merchant">原三维商户与场馆</option><option value="wc">卫生间</option><option value="shot">建议拍照点</option><option value="added">补充服务与入口</option><option value="review">需修正项</option><option value="all">全部公开地点</option></select>
+<button id="out">导出记录 CSV</button><button id="print">打印当前分组</button></div>
+<p class="hint">可在本浏览器填写观察结果和核对时间。请定期导出记录，避免清理浏览器数据后丢失。请勿填写游客姓名、电话或密钥。导出包含全部地点。</p>
+<div id="summary" aria-live="polite"></div><div id="rows"></div><div id="pages"></div></section>
+<footer><small>永联智导　/　本机验收版　·　未发布正式码牌</small><a href="01-永联智导接入方案.md">最初方案</a><a href="02-模型标签与行程核对.json">原始对照表</a><a href="#walk">回到开头 ↑</a></footer>
+</div><dialog id="viewer"><img alt=""><form method="dialog"><span></span><button value="ok">关闭</button></form></dialog>
+<template id="story">
+<span data-group="hero" data-frame="mesh1" title="豆腐坊">S01 · 门前先看店招和桥，进店前可以切换到实拍核对外观。</span>
+<span data-group="hero" data-frame="craftS010" title="看石磨">豆腐坊 · 石磨、灶台、木榨可分步查看和收听讲解。</span>
+<span data-group="hero" data-frame="walk2" title="沿街走">到酒坊 · 沿着路牌走，修正后的步行线绕到店外。</span>
+<span data-group="hero" data-frame="shop2" title="酒坊">S02 · 调整连廊与屋檐的相交位置，让游客能看清入口。</span>
+<span data-group="hero" data-frame="craftS020" title="木甑">酒坊 · 走近木甑，观察蒸汽和器物摆放。</span>
+<span data-group="hero" data-frame="craftS022" title="看封坛">酒坊 · 只想看酒坛时，在讲解中直接说出器物名。</span>
+<span data-group="hero" data-frame="craftS091" title="戏楼">S09 · 在广场看戏台、廊柱和飞檐。没有虚构后台室内场景。</span>
+<span data-group="hero" data-frame="craftS092" title="飞檐">戏楼 · 抬头看屋脊。可从这里返回当前路线。</span>
+<span data-group="hero" data-frame="intro3d" title="全园">全园俯瞰 · 先看分区，再换第一人称沿路线试走。</span>
+<span data-group="onsite" data-frame="scan" title="门牌定位">扫码先看到店名、编号和照片。“只看看”不会改变位置。</span>
+<span data-group="onsite" data-frame="galleryReal" title="实拍核对">这是豆腐坊门脸实拍。其他点位缺少门脸时会标出区域参考。</span>
+<span data-group="onsite" data-frame="mapC" title="对照原图">来源是提供的农耕园地图。可以缩放、拖动和按类别筛选。</span>
+<span data-group="onsite" data-frame="mapF" title="沿街路线">简明图高亮下一段，地图与三维共用起点和站序。</span>
+<span data-group="onsite" data-frame="qr3d" title="场景直达">扫预览码进入酒坊外观。镜头变化和现场确认分开。</span>
+<span data-group="planning" data-frame="planning" title="说出需要">识别人数、出发地、推车偏好、可用时间和返程出口。</span>
+<span data-group="planning" data-frame="propose" title="看过再采用">预览推荐及步行时间，确认后才写入今天的行程。</span>
+<span data-group="planning" data-frame="answer" title="随行讲解">本地检索豆腐坊资料。可以选择在本机保留最近四轮。</span>
+<span data-group="planning" data-frame="agentwine" title="联网进店">DeepSeek 在实测中选择进入酒坊工具，3D 打开木甑前视角。</span>
+<span data-group="planning" data-frame="agentJar" title="直接看封坛">本地导游也能跳到具体器物。不用从第一步重新开始。</span>
+<span data-group="changes" data-frame="nearwc" title="附近服务">先到酒坊旁路口。图标距路口的直线偏移单独显示。</span>
+<span data-group="changes" data-frame="shots" title="拍照建议">参考构图和光线，收藏喜欢的机位。站姿与光照待实地试拍。</span>
+<span data-group="changes" data-frame="roadnew" title="道路改线">红线为测试关闭的通道。新路线绕开关闭路段并更新用时。</span>
+<span data-group="changes" data-frame="studyready" title="研学团线">保留原访问顺序和重复用餐，需先确认有多个入口的地点。</span>
+<span data-group="changes" data-frame="phone" title="同伴接续">用第二个浏览器验证同行入口、3D 查看以及维护权限隔离。</span>
+</template>
+<script>
+const report=/*DATA*/null
+const $=id=>document.getElementById(id),make=(tag,text,cl)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e}
+const src=v=>'验收实拍/'+v.dataset.frame+'.jpg'
+const dlg=$('viewer')
+function show(img,title){
+ dlg.querySelector('img').src=img.src;dlg.querySelector('img').alt=title
+ dlg.querySelector('span').textContent=title;dlg.showModal()
+}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+const gallery=$('gallery')
+for(const v of $('story').content.querySelectorAll('span')){
+ const {group}=v.dataset
+ const title=v.title,tip=v.textContent
+ if(group==='hero'){
+  const b=make('button',title)
+  b.onclick=()=>{for(const a of gallery.children)a.setAttribute('aria-pressed',String(a===b))
+   $('main-shot').src=src(v);$('main-shot').alt=title;$('label').textContent=tip}
+  gallery.append(b)
+ }else{
+  const f=make('figure'),b=make('button',null,'image'),i=make('img'),c=make('figcaption'),t=make('b')
+  i.src=src(v);i.alt=title;b.onclick=()=>show(i,tip);b.setAttribute('aria-label','放大'+title)
+  b.append(i);t.append(make('i','0'+($(group).children.length+1)),title);c.append(t,tip);f.append(b,c);$(group).append(f)
+ }
+}
+gallery.firstElementChild.click()
+$('main-zoom').onclick=()=>show($('main-shot'),$('label').textContent)
+const {stats,checks,physics,scenarios,trip,models,courses,rows}=report
+const fmt=n=>n.toLocaleString('zh-CN'),day=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+for(const [n,title,more] of [[stats.destinations,'个可查地点',stats.original+' 个原公开点和 '+(stats.destinations-stats.original)+' 处补充地点'],[stats.voice,'段点位语音','实拍、航拍与模型图分别标注'],[fmt(stats.combinations),'组路线计算','包含同起终点，覆盖三种偏好'],[physics.n,'条有向通道',physics.landings+' 个节点，模型内逐条试走']]){
+ const d=make('div');d.append(make('b',n),make('span',title),make('small',more));$('stats').append(d)
+}
+$('when').textContent='末次浏览器验收完成于北京时间 '+day(scenarios.map(x=>x.completed).sort().at(-1))+'。下列数字只描述本机测试范围。'
+$('test-title').textContent=checks.pass+' 项自动化测试 · '+scenarios.length+' 组浏览器场景'
+for(const s of scenarios){const line=make('div',null,'case');line.append(make('span',s.pass?'✓ 通过':'待查'),s.title);$('checks').append(line)}
+$('detour').textContent='豆腐坊经酒坊到戏楼按模型估算共 '+trip.meters+' 米。只看第一段，通行时 '+trip.first+' 米，关闭门前通道后约 '+trip.detour+' 米。上述距离不含未经核实的末段。'
+$('bytes').textContent='五组 GLB 体积合计由 '+(models.source/1e6).toFixed(2)+' MB 降至 '+(models.visitor/1e6).toFixed(2)+' MB，减少 '+((1-models.visitor/models.source)*100).toFixed(1)+'%。这是模型文件体积。手机先看地图时不加载三维文件。浏览器模拟 WebGL 中断后，原来的站序仍在。'
+const unresolved=courses.flatMap(c=>c.review),blocked=unresolved.filter(v=>!v.options.length)
+$('study-summary').textContent=courses.length+' 条样例共 '+courses.reduce((n,c)=>n+c.count,0)+' 次到访。'+(unresolved.length-blocked.length)+' 次需手动选择入口，'+blocked.length+' 次没有可靠落点。'
+for(const c of courses){
+ const b=c.review.filter(x=>!x.options.length)
+ $('courses').append(make('li',c.name+' · '+(b.length?'暂缓，待核实'+b.map(x=>x.location).join('、'):'选择 '+c.review.length+' 处落点后可导入'),b.length?'flag':''))
+}
+const key='yl.field.visit.v1',size=8,statuses=['待现场核对','已核对','需修正']
+let memo={},page=0,persistent=true,list=[],printing=false
+try{const current=JSON.parse(localStorage.getItem(key)||'{}')
+for(const r of rows){const n=current[r.id];if(n&&statuses.includes(n.status))memo[r.id]={status:n.status,note:String(n.note||'').slice(0,800),time:n.time}}}catch{persistent=false}
+const groups={workshop:r=>r.workshop,diff:r=>r.diff,merchant:r=>r.merchant,wc:r=>r.kind==='卫生间',shot:r=>!!r.shot,added:r=>r.added,review:r=>memo[r.id]?.status==='需修正',all:()=>true}
+function summary(){
+ $('summary').textContent='当前 '+list.length+' 处　/　已核对 '+rows.filter(r=>memo[r.id]?.status==='已核对').length+' 处　/　需修正 '+rows.filter(r=>memo[r.id]?.status==='需修正').length+' 处'+(persistent?'':'　浏览器无法保存，关闭前请导出。')
+}
+function render(){
+ const q=$('query').value.trim().toLowerCase()
+ list=rows.filter(r=>groups[$('filter').value](r)&&[r.id,r.name,r.group,r.approach,r.node,r.oldField,r.oldMesh,r.shot].join(' ').toLowerCase().includes(q))
+ const pages=Math.ceil(list.length/size)
+ page=Math.max(0,Math.min(pages-1,page))
+ const out=$('rows');out.replaceChildren()
+ for(const r of printing?list:list.slice(page*size,(page+1)*size)){
+  const d=make('div',null,'entry'),a=make('div'),b=make('div'),c=make('div')
+  a.append(make('b',r.id+'　'+r.name),make('small',r.group+' · '+r.kind+(r.shot?' · '+r.shot:'')),make('small',(r.photo||'缺少独立照片')+(r.voice?' · 有语音':'')))
+  if(r.diff)a.append(make('em','两版入口存在差异'))
+  for(const [path,text] of [['p','门牌页'],['view','三维预览']]){
+   const link=make('a',text+' ↗');link.href='http://127.0.0.1:8790/'+path+'/'+r.id;link.target='_blank';link.rel='noopener';a.append(link)
+  }
+  b.append(make('strong',r.approach),make('small','标记偏移约 '+r.gap+' 米'),make('code',r.node),make('p',r.policy,'steps'))
+  if(r.diff)b.append(make('small','旧随行入口　'+r.oldField))
+  const s=make('select'),text=make('textarea'),stamp=make('small')
+  const item=memo[r.id]||{}
+  for(const name of statuses)s.append(make('option',name))
+  s.value=item.status||statuses[0];s.setAttribute('aria-label',r.name+'核对状态')
+  text.value=item.note||'';text.maxLength=800;text.placeholder='门牌方向、最后一段走法、推车与遮阴情况…';text.setAttribute('aria-label',r.name+'踏勘记录')
+  stamp.textContent=item.time?'上次编辑　'+day(item.time):'未记录'
+  const save=()=>{
+   const time=Date.now();memo[r.id]={status:s.value,note:text.value,time}
+   try{localStorage.setItem(key,JSON.stringify(memo));persistent=true}catch{persistent=false}
+   stamp.textContent=(persistent?'上次编辑　':'临时记录　')+day(time);summary()
+  }
+  text.oninput=save;s.onchange=()=>{save();if($('filter').value==='review')render()}
+  c.append(s,text,stamp);d.append(a,b,c);out.append(d)
+ }
+ if(!list.length)out.append(make('p','当前分组没有匹配的地点。'))
+ $('pages').replaceChildren()
+ if(pages>1){
+  for(const step of [-1,1]){
+    const b=make('button',step===1?'下一页':'上一页')
+    b.disabled=page+step<0||page+step>=pages
+    b.onclick=()=>{page+=step;render();$('summary').scrollIntoView({block:'start'})}
+    $('pages').append(b)
+    if(step===-1)$('pages').append(make('span',(page+1)+' / '+pages))
+  }
+ }
+ summary()
+}
+$('query').oninput=$('filter').onchange=()=>{page=0;render()}
+$('print').onclick=()=>window.print()
+window.onbeforeprint=()=>{printing=true;render()}
+window.onafterprint=()=>{printing=false;render()}
+$('out').onclick=()=>{
+ const safe=v=>{let s=String(v??'');if(/^[\s\u200B]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+ const table=[['编号','名称','分区','类别','原三维入口','旧随行入口','本版公共节点','到达参考','图上偏移米','两版差异','核对建议','实景资料','核对状态','现场记录','最后编辑时间（北京时间）']]
+ for(const r of rows){const x=memo[r.id]||{};table.push([r.id,r.name,r.group,r.kind,r.oldMesh,r.oldField,r.node,r.approach,r.gap,r.diff?'是':r.added?'补充点':'否',r.policy,r.photo,x.status||statuses[0],x.note,x.time?day(x.time):''])}
+ const url=URL.createObjectURL(new Blob(['\ufeff'+table.map(row=>row.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const a=make('a');a.href=url;a.download='永联智导-入口现场核对.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+render()
+</script>
+</html>

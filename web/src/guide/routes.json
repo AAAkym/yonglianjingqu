@@ -1,0 +1,508 @@
+{
+  "version": "2026.12-yanxue-v1",
+  "routes": [
+    {
+      "id": "yx-survival-camp",
+      "name": "大地密码 · 勇士生存营",
+      "mode": "balanced",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-survival-camp-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 10,
+          "window": "08:50–09:00"
+        },
+        {
+          "id": "F03",
+          "visitId": "yx-survival-camp-2",
+          "location": "牛岛（木楝花下）",
+          "options": [],
+          "stay": 225,
+          "window": "09:00–12:45"
+        },
+        {
+          "id": null,
+          "visitId": "yx-survival-camp-3",
+          "location": "肥米粒萌宠乐园（南区）",
+          "options": [
+            "P26",
+            "P15",
+            "P29"
+          ],
+          "stay": 75,
+          "window": "12:45–14:00"
+        },
+        {
+          "id": null,
+          "visitId": "yx-survival-camp-4",
+          "location": "小森林营地",
+          "options": [
+            "C01",
+            "C02",
+            "C04"
+          ],
+          "stay": 90,
+          "window": "14:00–15:30"
+        },
+        {
+          "id": "C02",
+          "visitId": "yx-survival-camp-5",
+          "location": "农耕长廊（小森林营地）",
+          "options": [],
+          "stay": 60,
+          "window": "15:30–16:30"
+        }
+      ]
+    },
+    {
+      "id": "yx-little-farmer",
+      "name": "稻田里的小小农场主",
+      "mode": "stroller",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-little-farmer-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 15,
+          "window": "09:30–09:45"
+        },
+        {
+          "id": "F01",
+          "visitId": "yx-little-farmer-2",
+          "location": "稻田餐厅（田野厨房）",
+          "options": [],
+          "stay": 45,
+          "window": "09:45–10:30"
+        },
+        {
+          "id": null,
+          "visitId": "yx-little-farmer-3",
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ],
+          "stay": 55,
+          "window": "10:40–11:35"
+        },
+        {
+          "id": "F01",
+          "visitId": "yx-little-farmer-4",
+          "location": "稻田餐厅（田野厨房）",
+          "options": [],
+          "stay": 70,
+          "window": "11:45–12:55"
+        },
+        {
+          "id": "P03",
+          "visitId": "yx-little-farmer-5",
+          "location": "海狮表演场",
+          "options": [],
+          "stay": 25,
+          "window": "13:00–13:25"
+        },
+        {
+          "id": null,
+          "visitId": "yx-little-farmer-6",
+          "location": "滨水沙滩 / 亲水平台",
+          "options": [
+            "G01",
+            "C05"
+          ],
+          "stay": 40,
+          "window": "13:30–14:10"
+        },
+        {
+          "id": "F02",
+          "visitId": "yx-little-farmer-7",
+          "location": "枇杷小院",
+          "options": [],
+          "stay": 70,
+          "window": "14:20–15:30"
+        }
+      ]
+    },
+    {
+      "id": "yx-union-teambuilding",
+      "name": "工会团建全天动线（20人）",
+      "mode": "balanced",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-union-teambuilding-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 10,
+          "window": "08:40–08:50"
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-union-teambuilding-2",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": 60,
+          "window": "09:00–10:00"
+        },
+        {
+          "id": null,
+          "visitId": "yx-union-teambuilding-3",
+          "location": "南门菜地",
+          "options": [],
+          "stay": 20,
+          "window": "10:10–10:30"
+        },
+        {
+          "id": "C04",
+          "visitId": "yx-union-teambuilding-4",
+          "location": "农家土灶",
+          "options": [],
+          "stay": 150,
+          "window": "10:30–13:00"
+        },
+        {
+          "id": "P19",
+          "visitId": "yx-union-teambuilding-5",
+          "location": "动物表演（肥米粒萌宠乐园）",
+          "options": [],
+          "stay": 60,
+          "window": "13:10–14:10"
+        },
+        {
+          "id": "S06",
+          "visitId": "yx-union-teambuilding-6",
+          "location": "永瓷工坊（作坊街）",
+          "options": [],
+          "stay": 90,
+          "window": "14:20–15:50"
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-union-teambuilding-7",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": 10,
+          "window": "15:50–16:00"
+        },
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-union-teambuilding-8",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 10,
+          "window": "16:00–16:10"
+        }
+      ]
+    },
+    {
+      "id": "yx-kindergarten-halfday",
+      "name": "幼儿园农耕园趣味研学",
+      "mode": "stroller",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-kindergarten-halfday-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 10,
+          "window": "10:15–10:25"
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-kindergarten-halfday-2",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": 20,
+          "window": "10:25–10:45"
+        },
+        {
+          "id": "S01",
+          "visitId": "yx-kindergarten-halfday-3",
+          "location": "作坊街 · 豆腐坊",
+          "options": [],
+          "stay": 25,
+          "window": "10:50–11:15"
+        },
+        {
+          "id": "S09",
+          "visitId": "yx-kindergarten-halfday-4",
+          "location": "作坊街（戏楼/老街）",
+          "options": [],
+          "stay": 50,
+          "window": "11:20–12:10"
+        },
+        {
+          "id": null,
+          "visitId": "yx-kindergarten-halfday-5",
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ],
+          "stay": 35,
+          "window": "12:15–12:50"
+        },
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-kindergarten-halfday-6",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 10,
+          "window": "12:50–13:00"
+        }
+      ]
+    },
+    {
+      "id": "yx-senior-leisure",
+      "name": "长者慢游康养研学线（40人）",
+      "mode": "stroller",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-senior-leisure-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 15,
+          "window": "09:30–09:45"
+        },
+        {
+          "id": "F03",
+          "visitId": "yx-senior-leisure-2",
+          "location": "牛岛",
+          "options": [],
+          "stay": 40,
+          "window": "09:45–10:25"
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-senior-leisure-3",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": 20,
+          "window": "10:25–10:45"
+        },
+        {
+          "id": null,
+          "visitId": "yx-senior-leisure-4",
+          "location": "永瓷工坊 & 暨阳书画社",
+          "options": [
+            "S06",
+            "S04"
+          ],
+          "stay": 40,
+          "window": "10:50–11:30"
+        },
+        {
+          "id": null,
+          "visitId": "yx-senior-leisure-5",
+          "location": "肥米粒萌宠乐园（南区）",
+          "options": [
+            "P26",
+            "P15",
+            "P29"
+          ],
+          "stay": 65,
+          "window": "13:15–14:20"
+        },
+        {
+          "id": "P19",
+          "visitId": "yx-senior-leisure-6",
+          "location": "动物表演场",
+          "options": [],
+          "stay": 30,
+          "window": "14:30–15:00"
+        },
+        {
+          "id": "S01",
+          "visitId": "yx-senior-leisure-7",
+          "location": "作坊街 · 豆腐坊",
+          "options": [],
+          "stay": 20,
+          "window": "15:10–15:30"
+        }
+      ]
+    },
+    {
+      "id": "yx-champion-road",
+      "name": "冠军之路 · 体育竞技 + 萌宠智库",
+      "mode": "balanced",
+      "visits": [
+        {
+          "id": "W04",
+          "visitId": "yx-champion-road-1",
+          "location": "永联文体馆",
+          "options": [],
+          "stay": 180,
+          "window": "09:00–12:00"
+        },
+        {
+          "id": null,
+          "visitId": "yx-champion-road-2",
+          "location": "新农耕长廊 / 商业连廊",
+          "options": [],
+          "stay": 60,
+          "window": "13:30–14:30"
+        },
+        {
+          "id": null,
+          "visitId": "yx-champion-road-3",
+          "location": "肥米粒萌宠乐园（北区）",
+          "options": [
+            "G08",
+            "G11",
+            "G06"
+          ],
+          "stay": 60,
+          "window": "14:30–15:30"
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-champion-road-4",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": 30,
+          "window": "15:30–16:00"
+        }
+      ]
+    },
+    {
+      "id": "yx-autumn-rice-ab",
+      "name": "秋收稻田研学 · A/B 双线防拥堵标准线",
+      "mode": "shade",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-autumn-rice-ab-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": 15,
+          "window": "09:00–09:15"
+        },
+        {
+          "id": "F01",
+          "visitId": "yx-autumn-rice-ab-2",
+          "location": "稻田餐厅（田野厨房）",
+          "options": [],
+          "stay": 50,
+          "window": "09:20–10:10"
+        },
+        {
+          "id": "F02",
+          "visitId": "yx-autumn-rice-ab-3",
+          "location": "枇杷小院",
+          "options": [],
+          "stay": 20,
+          "window": "10:15–10:35"
+        },
+        {
+          "id": "S01",
+          "visitId": "yx-autumn-rice-ab-4",
+          "location": "作坊街 · 豆腐坊",
+          "options": [],
+          "stay": 45,
+          "window": "10:45–11:30"
+        },
+        {
+          "id": null,
+          "visitId": "yx-autumn-rice-ab-5",
+          "location": "新农耕长廊",
+          "options": [],
+          "stay": 25,
+          "window": "11:35–12:00"
+        }
+      ]
+    },
+    {
+      "id": "yx-park-redloop",
+      "name": "农耕园红线全景 · 17 分区踩点动线",
+      "mode": "balanced",
+      "visits": [
+        {
+          "id": "GATE_NORTH",
+          "visitId": "yx-park-redloop-1",
+          "location": "北门主入口与游客中心",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": "F01",
+          "visitId": "yx-park-redloop-2",
+          "location": "田野厨房（稻田餐厅）",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": "F02",
+          "visitId": "yx-park-redloop-3",
+          "location": "枇杷小院",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": "F03",
+          "visitId": "yx-park-redloop-4",
+          "location": "木楝花下（牛岛）",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": "SUNSHINE_LAWN_N",
+          "visitId": "yx-park-redloop-5",
+          "location": "阳光草坪",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": null,
+          "visitId": "yx-park-redloop-6",
+          "location": "作坊街（豆腐坊 / 永联美术馆）",
+          "options": [
+            "S01",
+            "S08"
+          ],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": "P03",
+          "visitId": "yx-park-redloop-7",
+          "location": "海狮表演场",
+          "options": [],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": null,
+          "visitId": "yx-park-redloop-8",
+          "location": "小猪跳水 & 肥米粒萌宠乐园",
+          "options": [
+            "P14",
+            "P19"
+          ],
+          "stay": null,
+          "window": ""
+        },
+        {
+          "id": null,
+          "visitId": "yx-park-redloop-9",
+          "location": "小森林营地 & 农家土灶",
+          "options": [
+            "C04",
+            "C02"
+          ],
+          "stay": null,
+          "window": ""
+        }
+      ]
+    }
+  ]
+}

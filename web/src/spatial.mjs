@@ -1,8 +1,9 @@
+export const roadKey=(from,to)=>[from,to].sort().join('~')
 export const modes = { balanced: '均衡推荐', stroller: '推车平坡', shade: '林荫避雨' }
 export function normalizeMode(m) {
   if (/stroller|access|flat|barrier|elder|推车|平坡|婴儿|长者|老人|无障碍|轮椅/.test(m))
     return 'stroller'
-  if (/shade|shelter|cool|comfort|避晒|遮阳|清凉|林荫|避雨|室内|阴凉|防晒|避暑/.test(m)) return 'shade'
+  if (/shade|shelter|cool|comfort|避晒|遮阳|清凉|林荫|树荫|遮阴|遮荫|阴凉|避雨|室内|防晒|避暑/.test(m)) return 'shade'
   return 'balanced'
 }
 const round = (x) => Math.round(x * 10) / 10
@@ -123,6 +124,7 @@ export class Park {
       }
     })
     this.closed = new Set()
+    this.barriers = new Set()
     this.sun = [0.7, 0.6, 0.3]
     this.trees = new Map()
     this.adj = Object.fromEntries(Object.keys(this.nodes).map((id) => [id, []]))
@@ -212,6 +214,7 @@ export class Park {
       for (const v of queue) if (u === undefined || dist[v] < dist[u]) u = v
       queue.delete(u)
       for (const e of this.adj[u]) {
+        if (this.barriers.has(roadKey(e.from,e.to))) continue
         const bridge = this.bridges[e.bridge_id]
         // Without live coordinates a crown is the midpoint, which exits via A.
         const blocked = bridge && this.restricted(bridge, mode)

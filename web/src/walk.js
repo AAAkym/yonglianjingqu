@@ -286,6 +286,11 @@ export class Walk {
         this.notify(this.park.name(id) + ' 暂无安全落点')
         return false
       }
+      for(const three of route.edges[i-1]?.via||[]){
+        const turn=this.ground.landing({three})
+        if(!turn)return false
+        targets.push({point:turn,id:null,i})
+      }
       targets.push({ point, id, i })
     }
     // Rejoin the next edge directly after a manual takeover if the swept path
@@ -379,11 +384,11 @@ export class Walk {
         (this.park.pois[m.stops[0]]?.nearest_nav_node ?? m.stops[0]) === node.id
       ) {
         const id = m.stops.shift()
-        this.arrive?.(id, m.crossed)
+        const handled=this.arrive?.(id, m.crossed)
         const poi = this.park.pois[id],
           name = this.park.name(id)
         const d = poi ? Math.hypot(this.pos.x - poi.three_pos[0], this.pos.z - poi.three_pos[2]) : 0
-        this.notify(
+        if(!handled)this.notify(
           d > 18 && !poi.walkin_interior
             ? `已抵达最近观赏入口（距${name}约 ${Math.round(d)} 米）`
             : '已到达 · ' + name,

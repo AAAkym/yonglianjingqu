@@ -1,0 +1,118 @@
+/* Extend the existing aerial controls without covering the landscape. */
+.visit-main{background:#12624f;color:#fff;border-color:#12624f}
+.visit-main:hover{background:#095040}
+.can-resume .visit-main:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:3px;background:#ffd689}
+#panel .journey-summary{border-radius:12px;padding:15px 13px 13px;background:linear-gradient(108deg,#123b3bea 0%,#123b3ba8 90%),url('/field/source/canal.jpg') center 55%/cover;color:white}
+#panel .journey-summary>span{display:block;font-size:11px;color:#c3ede5;margin-bottom:4px}
+#panel .journey-summary>b{display:block;font-weight:600;font-size:18px;line-height:1.5}
+#panel .journey-summary p{font-size:12px;color:#e8f7f3;margin:6px 0 14px;line-height:1.65}
+#panel .journey-summary .primary{background:white;border-color:white;color:#095345}
+#panel .journey-summary .secondary{color:white;background:#173b355e;border-color:#ffffff8a}
+.journey-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px}
+.visit-tool{display:flex;flex-direction:column;min-height:65px;gap:6px;padding:9px 3px;border-radius:10px;background:#f4f7f9;color:#264850;font-size:12px}
+.visit-tool:hover,.visit-row:hover{background:#e7f2ef}
+.visit-tool svg{color:#1d705f}
+.visit-tool:nth-child(3n) svg{color:#9d5a2b}
+.visit-row{display:flex;justify-content:space-between;width:100%;align-items:center;white-space:normal;text-align:left;gap:7px;padding:10px 5px;border-bottom:1px solid #edf0f1}
+.visit-row small{display:block;margin-top:4px}
+.visit-row svg{width:15px;color:#647a82}
+.visit-access{text-align:center;display:grid;justify-items:center;gap:5px}
+.visit-access .fl-qr{width:min(100%,210px)}
+.keep-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+#panel[data-view=adjustTour] .choice{margin:4px 0}
+#panel[data-view=adjustTour] select{margin-bottom:8px}
+#panel[data-view=connectPhone] a{color:#115693;text-decoration:underline}
+#panel[data-view=trip] .time-summary{margin-top:10px}
+#dock [data-act=photoSpots] svg{color:#955530}
+#dock [data-act=nearby] svg{color:#12624f}
+@media(max-width:1200px) and (min-width:801px){#postcard{bottom:65px}}
+@media(max-width:910px){#dock button{min-width:68px;padding-inline:4px}}
+@media(max-width:800px){
+ #dock button{min-width:0;padding-inline:2px}
+ #dock{max-width:568px}
+ #snack{bottom:auto;top:60px;max-width:85%;pointer-events:none}
+}
+@media(max-width:620px){
+ #dock [data-act=views]{display:none}
+ #dock button{font-size:11px}
+ .topbar [data-act=myGuide]{display:none}
+ .side .field-scan{display:flex}
+}
+@media(max-width:415px){
+ #dock button{font-size:10.5px}
+ #dock [data-act=yanxue]{display:none}
+ .topbar .modes [data-act=guest][aria-pressed=true]{display:none}
+}
+@media(max-width:345px){#dock button{font-size:10px}.topActions{gap:3px}.topbar .visit-main{font-size:11px}}
+@media(max-height:570px){.side .field-scan{display:none}}
+
+/* Outdoor visitor controls. Let drags through the space between the two top groups. */
+body:not(.ops) #hud .topbar{padding:0;background:none;box-shadow:none;border:0;pointer-events:none}
+body:not(.ops) #hud :is(.topbar,.side,#dock,#postcard,#stamp,#navstrip,#restore){
+  --ink:#fff;--soft:#e1e6e4;--muted:#bcc7c4;--blue:#c9e4da;--blue-soft:#ffffff1c;
+  --blue-hover:#ffffff32;--blue-border:#ffffff30;--border:#ffffff2e;--border-strong:#ffffff75;
+  --subtle:#ffffff0e;--hover:#ffffff21;--surface:rgba(18,27,28,.83);
+  --shadow-bar:0 2px 9px #0002;--shadow-card:var(--shadow-bar);color:var(--ink)
+}
+body:not(.ops) #hud :is(.brand,.topActions){
+  pointer-events:auto;height:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;box-shadow:var(--shadow-bar);padding:0 10px
+}
+body:not(.ops) #hud .topActions{gap:3px;padding:0 5px}
+body:not(.ops) #hud :is(.modes,.engine-switch){background:none;border:0;box-shadow:none;color:var(--ink)}
+body:not(.ops) #hud .modes{padding:0 4px;border-inline:1px solid var(--border);border-radius:0}
+body:not(.ops) #hud :is(.engine-switch:hover,.modes button[aria-pressed=true],.arrows button:hover){background:var(--hover)}
+body:not(.ops) #hud :is(.visit-main,#bagSize){background:#e6eeea;color:#1c3731}
+body:not(.ops).can-resume #hud .visit-main:after{background:#296753}
+body:not(.ops) #hud :is(.visit-main:hover,.brand:hover){outline:1px solid #ffffff9e}
+body:not(.ops) #hud #dock{gap:2px;padding:4px;border-radius:11px}
+body:not(.ops) #hud #dock button svg{color:var(--soft)}
+body:not(.ops) #hud #dock button[aria-pressed=true]{background:#ffffff25;color:white}
+body:not(.ops) #hud #postcard{padding:9px 11px;min-width:0}
+body:not(.ops) #hud #pageSection{padding:0;background:none;color:var(--soft)}
+body:not(.ops) #hud #viewTitle{margin:4px 0 7px}
+body:not(.ops) #hud .arrows button{background:var(--subtle);color:var(--ink)}
+body:not(.ops) #hud #stamp{height:25px;border:0;border-radius:7px;color:var(--soft)}
+body:not(.ops) #hud #compass span{color:#ffbc9d}
+body:not(.ops) #hud #needle path:first-child{fill:#ffbc9d}
+body:not(.ops).walking #hud .field-scan{background:var(--surface);border-color:var(--border)}
+body:not(.ops).walking #hud [data-act=lift]{background:#264b40;border-color:#bed6ce}
+body:not(.ops) #hud #navstrip button:is([data-act=resume],[data-act=pause]){background:var(--blue-soft);border-color:var(--border)}
+body:not(.ops) #hud #navstrip progress::-webkit-progress-bar{background:var(--border)}
+body:not(.ops) #pins button:not(.hot){
+  background:rgba(21,30,30,.8);color:#fff;box-shadow:0 1px 5px #0002;
+  border-color:#ffffff4d;border-radius:6px;padding:3px 8px
+}
+body:not(.ops) #pins button:not(.hot):after{background:#f6daa8;border-color:#ffffffeb}
+body:not(.ops) #pins button:not(.hot):is(.focused,:hover,:focus-visible){background:#faf9f3;color:#152c27;box-shadow:0 0 0 2px #15352a50}
+body:not(.ops) #pins .shop em{background:#dbe8df;color:#24453a}
+
+/* Keep form fields, links, QR cards and the reading panel on light paper. */
+body:not(.ops) #hud #panel{
+  --surface:#fafbf8;--ink:#21322e;--blue:#28594e;--blue-hover:#1d443a;
+  --blue-soft:#e4eeea;--blue-border:#b6ccc6;--border:#d9e0dc;
+  background:rgba(250,251,248,.965);box-shadow:0 4px 14px #0002
+}
+body:not(.ops) #hud #panel .journey-summary{background:none;color:var(--ink);padding:0}
+body:not(.ops) #hud #panel .journey-summary>b{font-size:15px}
+body:not(.ops) #hud #panel .journey-summary :is(span,p){color:var(--soft);margin:3px 0 10px}
+body:not(.ops) #hud #panel .journey-summary .primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+body:not(.ops) #hud #panel .journey-summary .secondary{background:var(--surface);color:var(--ink);border-color:var(--border)}
+body:not(.ops) #hud #panel .journey-summary .primary:hover{background:var(--blue-hover)}
+body:not(.ops) #hud #panel .journey-summary .secondary:hover{background:var(--blue-soft)}
+body:not(.ops) #hud .journey-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;margin:10px 0 0;padding:6px 0;border-block:1px solid var(--border)}
+body:not(.ops) #hud .visit-tool{flex-direction:row;justify-content:flex-start;gap:8px;min-height:38px;padding:5px 8px;background:none;border-radius:6px}
+body:not(.ops) #hud .visit-tool:hover{background:#e2eae5}
+body:not(.ops) #hud .visit-tool svg{color:#405c56;width:17px;height:17px}
+@media(min-width:911px){
+  body:not(.ops) #hud #dock button{height:43px;min-width:71px;padding-inline:7px}
+}
+@media(max-width:800px){
+  body:not(.ops) #hud .topActions{padding:0 3px;gap:1px}
+  body:not(.ops) #hud .brand{padding:0 7px;gap:5px}
+  body:not(.ops) #hud .modes{padding:0 2px;margin:0}
+}
+@media(max-width:380px){
+  body:not(.ops) #hud .modes button{min-width:0;padding:0 5px}
+  body:not(.ops) #hud #postcard{padding:8px}
+}

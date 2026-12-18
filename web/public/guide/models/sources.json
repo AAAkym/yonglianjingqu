@@ -1,0 +1,47 @@
+[
+  {
+    "file": "park_landmarks_rides.glb",
+    "source": "5081db7c10116c2da4f2fb58f3a2fa99a6719c506f04b21b450e8b20440ce155",
+    "sha256": "98a3a680de9dacc096b7578179653a722604bf6b28214ac1157005201fb7b33d",
+    "size": 4048888,
+    "originalBytes": 18812204,
+    "originalMeshes": 74,
+    "kept": 73
+  },
+  {
+    "file": "park_terrain_water_bridges.glb",
+    "source": "6dcca8a8e25b366dbc56851bc0e70806b5ebd8f5b6ba0fd97f20f98a1098a30f",
+    "sha256": "4d68adc9b2445cc8091a611fe00867dd9fd4a6445907d12ac49687ae13c73d96",
+    "size": 5881464,
+    "originalBytes": 34001460,
+    "originalMeshes": 184,
+    "kept": 140
+  },
+  {
+    "file": "park_workshops_indoors.glb",
+    "source": "43366a117cfcb2d767de27cfec87d7efdc045b80aed1dd15bdf82fb17cfec411",
+    "sha256": "3dbee82589fd1c6235d39d7c6bb70e65486d04d8402a7f9060ab3fe83067169f",
+    "size": 19228468,
+    "originalBytes": 83076352,
+    "originalMeshes": 688,
+    "kept": 468
+  },
+  {
+    "file": "park_yonglian_town.glb",
+    "source": "339e150a8376e385139814e09ab9f42b8364658098a0a001375c749e78cf32e5",
+    "sha256": "47bdc58b0855ddd346b473df3599aaec594769d528e1aafbf110c8c98aaabc58",
+    "size": 1822264,
+    "originalBytes": 21144696,
+    "originalMeshes": 56,
+    "kept": 56
+  },
+  {
+    "file": "park_zones_foliage_skyline.glb",
+    "source": "c70a5718c8ca46e1ab44adaa3086f4ba42f90a8c4f146a98ec77896a75bff04f",
+    "sha256": "ff6e73c2c091de8ac38c7cd5d9645c5df21fcf1df6fd53523622872e8d79de2d",
+    "size": 6030800,
+    "originalBytes": 26601992,
+    "originalMeshes": 112,
+    "kept": 112
+  }
+]

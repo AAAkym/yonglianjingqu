@@ -130,7 +130,7 @@ export function batchCabins(motion) {
 
 // Keep original nodes through collision extraction. Batching is render-only.
 // Reserve moving assemblies, transparent sorting, mirrored winding and morphs.
-export function batchStatic(root, motion) {
+export function batchStatic(root, motion, compact = false) {
   root.updateMatrixWorld(true)
   const inverse = root.matrixWorld.clone().invert()
   const local = (o) => new Matrix4().multiplyMatrices(inverse, o.matrixWorld)
@@ -167,6 +167,7 @@ export function batchStatic(root, motion) {
       Math.floor(bounds.min.z / sector),
       mesh.material.uuid,
       mesh.layers.mask,
+      mesh.userData.pickId,
       mesh.userData.roomId,
       mesh.userData.detailRange,
       mesh.castShadow,
@@ -181,6 +182,7 @@ export function batchStatic(root, motion) {
     batch.name = 'Static_' + group[0].name
     batch.layers.mask = group[0].layers.mask
     batch.userData.roomId = group[0].userData.roomId
+    batch.userData.pickId = group[0].userData.pickId
     batch.userData.detailRange = group[0].userData.detailRange
     batch.receiveShadow = true
     batch.castShadow = group[0].castShadow
@@ -218,8 +220,8 @@ export function batchStatic(root, motion) {
     }
     for (const mesh of loose) {
       const vertices = mesh.geometry.attributes.position.count
-      if (vertices > 180000) continue
-      if (count + vertices > 220000) flush()
+      if (vertices > (compact ? 18000 : 180000)) continue
+      if (count + vertices > (compact ? 62500 : 220000)) flush()
       group.push(mesh)
       count += vertices
     }

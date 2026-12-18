@@ -1,0 +1,2624 @@
+{
+  "note": "内部调研快照，路网距离和标签位置仅供开发核对。未经实地验证。二维码仅为本机回环测试。",
+  "captured": "2026-12-17T17:40:59.277Z",
+  "branch": "codex/visitor-guide-vr@3857152 + 本地工作区",
+  "main": "32e27a1f5f2a595909b8643a0dafb518681747ed",
+  "yanxue": "6b401ff1413f54b8f2432cab6975675054a50101",
+  "metrics": {
+    "poiCount": 106,
+    "match": 106,
+    "openInBoth": 103,
+    "excluded": [
+      "P20",
+      "C06",
+      "S07"
+    ],
+    "diffApproach": 28,
+    "meshNodes": 104,
+    "meshEdges": 222,
+    "fieldNodes": 131,
+    "fieldEdges": 280,
+    "merchantAnchors": 11,
+    "services": 18,
+    "photos": 6,
+    "stories": 104,
+    "routes": 8,
+    "visits": 51
+  },
+  "tags": [
+    {
+      "id": "S01",
+      "name": "豆腐坊",
+      "kind": "手作",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S01_Gilt_Plaque_S01",
+      "meshTranslation": [
+        114.23417663574219,
+        3.991999864578247,
+        -26.34695053100586
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        114.23,
+        3.99,
+        -26.35
+      ],
+      "anchorResidual": 0.0055,
+      "meshDefault": "WORKSHOP_TOFU_INDOOR",
+      "meshApproach": {
+        "node": "WORKSHOP_TOFU_DOOR",
+        "label": "传统豆腐坊门前青石街",
+        "xyz": [
+          113.4,
+          0.53,
+          -27
+        ],
+        "fromNorthGraphMeters": 341.3
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_TOFU_DOOR",
+        "label": "传统豆腐坊门前青石街",
+        "xyz": [
+          99.12,
+          0.53,
+          -23.6
+        ],
+        "fromNorthGraphMeters": 305.1
+      },
+      "review": "模型有外门和室内。默认在门前确认，进屋单独预览。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S02",
+      "name": "酒坊",
+      "kind": "手作",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S02_Gilt_Plaque_S02",
+      "meshTranslation": [
+        151.9369659423828,
+        3.991999864578247,
+        -19.570905685424805
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        151.94,
+        3.99,
+        -19.57
+      ],
+      "anchorResidual": 0.0037,
+      "meshDefault": "WORKSHOP_WINE_INDOOR",
+      "meshApproach": {
+        "node": "WORKSHOP_WINE_DOOR",
+        "label": "永联花露酒坊门前檐廊",
+        "xyz": [
+          150.12,
+          0.53,
+          -20.52
+        ],
+        "fromNorthGraphMeters": 378.6
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_WINE_DOOR",
+        "label": "永联花露酒坊门前檐廊",
+        "xyz": [
+          131.216,
+          0.53,
+          -17.936
+        ],
+        "fromNorthGraphMeters": 337.7
+      },
+      "review": "模型有外门和室内。默认在檐廊确认，亲子讲工艺。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S03",
+      "name": "老味道粉条坊",
+      "kind": "手作",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S03_Gilt_Plaque_S03",
+      "meshTranslation": [
+        100.8998031616211,
+        3.7070000171661377,
+        17.526411056518555
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        100.9,
+        3.71,
+        17.53
+      ],
+      "anchorResidual": 0.0047,
+      "meshDefault": "WORKSHOP_NOODLE",
+      "meshApproach": {
+        "node": "WORKSHOP_NOODLE",
+        "label": "老味道粉条坊石板巷",
+        "xyz": [
+          101.52,
+          0.53,
+          12.96
+        ],
+        "fromNorthGraphMeters": 383
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_NOODLE",
+        "label": "老味道粉条坊石板巷",
+        "xyz": [
+          88.736,
+          0.53,
+          11.328
+        ],
+        "fromNorthGraphMeters": 341.5
+      },
+      "review": "与 S04 共用路口，须核门牌。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S06",
+      "name": "永瓷工坊",
+      "kind": "手作",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S06_Gilt_Plaque_S06",
+      "meshTranslation": [
+        112.59031677246094,
+        3.7070000171661377,
+        70.1739273071289
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        112.59,
+        3.71,
+        70.17
+      ],
+      "anchorResidual": 0.005,
+      "meshDefault": "WORKSHOP_CERAMIC",
+      "meshApproach": {
+        "node": "WORKSHOP_CERAMIC",
+        "label": "永瓷工坊与古石桥头",
+        "xyz": [
+          111.24,
+          0.53,
+          63.72
+        ],
+        "fromNorthGraphMeters": 434.7
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_CERAMIC",
+        "label": "永瓷工坊与临水木桥",
+        "xyz": [
+          97.232,
+          1.763,
+          55.696
+        ],
+        "fromNorthGraphMeters": 386.7
+      },
+      "review": "桥头与作坊门口需分清。",
+      "fieldVerified": false
+    },
+    {
+      "id": "F01",
+      "name": "稻田餐厅",
+      "kind": "餐饮",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "F01_Gilt_Plaque_F01",
+      "meshTranslation": [
+        -52.16167068481445,
+        3.8530001640319824,
+        -252.67306518554688
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        -52.16,
+        3.85,
+        -252.67
+      ],
+      "anchorResidual": 0.0046,
+      "meshDefault": "PADDY_REST_ENTRY",
+      "meshApproach": {
+        "node": "PADDY_REST_ENTRY",
+        "label": "稻田餐厅门前廊下",
+        "xyz": [
+          -63.72,
+          0.55,
+          -249.48
+        ],
+        "fromNorthGraphMeters": 96.7
+      },
+      "fieldApproach": {
+        "node": "PADDY_REST_ENTRY",
+        "label": "稻田餐厅门前廊下",
+        "xyz": [
+          -55.696,
+          1.471,
+          -218.064
+        ],
+        "fromNorthGraphMeters": 105.9
+      },
+      "review": "田野厨房与稻田餐厅是否同址待核。",
+      "fieldVerified": false
+    },
+    {
+      "id": "P05",
+      "name": "小浣熊餐厅",
+      "kind": "餐饮",
+      "publicInBoth": true,
+      "model": "park_zones_foliage_skyline.glb",
+      "meshName": "P05_小浣熊餐厅",
+      "meshTranslation": [
+        -5.033404350280762,
+        0.44999998807907104,
+        64.76396179199219
+      ],
+      "raiseY": 4,
+      "tagXYZ": [
+        -5.03,
+        4.45,
+        64.76
+      ],
+      "anchorResidual": 0.0052,
+      "meshDefault": "PET_SWAN_EAST",
+      "meshApproach": {
+        "node": "PET_SWAN_EAST",
+        "label": "小浣熊餐厅与海狮剧场口",
+        "xyz": [
+          -18.9,
+          0.53,
+          67.5
+        ],
+        "fromNorthGraphMeters": 591.8
+      },
+      "fieldApproach": {
+        "node": "PET_SWAN_EAST",
+        "label": "小浣熊餐厅与海狮剧场口",
+        "xyz": [
+          -16.52,
+          2.003,
+          59
+        ],
+        "fromNorthGraphMeters": 522.3
+      },
+      "review": "与海狮剧场共用区域，待补店门。",
+      "fieldVerified": false
+    },
+    {
+      "id": "P16",
+      "name": "萌宠商店",
+      "kind": "零售",
+      "publicInBoth": true,
+      "model": "park_zones_foliage_skyline.glb",
+      "meshName": "P16_萌宠商店",
+      "meshTranslation": [
+        -143.5,
+        0.44999998807907104,
+        218.3000030517578
+      ],
+      "raiseY": 4,
+      "tagXYZ": [
+        -143.5,
+        4.45,
+        218.3
+      ],
+      "anchorResidual": 0,
+      "meshDefault": "PET_AVIARY_EAST",
+      "meshApproach": {
+        "node": "PET_AVIARY_EAST",
+        "label": "百鸟园东广场步道",
+        "xyz": [
+          -131.76,
+          0.53,
+          186.84
+        ],
+        "fromNorthGraphMeters": 704.2
+      },
+      "fieldApproach": {
+        "node": "PET_TRAIN_PLATFORM",
+        "label": "马场西弯小火车站台",
+        "xyz": [
+          -133.778,
+          0.54,
+          181.622
+        ],
+        "fromNorthGraphMeters": 674.4
+      },
+      "review": "随行落到小火车站台，暂停到店导航。",
+      "fieldVerified": false
+    },
+    {
+      "id": "C04",
+      "name": "农家土灶",
+      "kind": "体验",
+      "publicInBoth": true,
+      "model": "park_zones_foliage_skyline.glb",
+      "meshName": "C04_Cyan_Brick_Cooking_Pavilions",
+      "meshTranslation": [
+        -161.13600158691406,
+        0.44999998807907104,
+        372.3299865722656
+      ],
+      "raiseY": 4,
+      "tagXYZ": [
+        -161.14,
+        4.45,
+        372.33
+      ],
+      "anchorResidual": 0.004,
+      "meshDefault": "CAMP_STOVE_HUB",
+      "meshApproach": {
+        "node": "CAMP_STOVE_HUB",
+        "label": "农家土灶与南滨水平台口",
+        "xyz": [
+          -155.52,
+          0.53,
+          365.04
+        ],
+        "fromNorthGraphMeters": 963.1
+      },
+      "fieldApproach": {
+        "node": "CAMP_STOVE_HUB",
+        "label": "农家土灶与南滨水平台口",
+        "xyz": [
+          -135.936,
+          0.53,
+          319.072
+        ],
+        "fromNorthGraphMeters": 846.9
+      },
+      "review": "平台与土灶共用区域，待核活动入口。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S04",
+      "name": "暨阳书画社",
+      "kind": "文化",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S04_Gilt_Plaque_S04",
+      "meshTranslation": [
+        79.8863525390625,
+        3.7070000171661377,
+        31.39297866821289
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        79.89,
+        3.71,
+        31.39
+      ],
+      "anchorResidual": 0.0056,
+      "meshDefault": "WORKSHOP_NOODLE",
+      "meshApproach": {
+        "node": "WORKSHOP_NOODLE",
+        "label": "老味道粉条坊石板巷",
+        "xyz": [
+          101.52,
+          0.53,
+          12.96
+        ],
+        "fromNorthGraphMeters": 383
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_NOODLE",
+        "label": "老味道粉条坊石板巷",
+        "xyz": [
+          88.736,
+          0.53,
+          11.328
+        ],
+        "fromNorthGraphMeters": 341.5
+      },
+      "review": "和粉条坊共用节点，禁止把路口称为书画社入口。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S08",
+      "name": "永联美术馆",
+      "kind": "文化",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S08_Gilt_Plaque_S08",
+      "meshTranslation": [
+        134.99085998535156,
+        3.4830000400543213,
+        -43.4419059753418
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        134.99,
+        3.48,
+        -43.44
+      ],
+      "anchorResidual": 0.0037,
+      "meshDefault": "WORKSHOP_ART",
+      "meshApproach": {
+        "node": "WORKSHOP_ART",
+        "label": "永联美术馆临水街口",
+        "xyz": [
+          137.16,
+          0.55,
+          -45.36
+        ],
+        "fromNorthGraphMeters": 368.6
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_WINE_DOOR",
+        "label": "永联花露酒坊门前檐廊",
+        "xyz": [
+          131.216,
+          0.53,
+          -17.936
+        ],
+        "fromNorthGraphMeters": 337.7
+      },
+      "review": "随行落在酒坊门口，暂停到店导航。",
+      "fieldVerified": false
+    },
+    {
+      "id": "S09",
+      "name": "永联戏楼",
+      "kind": "文化",
+      "publicInBoth": true,
+      "model": "park_workshops_indoors.glb",
+      "meshName": "S09_Gilt_Plaque_S09",
+      "meshTranslation": [
+        109.99378204345703,
+        5.546000003814697,
+        -80.6114273071289
+      ],
+      "raiseY": 0,
+      "tagXYZ": [
+        109.99,
+        5.55,
+        -80.61
+      ],
+      "anchorResidual": 0.0057,
+      "meshDefault": "WORKSHOP_OPERA",
+      "meshApproach": {
+        "node": "WORKSHOP_OPERA",
+        "label": "永联戏楼前石板广场",
+        "xyz": [
+          114.48,
+          0.55,
+          -66.96
+        ],
+        "fromNorthGraphMeters": 337.3
+      },
+      "fieldApproach": {
+        "node": "WORKSHOP_OPERA",
+        "label": "永联戏楼前石板广场",
+        "xyz": [
+          95.099,
+          1.159,
+          -56.852
+        ],
+        "fromNorthGraphMeters": 296.4
+      },
+      "review": "模型机位 theatre 对应戏楼，演出另核。",
+      "fieldVerified": false
+    }
+  ],
+  "services": {
+    "餐饮": [
+      "F01",
+      "P05"
+    ],
+    "购物": [
+      "P16",
+      "W10"
+    ],
+    "咨询票务": [
+      "GATE_NORTH",
+      "W14",
+      "W01",
+      "W02"
+    ],
+    "亭廊": [
+      "G06",
+      "G14",
+      "C01",
+      "C02"
+    ],
+    "出入口": [
+      "GATE_NORTH",
+      "GATE_WEST"
+    ],
+    "手作": [
+      "S01",
+      "S02",
+      "S03",
+      "S06",
+      "C04"
+    ]
+  },
+  "photoGuide": {
+    "F03": {
+      "title": "白拱桥的弧线",
+      "subject": "水岸",
+      "camera": 1325,
+      "tip": "在牛岛步道望向桥头，试着让拱桥和倒影在画面中央合成一个圆。",
+      "light": "水面平静时更容易拍出完整的桥影。"
+    },
+    "A04": {
+      "title": "树梢上的摩天轮",
+      "subject": "乐园",
+      "camera": 143,
+      "tip": "在广场边缘仰拍，让枝叶占一角，等彩色吊舱转进树梢的空隙。",
+      "light": "天空明亮时，试着以吊舱为对焦点。"
+    },
+    "S01": {
+      "title": "白墙与黛瓦",
+      "subject": "街巷",
+      "camera": 1500,
+      "tip": "从豆腐坊门前沿街取景，用屋檐和石板路两道斜线把视线带向街尾。",
+      "light": "侧光适合拍灰瓦叠出的层次。"
+    },
+    "P08": {
+      "title": "天鹅湖的两岸",
+      "subject": "水岸",
+      "camera": 1503,
+      "tip": "站在湖东步道上，把对岸树冠和倒影各留半幅。水面起风时，换拍细碎波纹。",
+      "light": "阴天也可以尝试低反差的湖面构图。"
+    },
+    "P29": {
+      "title": "牧场的白围栏",
+      "subject": "乐园",
+      "camera": 1505,
+      "tip": "从跑道口的公共步道斜望围栏，借白色栏杆衬托草地，留出马匹前行的空间。",
+      "light": "斜射光适合表现草地和树影。"
+    },
+    "WEST_PIER_HUB": {
+      "title": "码头看远岸",
+      "subject": "水岸",
+      "camera": 15,
+      "tip": "在码头路口朝水面取景，试着让栈桥从画面一角延伸到远处的树线。",
+      "light": "水面逆光时可把船拍成剪影。"
+    }
+  },
+  "sample": {
+    "request": {
+      "profile": "family",
+      "interests": [
+        "nature"
+      ],
+      "mode": "balanced",
+      "minutes": 35,
+      "people": 3,
+      "gate": "GATE_NORTH"
+    },
+    "stops": [
+      "F08",
+      "F06"
+    ],
+    "gateMinutes": 35,
+    "sameStopsAfterScan": {
+      "rows": [
+        {
+          "id": "F08",
+          "arrive": "09:04",
+          "until": "09:19",
+          "walk": 4,
+          "stay": 15,
+          "meters": 285.8
+        },
+        {
+          "id": "F06",
+          "arrive": "09:20",
+          "until": "09:38",
+          "walk": 1,
+          "stay": 18,
+          "meters": 28
+        }
+      ],
+      "elapsed": 38,
+      "finish": "09:38",
+      "meters": 313.8
+    },
+    "refit": [
+      "F08"
+    ]
+  },
+  "entryTests": [
+    {
+      "path": "/",
+      "status": 200,
+      "entry": "mesh"
+    },
+    {
+      "path": "?checkin=S01",
+      "status": 200,
+      "entry": "mesh"
+    },
+    {
+      "path": "?shared=1&tour=S01%2CS09&gate=GATE_NORTH&mode=balanced&voice=0",
+      "status": 200,
+      "entry": "mesh"
+    },
+    {
+      "path": "?onsite=1&checkin=S01",
+      "status": 200,
+      "entry": "onsite"
+    },
+    {
+      "path": "?scene=theatre",
+      "status": 200,
+      "entry": "mesh"
+    },
+    {
+      "path": "?onsite=1&shared=1&tour=S01,S09&gate=GATE_NORTH&mode=balanced&voice=0",
+      "status": 200,
+      "entry": "onsite"
+    },
+    {
+      "path": "/p/S01",
+      "status": 404,
+      "entry": "other"
+    }
+  ],
+  "gapCases": [
+    {
+      "location": "作坊街",
+      "match": {
+        "targetId": "S01",
+        "nodeId": "WORKSHOP_TOFU_DOOR",
+        "matchedBy": "alias",
+        "resolvedName": "传统豆腐坊"
+      }
+    },
+    {
+      "location": "南门菜地",
+      "match": {
+        "targetId": "C03",
+        "nodeId": "CAMP_MID_S",
+        "matchedBy": "alias",
+        "resolvedName": "无动力设施"
+      }
+    },
+    {
+      "location": "未知地点甲乙丙丁",
+      "match": {
+        "targetId": "GATE_NORTH",
+        "nodeId": "GATE_NORTH",
+        "matchedBy": "fallback",
+        "resolvedName": "北门游客中心广场"
+      }
+    }
+  ],
+  "glbs": [
+    {
+      "file": "public/assets/models/park_workshops_indoors.glb",
+      "mainSha256": "43366a117cfcb2d767de27cfec87d7efdc045b80aed1dd15bdf82fb17cfec411",
+      "same": true
+    },
+    {
+      "file": "public/assets/models/park_zones_foliage_skyline.glb",
+      "mainSha256": "c70a5718c8ca46e1ab44adaa3086f4ba42f90a8c4f146a98ec77896a75bff04f",
+      "same": true
+    },
+    {
+      "file": "public/assets/models/park_landmarks_rides.glb",
+      "mainSha256": "5081db7c10116c2da4f2fb58f3a2fa99a6719c506f04b21b450e8b20440ce155",
+      "same": true
+    },
+    {
+      "file": "public/assets/models/park_terrain_water_bridges.glb",
+      "mainSha256": "6dcca8a8e25b366dbc56851bc0e70806b5ebd8f5b6ba0fd97f20f98a1098a30f",
+      "same": true
+    },
+    {
+      "file": "public/assets/models/park_yonglian_town.glb",
+      "mainSha256": "339e150a8376e385139814e09ab9f42b8364658098a0a001375c749e78cf32e5",
+      "same": true
+    }
+  ],
+  "routes": [
+    {
+      "id": "yx-survival-camp",
+      "name": "大地密码 · 勇士生存营",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "牛岛（木楝花下）",
+          "target": "F03",
+          "kind": "public-poi",
+          "meshName": "牛岛",
+          "fieldName": "牛岛",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "肥米粒萌宠乐园（南区）",
+          "target": "P26",
+          "kind": "public-poi",
+          "meshName": "黇鹿",
+          "fieldName": "黇鹿",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "小森林营地",
+          "target": "C02",
+          "kind": "public-poi",
+          "meshName": "农耕长廊",
+          "fieldName": "农耕长廊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "农耕长廊（小森林营地）",
+          "target": "C01",
+          "kind": "public-poi",
+          "meshName": "景观亭",
+          "fieldName": "景观亭",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-little-farmer",
+      "name": "稻田里的小小农场主",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "稻田餐厅（田野厨房）",
+          "target": "F01",
+          "kind": "public-poi",
+          "meshName": "稻田餐厅",
+          "fieldName": "稻田餐厅",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "肥米粒萌宠乐园（北区）",
+          "target": "G08",
+          "kind": "public-poi",
+          "meshName": "鸽子广场",
+          "fieldName": "鸽子广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "稻田餐厅（田野厨房）",
+          "target": "F01",
+          "kind": "public-poi",
+          "meshName": "稻田餐厅",
+          "fieldName": "稻田餐厅",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "海狮表演场",
+          "target": "P03",
+          "kind": "public-poi",
+          "meshName": "海狮表演场",
+          "fieldName": "海狮表演场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 6,
+          "location": "滨水沙滩 / 亲水平台",
+          "target": "C05",
+          "kind": "public-poi",
+          "meshName": "滨水平台",
+          "fieldName": "滨水平台",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 7,
+          "location": "枇杷小院",
+          "target": "F02",
+          "kind": "public-poi",
+          "meshName": "枇杷小院",
+          "fieldName": "枇杷小院",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-union-teambuilding",
+      "name": "工会团建全天动线（20人）",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        },
+        {
+          "seq": 3,
+          "location": "南门菜地",
+          "target": "C03",
+          "kind": "public-poi",
+          "meshName": "无动力设施",
+          "fieldName": "无动力设施",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "农家土灶",
+          "target": "C04",
+          "kind": "public-poi",
+          "meshName": "农家土灶",
+          "fieldName": "农家土灶",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "动物表演（肥米粒萌宠乐园）",
+          "target": "P19",
+          "kind": "public-poi",
+          "meshName": "动物表演场",
+          "fieldName": "动物表演场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 6,
+          "location": "永瓷工坊（作坊街）",
+          "target": "S06",
+          "kind": "public-poi",
+          "meshName": "永瓷工坊",
+          "fieldName": "永瓷工坊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 7,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        },
+        {
+          "seq": 8,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-kindergarten-halfday",
+      "name": "幼儿园农耕园趣味研学",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        },
+        {
+          "seq": 3,
+          "location": "作坊街 · 豆腐坊",
+          "target": "S01",
+          "kind": "public-poi",
+          "meshName": "传统豆腐坊",
+          "fieldName": "传统豆腐坊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "作坊街（戏楼/老街）",
+          "target": "S09",
+          "kind": "public-poi",
+          "meshName": "永联戏楼",
+          "fieldName": "永联戏楼",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "肥米粒萌宠乐园（北区）",
+          "target": "G08",
+          "kind": "public-poi",
+          "meshName": "鸽子广场",
+          "fieldName": "鸽子广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 6,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-senior-leisure",
+      "name": "长者慢游康养研学线（40人）",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "牛岛",
+          "target": "F03",
+          "kind": "public-poi",
+          "meshName": "牛岛",
+          "fieldName": "牛岛",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        },
+        {
+          "seq": 4,
+          "location": "永瓷工坊 & 暨阳书画社",
+          "target": "S06",
+          "kind": "public-poi",
+          "meshName": "永瓷工坊",
+          "fieldName": "永瓷工坊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "肥米粒萌宠乐园（南区）",
+          "target": "P26",
+          "kind": "public-poi",
+          "meshName": "黇鹿",
+          "fieldName": "黇鹿",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 6,
+          "location": "动物表演场",
+          "target": "P19",
+          "kind": "public-poi",
+          "meshName": "动物表演场",
+          "fieldName": "动物表演场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 7,
+          "location": "作坊街 · 豆腐坊",
+          "target": "S01",
+          "kind": "public-poi",
+          "meshName": "传统豆腐坊",
+          "fieldName": "传统豆腐坊",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-champion-road",
+      "name": "冠军之路 · 体育竞技 + 萌宠智库",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "永联文体馆",
+          "target": "W04",
+          "kind": "public-poi",
+          "meshName": "永联文体馆",
+          "fieldName": "永联文体馆",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "新农耕长廊 / 商业连廊",
+          "target": "W10",
+          "kind": "public-poi",
+          "meshName": "商业区",
+          "fieldName": "商业区",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "肥米粒萌宠乐园（北区）",
+          "target": "G08",
+          "kind": "public-poi",
+          "meshName": "鸽子广场",
+          "fieldName": "鸽子广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        }
+      ]
+    },
+    {
+      "id": "yx-autumn-rice-ab",
+      "name": "秋收稻田研学 · A/B 双线防拥堵标准线",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "稻田餐厅（田野厨房）",
+          "target": "F01",
+          "kind": "public-poi",
+          "meshName": "稻田餐厅",
+          "fieldName": "稻田餐厅",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "枇杷小院",
+          "target": "F02",
+          "kind": "public-poi",
+          "meshName": "枇杷小院",
+          "fieldName": "枇杷小院",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "作坊街 · 豆腐坊",
+          "target": "S01",
+          "kind": "public-poi",
+          "meshName": "传统豆腐坊",
+          "fieldName": "传统豆腐坊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "新农耕长廊",
+          "target": "W10",
+          "kind": "public-poi",
+          "meshName": "商业区",
+          "fieldName": "商业区",
+          "currentPointProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "yx-park-redloop",
+      "name": "农耕园红线全景 · 17 分区踩点动线",
+      "visits": [
+        {
+          "seq": 1,
+          "location": "北门主入口与游客中心",
+          "target": "GATE_NORTH",
+          "kind": "node",
+          "meshName": "北门游客中心广场",
+          "fieldName": "北门游客中心广场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 2,
+          "location": "田野厨房（稻田餐厅）",
+          "target": "F01",
+          "kind": "public-poi",
+          "meshName": "稻田餐厅",
+          "fieldName": "稻田餐厅",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 3,
+          "location": "枇杷小院",
+          "target": "F02",
+          "kind": "public-poi",
+          "meshName": "枇杷小院",
+          "fieldName": "枇杷小院",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 4,
+          "location": "木楝花下（牛岛）",
+          "target": "F03",
+          "kind": "public-poi",
+          "meshName": "牛岛",
+          "fieldName": "牛岛",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 5,
+          "location": "阳光草坪",
+          "target": "SUNSHINE_LAWN_N",
+          "kind": "node",
+          "meshName": "阳光草坪北步道",
+          "fieldName": "阳光草坪北步道",
+          "currentPointProtocol": false
+        },
+        {
+          "seq": 6,
+          "location": "作坊街（豆腐坊 / 永联美术馆）",
+          "target": "S01",
+          "kind": "public-poi",
+          "meshName": "传统豆腐坊",
+          "fieldName": "传统豆腐坊",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 7,
+          "location": "海狮表演场",
+          "target": "P03",
+          "kind": "public-poi",
+          "meshName": "海狮表演场",
+          "fieldName": "海狮表演场",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 8,
+          "location": "小猪跳水 & 肥米粒萌宠乐园",
+          "target": "P14",
+          "kind": "public-poi",
+          "meshName": "小猪跳水",
+          "fieldName": "小猪跳水",
+          "currentPointProtocol": true
+        },
+        {
+          "seq": 9,
+          "location": "小森林营地 & 农家土灶",
+          "target": "C04",
+          "kind": "public-poi",
+          "meshName": "农家土灶",
+          "fieldName": "农家土灶",
+          "currentPointProtocol": true
+        }
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "id": "A01",
+      "name": "海盗船",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_WEST_PATH",
+      "fieldNode": "FERRIS_WEST_WALK",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A02",
+      "name": "鬼城",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_WEST_PATH",
+      "fieldNode": "AMUSE_WEST_PATH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A03",
+      "name": "碰碰车",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_WEST_PATH",
+      "fieldNode": "AMUSE_WEST_PATH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A04",
+      "name": "摩天轮",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "FERRIS_PLAZA",
+      "fieldNode": "FERRIS_PLAZA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A05",
+      "name": "激战鲨鱼岛",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_WEST_PATH",
+      "fieldNode": "AMUSE_WEST_PATH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A06",
+      "name": "飓风飞椅",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_WEST_PATH",
+      "fieldNode": "AMUSE_CHAIRS",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A07",
+      "name": "霹雳转盘",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A08",
+      "name": "丛林飞鼠",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A09",
+      "name": "花果山漂流",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A10",
+      "name": "欢乐跑马",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A11",
+      "name": "梦幻蘑菇",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A12",
+      "name": "太空漫步",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A13",
+      "name": "自控飞机",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_12_AMUSE_NORTH_A",
+      "fieldNode": "BR_12_AMUSE_NORTH_A",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A14",
+      "name": "儿童游船",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_12_AMUSE_NORTH_A",
+      "fieldNode": "CAROUSEL_BEND",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A15",
+      "name": "旋转木马",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "CAROUSEL_PLAZA",
+      "fieldNode": "CAROUSEL_PLAZA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A16",
+      "name": "欢乐喷球车",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_12_AMUSE_NORTH_A",
+      "fieldNode": "CAROUSEL_NORTH",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A17",
+      "name": "欢乐战城",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A18",
+      "name": "迷你穿梭",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "AMUSE_NORTH_LOOP",
+      "fieldNode": "AMUSE_NORTH_LOOP",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "A19",
+      "name": "迪斯科转盘",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_12_AMUSE_NORTH_A",
+      "fieldNode": "N_GATE_APRON",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W01",
+      "name": "售票处",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_N",
+      "fieldNode": "WATERPARK_TERRACE_MID",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W02",
+      "name": "更衣楼",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_NW",
+      "fieldNode": "WATERPARK_TERRACE_MID",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W03",
+      "name": "水上无动力设施",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_MID",
+      "fieldNode": "WATERPARK_TERRACE_NE",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W04",
+      "name": "永联文体馆",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "SPORTS_HALL_ENTRY",
+      "fieldNode": "SPORTS_HALL_ENTRY",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W05",
+      "name": "螺旋滑梯",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_EAST",
+      "fieldNode": "WATERPARK_TERRACE_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W06",
+      "name": "舞台",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_EAST",
+      "fieldNode": "WATERPARK_TERRACE_PLANT_E",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W07",
+      "name": "海浪池",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_EAST",
+      "fieldNode": "WATERPARK_TERRACE_PLANT_W",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W08",
+      "name": "儿童水寨",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_NW",
+      "fieldNode": "WATERPARK_TERRACE_NW",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W09",
+      "name": "大喇叭",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_NE",
+      "fieldNode": "WATERPARK_TERRACE_NE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W10",
+      "name": "商业区",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "COMMERCIAL_CORRIDOR",
+      "fieldNode": "WATERPARK_SOUTH_GATE",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W11",
+      "name": "滑梯",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_EAST",
+      "fieldNode": "WATERPARK_TERRACE_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W12",
+      "name": "模拟冲浪",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_S",
+      "fieldNode": "WATERPARK_TERRACE_S",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W13",
+      "name": "漂流河",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_NW",
+      "fieldNode": "WATERPARK_TERRACE_NW",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "W14",
+      "name": "总台",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WATERPARK_TERRACE_N",
+      "fieldNode": "WATERPARK_TERRACE_N",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P01",
+      "name": "兔豚鼠",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_06_WORKSHOP_CANAL_B",
+      "fieldNode": "PET_EAST_SHORE",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P02",
+      "name": "海狸鼠",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_06_WORKSHOP_CANAL_B",
+      "fieldNode": "PET_EAST_SHORE",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P03",
+      "name": "海狮表演场",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_EAST",
+      "fieldNode": "PET_SWAN_NE",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P04",
+      "name": "儿童垂钓区",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_SOUTH",
+      "fieldNode": "PET_SWAN_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P05",
+      "name": "小浣熊餐厅",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_EAST",
+      "fieldNode": "PET_SWAN_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P06",
+      "name": "栈桥",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_P06_SHORE",
+      "fieldNode": "PET_P06_SHORE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P07",
+      "name": "荷塘",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_P06_SHORE",
+      "fieldNode": "PET_P06_SHORE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P08",
+      "name": "天鹅湖",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_NE",
+      "fieldNode": "PET_SWAN_NE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P09",
+      "name": "萌兔",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_EAST",
+      "fieldNode": "PET_SWAN_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P10",
+      "name": "狐獴",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_SOUTH",
+      "fieldNode": "PET_SWAN_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P11",
+      "name": "豪猪",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_SOUTH",
+      "fieldNode": "PET_SWAN_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P12",
+      "name": "松鼠猴",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_MONKEY_SOUTH",
+      "fieldNode": "PET_MONKEY_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P13",
+      "name": "土拨鼠",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_MONKEY_SOUTH",
+      "fieldNode": "PET_MONKEY_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P14",
+      "name": "小猪跳水",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_11_AVIARY_BRIDGE_B",
+      "fieldNode": "BR_11_AVIARY_BRIDGE_B",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P15",
+      "name": "百鸟园",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_AVIARY_HUB",
+      "fieldNode": "PET_AVIARY_HUB",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P16",
+      "name": "萌宠商店",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_AVIARY_EAST",
+      "fieldNode": "PET_TRAIN_PLATFORM",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P17",
+      "name": "嘟嘟小火车",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_SOUTH",
+      "fieldNode": "PET_TRAIN_PLATFORM",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P18",
+      "name": "斑马",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SOUTH_SHOW",
+      "fieldNode": "PET_TRAIN_WEST",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P19",
+      "name": "动物表演场",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SOUTH_SHOW",
+      "fieldNode": "PET_TRAIN_TURN",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P20",
+      "name": "管理用房",
+      "nameMatch": true,
+      "publicMesh": false,
+      "publicField": false,
+      "meshNode": "BR_09_SOUTH_CAMP_M_A",
+      "fieldNode": "BR_09_SOUTH_CAMP_M_A",
+      "sameApproach": true,
+      "qrAllowed": false,
+      "story": false,
+      "audio": false
+    },
+    {
+      "id": "P21",
+      "name": "小鸡历险记",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SOUTH_SHOW",
+      "fieldNode": "PET_SOUTH_SHOW",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P22",
+      "name": "马厩",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_RANCH_CENTER",
+      "fieldNode": "PET_RANCH_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P23",
+      "name": "梅花鹿",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WATCHTOWER",
+      "fieldNode": "PET_WATCHTOWER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P24",
+      "name": "欧洲盘羊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_DEER_EAST",
+      "fieldNode": "PET_DEER_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P25",
+      "name": "麋鹿",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_DEER_EAST",
+      "fieldNode": "PET_DEER_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P26",
+      "name": "黇鹿",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SWAN_SOUTH",
+      "fieldNode": "PET_COURTYARD_WEST",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P27",
+      "name": "鸵鸟 鸸鹋",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_MONKEY_SOUTH",
+      "fieldNode": "PET_MONKEY_SOUTH",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P28",
+      "name": "观光塔",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WATCHTOWER",
+      "fieldNode": "PET_WATCHTOWER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P29",
+      "name": "马场",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_RANCH_CENTER",
+      "fieldNode": "PET_RANCH_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P30",
+      "name": "白长角羚",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_SOUTH_SHOW",
+      "fieldNode": "PET_TRAIN_TURN",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P31",
+      "name": "黑帽悬猴",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_AVIARY_HUB",
+      "fieldNode": "BR_11_AVIARY_BRIDGE_B",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P32",
+      "name": "猕猴",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_AVIARY_EAST",
+      "fieldNode": "PET_AVIARY_EAST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P33",
+      "name": "侏儒羊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_10_SWAN_LAKE_B",
+      "fieldNode": "BR_10_SWAN_LAKE_B",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "P34",
+      "name": "陌上小院",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_COURTYARD_WEST",
+      "fieldNode": "PET_COURTYARD_WEST",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G01",
+      "name": "亲水平台",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_NORTH_DECK",
+      "fieldNode": "PET_NORTH_DECK",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G02",
+      "name": "婆罗门鸡",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_NORTH_DECK",
+      "fieldNode": "PET_PLUM_ALLEY",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G03",
+      "name": "孔雀园",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WISTERIA",
+      "fieldNode": "PET_WISTERIA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G04",
+      "name": "爱情墙",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WISTERIA",
+      "fieldNode": "PET_WISTERIA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G05",
+      "name": "松鼠乐园",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_11_AVIARY_BRIDGE_A",
+      "fieldNode": "BR_11_AVIARY_BRIDGE_A",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G06",
+      "name": "紫藤长廊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WISTERIA",
+      "fieldNode": "PET_WISTERIA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G07",
+      "name": "鸽子棚",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WISTERIA",
+      "fieldNode": "BR_11_AVIARY_BRIDGE_A",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G08",
+      "name": "鸽子广场",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_PLAZA_CENTER",
+      "fieldNode": "PET_PLAZA_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G09",
+      "name": "百花球",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_PLAZA_CENTER",
+      "fieldNode": "PET_PLAZA_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G10",
+      "name": "无动力设施",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_PLAZA_CENTER",
+      "fieldNode": "PET_PLAZA_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G11",
+      "name": "水豚",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_PLAZA_CENTER",
+      "fieldNode": "PET_PLAZA_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G12",
+      "name": "滨水栈道",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WHITE_DEER",
+      "fieldNode": "PET_WHITE_DEER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G13",
+      "name": "白鹿园",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_10_SWAN_LAKE_A",
+      "fieldNode": "BR_10_SWAN_LAKE_A",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G14",
+      "name": "六角亭",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_G14_SHORE",
+      "fieldNode": "PET_G14_SHORE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G15",
+      "name": "羊驼",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PET_WISTERIA",
+      "fieldNode": "PET_WISTERIA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "G16",
+      "name": "驼羊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "BR_11_AVIARY_BRIDGE_A",
+      "fieldNode": "BR_11_AVIARY_BRIDGE_A",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C01",
+      "name": "景观亭",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_CERAMIC",
+      "fieldNode": "BR_06_WORKSHOP_CANAL_A",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C02",
+      "name": "农耕长廊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "CAMP_CORRIDOR",
+      "fieldNode": "CAMP_CORRIDOR",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C03",
+      "name": "无动力设施",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "CAMP_MID_S",
+      "fieldNode": "CAMP_MID_S",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C04",
+      "name": "农家土灶",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "CAMP_STOVE_HUB",
+      "fieldNode": "CAMP_STOVE_HUB",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C05",
+      "name": "滨水平台",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "CAMP_STOVE_HUB",
+      "fieldNode": "CAMP_STOVE_HUB",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "C06",
+      "name": "排涝站",
+      "nameMatch": true,
+      "publicMesh": false,
+      "publicField": false,
+      "meshNode": "CAMP_STOVE_HUB",
+      "fieldNode": "CAMP_STOVE_HUB",
+      "sameApproach": true,
+      "qrAllowed": false,
+      "story": false,
+      "audio": false
+    },
+    {
+      "id": "S01",
+      "name": "豆腐坊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_TOFU_INDOOR",
+      "fieldNode": "WORKSHOP_TOFU_DOOR",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S02",
+      "name": "酒坊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_WINE_INDOOR",
+      "fieldNode": "WORKSHOP_WINE_DOOR",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S03",
+      "name": "老味道粉条坊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_NOODLE",
+      "fieldNode": "WORKSHOP_NOODLE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S04",
+      "name": "暨阳书画社",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_NOODLE",
+      "fieldNode": "WORKSHOP_NOODLE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S05",
+      "name": "沙洲春晓",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_PASTRY",
+      "fieldNode": "WORKSHOP_PASTRY",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S06",
+      "name": "永瓷工坊",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_CERAMIC",
+      "fieldNode": "WORKSHOP_CERAMIC",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S07",
+      "name": "物流出入口",
+      "nameMatch": true,
+      "publicMesh": false,
+      "publicField": false,
+      "meshNode": "WORKSHOP_WINE_DOOR",
+      "fieldNode": "WORKSHOP_WINE_DOOR",
+      "sameApproach": true,
+      "qrAllowed": false,
+      "story": false,
+      "audio": false
+    },
+    {
+      "id": "S08",
+      "name": "永联美术馆",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_ART",
+      "fieldNode": "WORKSHOP_WINE_DOOR",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "S09",
+      "name": "永联戏楼",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "WORKSHOP_OPERA",
+      "fieldNode": "WORKSHOP_OPERA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F01",
+      "name": "稻田餐厅",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PADDY_REST_ENTRY",
+      "fieldNode": "PADDY_REST_ENTRY",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F02",
+      "name": "枇杷小院",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "FARM_COURTYARD",
+      "fieldNode": "FARM_COURTYARD",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F03",
+      "name": "牛岛",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "COW_CENTER",
+      "fieldNode": "COW_CENTER",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F04",
+      "name": "无动力设施",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "FARM_EAST_FORK",
+      "fieldNode": "N_MAGNOLIA_END",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F05",
+      "name": "无动力设施",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "FARM_SOUTH_SHADE",
+      "fieldNode": "FARM_SOUTH_SHADE",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F06",
+      "name": "紫玉兰大道",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "N_PLAZA_S",
+      "fieldNode": "N_MAGNOLIA_START",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F07",
+      "name": "农耕谚语林",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "N_MAGNOLIA",
+      "fieldNode": "N_MAGNOLIA",
+      "sameApproach": true,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    },
+    {
+      "id": "F08",
+      "name": "湿地",
+      "nameMatch": true,
+      "publicMesh": true,
+      "publicField": true,
+      "meshNode": "PADDY_REST_ENTRY",
+      "fieldNode": "N_GATE_APRON",
+      "sameApproach": false,
+      "qrAllowed": true,
+      "story": true,
+      "audio": true
+    }
+  ],
+  "sources": {
+    "src/merchants.mjs": "a86ab3e27fbb647f92e9df584a5a6821ba3f72d38f166cac9ccce997011a91c6",
+    "src/main.js": "68303ad40f2c46d8738f2a4f169e16891e16f044917d59b8324b81e06ae97164",
+    "src/app.js": "d10fe8f058454f392ca3627b80882d900b45d5af5992cc7dd1ea452f8ed58f52",
+    "src/pure/journey.js": "4fd8a0bd9c50b530e12fdb7916cd832ab83c6bb82adfadf3626083384f1ffe08",
+    "src/pure/field-code.mjs": "e97aac33a02c95f8d58d0a879342223105feca288f1440be7e7d51cc347476e0",
+    "src/pure/onsite.js": "3503d479db12d18b25c0236ae67019c0920ce8e3df7ae2147dc248c3315491c1",
+    "src/pure/explore-data.mjs": "49c7ae06b64785062f6d882f09bffdfac1188c48c1c7c5144b45ff3012b2001d",
+    "src/pure/visitor.js": "a0b998141c55e45396afb4de693d35f9130da8bbed4e6d007b9b55cb59078883",
+    "src/pure/recommend.mjs": "304d8762d7cca25f388233b5df89f50c733c85da69a34440671a0afb9bbb6016",
+    "src/yanxue.js": "9d9ddf5b0128e5ae4c76351d7539b29da569adcf4bf0c43e3f88a7f9e8191e95",
+    "src/yanxue-bridge.mjs": "14eeed0b05f612fbcd2972e66dc6698274a2bad0b244cd7252403da443ceb871",
+    "src/trip-planner.mjs": "3ac2e6d0b54db21e1cba6b06d53a922824fe74cf347541d4a5541e7baa39fddd",
+    "server.mjs": "1c74e4ca5eb25e886087b0a78a37113874921ca14007a6b7320469b379a2a9cb",
+    "public/vr/site.json": "e184f78eda48606a7d95affaec8761fe3f1094a5336b59877cf46a2fee0d6c4a",
+    "public/data/park_spatial_contract.json": "a5887d895c5aafa5acbaa022c83775206027e4032446a36deb602d45a7f83ab2",
+    "public/data/yanxue_routes.json": "a2095c3489a0c8e50f82579b29ad11445c5200fb17d2c65168adecfb0f53fccb",
+    "public/vr/yanxue_routes.json": "a2095c3489a0c8e50f82579b29ad11445c5200fb17d2c65168adecfb0f53fccb"
+  }
+}

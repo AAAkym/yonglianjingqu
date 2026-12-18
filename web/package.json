@@ -5,9 +5,23 @@
   "main": "server.mjs",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:vr": "node scripts/build-pure.mjs",
+    "start:vr": "node pure-server.mjs --port 8782 --open",
+    "test:vr": "node --test scripts/pure.test.mjs",
+    "test:vr:browser": "node scripts/accept-pure.mjs",
+    "test:vr:fps": "node scripts/performance-pure.mjs",
     "start": "node server.mjs",
-    "test": "node --test scripts/*.test.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "test": "node --test --test-concurrency=2 scripts/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "start:guide": "node server.mjs --port 8790 --open",
+    "build:atlas": "node scripts/park-atlas.mjs && node scripts/park-paper.mjs",
+    "build:lite": "node scripts/park-lite.mjs",
+    "build:cards": "node scripts/study-cards.mjs",
+    "build:scenes": "node scripts/park-postcards.mjs",
+    "build:index": "node guide/retrieval.mjs --build-index",
+    "test:guide": "node --test scripts/journal.test.mjs",
+    "check:guide": "node scripts/check-guide.mjs",
+    "check:online": "node scripts/check-guide.mjs --online"
   },
   "keywords": [],
   "type": "module",
@@ -18,7 +32,14 @@
     "@gltf-transform/functions": "^4.5.1",
     "draco3dgltf": "^1.5.9",
     "esbuild": "^0.28.2",
+    "leaflet": "1.9.4",
     "three": "^0.187.0",
     "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "meshoptimizer": "1.2.0",
+    "playwright": "1.64.1",
+    "sharp": "0.35.6"
   }
 }
