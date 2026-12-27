@@ -5,24 +5,55 @@ const errors = []
 addEventListener('error', (e) => errors.push(e.message))
 addEventListener('unhandledrejection', (e) => errors.push(String(e.reason)))
 async function start() {
-  const park = new Park(await (await fetch('./data/park_spatial_contract.json')).json())
-  const engine = new Engine(park, document.querySelector('#park'), errors)
-  await engine.load((msg) => (document.querySelector('#progress').textContent = msg))
+  const response = await fetch('./data/park_spatial_contract.json')
+  if (!response.ok) throw new Error('Missing 3D map')
+  const park = new Park(await response.json())
+  const compact = response.headers.get('X-Park-Texture-Budget') === 'compact'
+  const engine = new Engine(park, document.querySelector('#park'), errors, compact)
+  const canvas = document.getElementById('park')
+  const loading = document.getElementById('loading')
+  const recovery = document.getElementById('recovery')
+  const progress = document.getElementById('progress')
+  let lost = false, ready = false
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault()
+    lost = true
+    loading.hidden = recovery.hidden = false
+    progress.textContent = '图形资源暂时不可用，正在等待浏览器恢复。'
+  })
+  canvas.addEventListener('webglcontextrestored', () => {
+    lost = false
+    loading.hidden = ready
+    recovery.hidden = true
+    progress.textContent = '正在载入园区 3D 模型'
+  })
+  await engine.load(msg => { if (!lost) progress.textContent = msg })
+  if (engine.lite) {
+    // Give temporary geometry and image buffers a chance to retire before the first GPU upload.
+    if (!lost) progress.textContent = '准备园区画面'
+    await new Promise(resolve => setTimeout(resolve, 400))
+  }
   const app = new App(engine)
+  const scene = new URLSearchParams(location.search).get('scene')
+  if (scene) app.sceneView(scene, true)
   let last = performance.now()
   function tick(now) {
     const dt = Math.max(0, (now - last) / 1000)
     last = now
-    app.tick(dt)
-    engine.render(dt)
+    if (!lost && !document.hidden) {
+      app.tick(dt)
+      engine.render(dt)
+    }
     requestAnimationFrame(tick)
   }
   tick(last)
-  document.getElementById('loading').hidden = true
+  ready = true
+  loading.hidden = !lost
   document.getElementById('ui').hidden = false
   window.__YONGLIAN_APP__ = app.api()
 }
 start().catch((e) => {
   console.error(e)
-  document.querySelector('#progress').textContent = e.message
+  document.querySelector('#progress').textContent = '3D 场景未能加载，请尝试轻量模式或检查浏览器的图形加速。'
+  document.querySelector('#recovery').hidden = false
 })

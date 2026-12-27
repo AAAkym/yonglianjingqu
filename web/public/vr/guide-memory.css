@@ -1,0 +1,16 @@
+#guide-summary{margin:0 0 10px}
+#panel .memory-line{display:flex;justify-content:space-between;width:100%;min-height:34px;padding:4px 0;color:var(--ink);text-align:left}
+#panel .memory-line span{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#panel .memory-line strong{color:var(--blue);font-size:13px}
+#panel .memory-line svg{width:16px;height:16px;color:var(--blue)}
+#panel .memory-summary{display:block;padding-bottom:3px;line-height:1.5}
+#guide-memory .avoid-line{display:flex;gap:7px;align-items:center}
+#guide-memory .avoid-line button{flex-shrink:0}
+#guide-memory #avoided:empty{display:none}
+#panel #guide-memory .choice{font-size:12px;line-height:1.4}
+#panel #guide-memory .interests label span{min-height:36px}
+#panel .memory-history{padding:0;margin:0;list-style:none}
+#panel .memory-history li{padding:8px 0;border-bottom:1px solid var(--border);line-height:1.6}
+#panel .memory-history p:first-of-type{color:var(--blue);margin-bottom:2px}
+#panel .memory-forget{padding:12px 0 5px;color:#aa372c;background:none}
+@media(max-width:360px){#panel #guide-memory .interests{grid-template-columns:repeat(2,1fr)}}

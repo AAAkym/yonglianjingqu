@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 155" width="696" height="155" role="img" aria-label="网兜左右摆动、沿点击方向放网、收网带回虚拟小河豚">
+<defs>
+ <g id="panel"><rect width="226" height="155" rx="5" fill="#f0f4f6"/><path d="M0 77 Q45 70 99 76 T226 75 V155H0Z" fill="#d5ecea"/><circle cx="108" cy="39" r="4" fill="#173e58"/></g>
+ <g id="fish" stroke="#125d62" stroke-width="1.5" stroke-linejoin="round"><path d="M-12 1 -20 -5 -20 6Z" fill="#e88954"/><path d="M-11 -4 -12 -12 -4 -10 0 -16 5 -10 12 -11 11 -4Q17 1 10 9Q0 17 -10 9Q-16 5 -11 -4" fill="#7be0bb"/><path d="M-8 6 Q0 0 10 5 Q5 14 -5 10Z" fill="#fff6df" stroke="none"/><circle cx="6" cy="-2" r="1.8" fill="#173e58" stroke="none"/></g>
+ <g id="net" stroke="#16435b" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-21 0Q-18 38 0 38Q18 38 21 0"/><path d="M-17 12Q0 21 17 12M-13 25Q0 31 13 25M0 4V38M-11 4L-7 34M11 4L7 34" opacity=".42" stroke-width="1.25"/><ellipse rx="21" ry="5" fill="#d5ecea"/></g>
+ <g id="arrow"><path d="M0 0H24M18 -5L24 0 18 5" stroke="#a54825" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+</defs>
+<g font-family="Microsoft YaHei, sans-serif" fill="#173e58" font-weight="bold" font-size="14">
+ <use href="#panel"/><text x="13" y="22">01　观察摆动</text>
+ <path d="M108 39L83 63" stroke="#16435b" stroke-width="2"/><use href="#net" transform="translate(83 63) rotate(37) scale(.78)"/>
+ <path d="M51 58Q106 103 162 58M152 58H162V68" stroke="#a54825" stroke-width="1.9" stroke-dasharray="5 3" fill="none"/>
+ <use href="#fish" x="124" y="121"/><use href="#arrow" x="150" y="121"/>
+ <g transform="translate(235 0)"><use href="#panel"/><text x="13" y="22">02　点击放网</text>
+ <path d="M108 39L151 94" stroke="#16435b" stroke-width="2.4"/><use href="#net" transform="translate(151 94) rotate(-37)"/>
+ <use href="#fish" x="147" y="125"/><use href="#arrow" transform="translate(107 62) rotate(52)"/>
+ </g>
+ <g transform="translate(470 0)"><use href="#panel"/><text x="13" y="22">03　收网捕获</text>
+ <path d="M108 39V54" stroke="#16435b" stroke-width="2.4"/><use href="#net" x="108" y="54"/><use href="#fish" transform="translate(108 74) scale(.81)"/>
+ <use href="#arrow" transform="translate(150 90) rotate(-90)"/><path d="M97 103Q108 108 119 103M90 114Q108 122 126 114" fill="none" stroke="#6daba8" stroke-width="1.6"/></g>
+</g></svg>

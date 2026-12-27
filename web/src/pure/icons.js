@@ -1,4 +1,7 @@
 const paths={
+ scan:'<path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4m-1-3h18"/>',
+ share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M4 10h16m-12 5 3 2 5-4"/>',
  voice:'<path d="M3 16v-4a9 9 0 0 1 18 0v4M3 12h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
  spark:'<path d="M10 3c1.2 5.9 2.5 7.5 8 9-5.5 1.4-6.8 3-8 9-1.4-6-2.6-7.6-8-9 5.4-1.5 6.6-3.1 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4"/>',

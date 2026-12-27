@@ -1,3 +1,4 @@
+import {PageUploads} from './detail.mjs'
 import {
   Color, Data3DTexture, DataArrayTexture, DynamicDrawUsage, Float32BufferAttribute, GLSL3,
   BufferGeometry, WebGLRenderTarget, HalfFloatType, NearestFilter,
@@ -170,6 +171,7 @@ export class Field {
     const depth=Math.ceil(spec.total/65536)
     if(gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS)<depth)throw Error('设备纹理容量不足')
     this.spec=spec
+    this.uploads=spec.pages?new PageUploads():null
     this.renderer=renderer
     this.scene=new Scene()
     this.error=onError
@@ -210,11 +212,13 @@ export class Field {
     this.worker.onerror=(e)=>onError(e.message||'高斯排序失败')
     this.worker.onmessage=({data})=>{
       if(data.type==='records'){
-        uploadTile(renderer,atlas,data.data,data.offset)
+        if(this.uploads&&data.offset>=spec.count[0])this.uploads.stage(data.offset,data.data)
+        else uploadTile(renderer,atlas,data.data,data.offset)
         this.stats.received=data.received
       }else if(data.type==='sorted'){
         // Defer buffer upload until an actual draw. Several input events may
         // arrive while an XR compositor or another frame is still in flight.
+        this.uploads?.commit()
         this.pending=data
       }else if(data.type==='error')onError(data.message)
     }
@@ -251,6 +255,7 @@ export class Field {
     if(this.pending){
       const {ids,levels,complete,revision,ms,backend}=this.pending
       this.pending=null
+      this.uploads?.flush((data,offset)=>uploadTile(r,this.atlas,data,offset))
       this.order.array.set(ids)
       this.order.clearUpdateRanges()
       if(ids.length)this.order.addUpdateRange(0,ids.length)
@@ -280,6 +285,7 @@ export class Field {
     this.worker.onmessage=null
     this.worker.onerror=null
     this.worker.terminate()
+    this.uploads?.clear()
     this.pending=null
     this.hdr?.dispose()
     this.atlas.dispose()

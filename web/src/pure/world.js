@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Field} from './field.js'
+import {detailAtlas,detailBudget,displayRatio} from './detail.mjs'
 import {exitAtlas} from './sort.mjs'
 import {Collider} from './physics.mjs'
 import {Workshops} from './rooms.js'
@@ -31,12 +32,16 @@ export class World {
     this.base=new URL('/vr/',location.href).href
     const renderer=this.renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,
       powerPreference:'high-performance',preserveDrawingBuffer:false,stencil:false})
-    renderer.setPixelRatio(1)
     renderer.outputColorSpace=T.SRGBColorSpace
     renderer.autoClear=false
     renderer.info.autoReset=false
     const gl=renderer.getContext()
     this.gpu=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||gl.RENDERER)
+    const params=new URLSearchParams(location.search),level=params.get('quality')
+    this.sceneOnly=params.get('view')==='scene'&&!['tab','tour','spot','checkin','shared'].some(k=>params.has(k))
+    this.small=innerWidth<700||/SwiftShader|llvmpipe/i.test(this.gpu)
+    this.quality=['overview','full','auto','lite'].includes(level)?level:'lite'
+    this.lite=['overview','lite'].includes(this.quality)
     this.camera=new T.PerspectiveCamera(48,1,.12,2400)
     this.camera.rotation.order='YXZ'
     this.resize()
@@ -45,9 +50,6 @@ export class World {
     this.cursor=new T.Vector2()
     this.ray=new T.Raycaster()
     this.mode='air'
-    const level=new URLSearchParams(location.search).get('quality')
-    this.lite=level==='lite'||(!level&&(innerWidth<700||/SwiftShader|llvmpipe/i.test(this.gpu)))
-    this.quality=this.lite?'overview':level==='full'?'full':'auto'
     this.route=null
     this.nav=null
     this.room=null
@@ -73,7 +75,8 @@ export class World {
   emit(event,...args){return (this.events[event]??idle)(...args)}
   createField(spec){
     // The v2 bundle begins with one contiguous, complete overview stream.
-    const data=this.lite?{...spec,total:spec.count[0],gaussians:spec.count[0],overviewOnly:true}:spec
+    const pages=detailBudget(this.quality,innerWidth,this.gpu)
+    const data=this.lite?detailAtlas(spec,pages):spec
     return new Field(this.renderer,data,this.base,e=>this.emit('error',e))
   }
   async resumeOutside(){
@@ -110,7 +113,8 @@ export class World {
     const colliderStart=siteP.then(({data:site,headers})=>{
       const park=new PurePark(site)
       const hasBvh=headers.get('X-Collider-BVH')==='1'
-      earlyCollider=Collider.load(this.base,park,hasBvh)
+      this.loadCollider=()=>Collider.load(this.base,park,hasBvh)
+      if(!this.sceneOnly)earlyCollider=this.loadCollider()
       return {site,park}
     })
     let spec,views,site,park
@@ -130,12 +134,17 @@ export class World {
     this.envelope=new Envelope(views)
     this.street=verifiedStreet(site,spec,this.envelope)
     this.field=earlyField
-    this.workshops=new Workshops(this.base,this.park,this.lite)
+    this.workshops=new Workshops(this.base,this.park,this.quality==='overview'||this.small)
     this.place(this.envelope.poses[this.home])
     this.emit('stage','解码实拍高斯')
     this.renderer.setAnimationLoop(t=>this.frame(t))
     this.emit('data',this.park,spec)
-    this.collider=await earlyCollider
+    if(!this.sceneOnly)await this.enableNavigation(earlyCollider)
+  }
+  async enableNavigation(pending){
+    if(this.live)return
+    this.collider=await (pending||this.loadCollider())
+    this.sceneOnly=false
     this.layers=new Layers(this.collider)
     this.live=true
     this.emit('ready',this.park)
@@ -144,7 +153,8 @@ export class World {
     if(this.renderer.xr.isPresenting)return
     this.staticFrame=false
     const w=Math.max(1,this.canvas.clientWidth),h=Math.max(1,this.canvas.clientHeight)
-    this.renderer.setSize(w,h,false)
+    const ratio=displayRatio(w,h,window.devicePixelRatio,this.quality)
+    this.renderer.setDrawingBufferSize(w,h,ratio)
     this.camera.aspect=w/h
     this.camera.updateProjectionMatrix()
     if(this.mode==='street'&&!this.tween)this.place(cameraCrop(this.anchor,w/h,this.snapshot()))
@@ -472,7 +482,7 @@ export class World {
   key(name,on){
     if(!name)return
     if(!on){this.keys.delete(name);return}
-    if(!this.live||this.busy)return
+    if((!this.live&&!this.sceneOnly)||this.busy)return
     this.interrupt()
     this.keys.add(name)
   }
@@ -487,7 +497,7 @@ export class World {
     this.place(this.mode==='street'?cameraCrop(this.anchor,this.camera.aspect,frame):frame)
   }
   step(dt){
-    if(!this.live||this.busy)return
+    if((!this.live&&!this.sceneOnly)||this.busy)return
     const axis=(a,b)=>Number(this.keys.has(a))-Number(this.keys.has(b))
     const speed=(this.keys.has('fast')?2.25:1)*(this.mode==='air'?Math.max(7,this.camera.position.y*.43):1.65)
     const input=V(axis('right','left'),this.mode==='air'?axis('up','down'):0,axis('forward','back'))

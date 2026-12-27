@@ -10,7 +10,8 @@ export async function warmPark(all=false){
   const begin=performance.now()
   const json=async path=>JSON.parse(await readFile(new URL(path,base),'utf8'))
   const spec=await json('vr/stream.json'),camera=(await json('vr/cameras.json'))[1325]
-  const files=['pure.html','vr/guide.js','vr/sort-worker.js','vr/volume-worker.js','vr/site.json',
+  const files=['vr/onsite.html','vr/onsite.js','vr/onsite.css','vr/journey.css','vr/field-link.css',
+    'vr/explore.css','vr/guide-memory.css','vr/jsQR.js','pure.html','vr/guide.js','vr/sort-worker.js','vr/volume-worker.js','vr/site.json',
     'vr/tiles/overview.gsz','vr/park_gs_collider.bvh','vr/park_gs_collider.glb','vr/park.dem.gz','vr/bridges.dem.gz',
     'field/source/island.jpg','field/source/canal.jpg','field/source/lake.jpg','field/audio/F03.mp3','field/audio/A04.mp3']
   const pos=camera.center

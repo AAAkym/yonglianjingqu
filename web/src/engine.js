@@ -14,6 +14,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { makeWater, wetMirror, patch, atmosphere, uniform } from './shaders.js'
 import { preview } from './preview.js'
 import { Ground } from './physics.js'
+import { installParkTextures, smallBitmap } from './park-textures.js'
 
 const V = T.Vector3,
   C = T.Color
@@ -225,8 +226,32 @@ function classifyDetail(o, key, rooms) {
     o.layers.set(1)
   }
 }
+// Trim immutable vertex buffers before batching. Positions and tiled UVs
+// remain floating point. Keep the original data on full-quality desktops.
+function compactAttributes(root) {
+  const seen = new Set()
+  root.traverse((o) => {
+    const g = o.geometry
+    if (!o.isMesh || o.isSkinnedMesh || seen.has(g)) return
+    seen.add(g)
+    if (g.index?.array instanceof Uint32Array && g.attributes.position.count < 65536)
+      g.setIndex(new T.BufferAttribute(new Uint16Array(g.index.array), 1))
+    for (const name of ['normal', 'uv1']) {
+      const a = g.attributes[name]
+      if (!a || a.isInterleavedBufferAttribute || a.normalized || !(a.array instanceof Float32Array)) continue
+      const signed = name === 'normal'
+      if (!signed && a.array.some((x) => x < 0 || x > 1)) continue
+      const packed = signed ? new Int8Array(a.array.length) : new Uint16Array(a.array.length)
+      const scale = signed ? 127 : 65535
+      for (let i = 0; i < packed.length; ++i)
+        packed[i] = Math.round(Math.max(-1, Math.min(1, a.array[i])) * scale)
+      g.setAttribute(name, new T.BufferAttribute(packed, a.itemSize, true))
+    }
+  })
+}
+
 export class Engine {
-  constructor(park, canvas, errors) {
+  constructor(park, canvas, errors, compact = false) {
     this.errors = errors
     this.park = park
     const renderer = (this.renderer = new T.WebGLRenderer({
@@ -236,7 +261,6 @@ export class Engine {
     }))
     renderer.outputColorSpace = T.SRGBColorSpace
     renderer.toneMapping = T.ACESFilmicToneMapping
-    renderer.shadowMap.enabled = true
     renderer.shadowMap.type = T.PCFShadowMap
     renderer.info.autoReset = false
     renderer.debug.onShaderError = (gl, program, vs, fs) => {
@@ -250,6 +274,11 @@ export class Engine {
     const gl = renderer.getContext(),
       debug = gl.getExtension('WEBGL_debug_renderer_info')
     this.gpu = gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+    const quality = new URLSearchParams(location.search).get('quality')
+    this.compact = compact
+    this.software = /SwiftShader|llvmpipe|software rasterizer|Microsoft Basic Render/i.test(this.gpu)
+    this.lite = quality === 'lite' || this.software || (quality !== 'full' && (compact || (navigator.deviceMemory ?? 8) <= 4))
+    renderer.shadowMap.enabled = !this.software
     this.scene = new T.Scene()
     this.camera = new T.PerspectiveCamera(48, 1, 0.12, 3600)
     this.camera.layers.enable(1)
@@ -304,13 +333,20 @@ export class Engine {
     this.setupPost()
   }
   setupPost() {
-    const w = innerWidth,
-      h = innerHeight
+    const w = this.lite ? 1 : innerWidth,
+      h = this.lite ? 1 : innerHeight
     const rt = new T.WebGLRenderTarget(w, h, {
       type: T.HalfFloatType,
       depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType),
     })
     const composer = (this.composer = new EffectComposer(this.renderer, rt))
+    composer.addPass(new RenderPass(this.scene, this.camera))
+    if (!this.lite) this.addEffects(composer, rt, w, h)
+    composer.addPass(new OutputPass())
+    this.resize()
+    addEventListener('resize', () => this.resize())
+  }
+  addEffects(composer, rt, w, h) {
     const ao = (this.ao = new GTAOPass(
       this.scene,
       this.camera,
@@ -321,32 +357,33 @@ export class Engine {
     ))
     ao.blendIntensity = 0.62
     this.bloom = new UnrealBloomPass(new T.Vector2(w, h), 0.11, 0.36, 1.65)
-    for (const p of [
-      new RenderPass(this.scene, this.camera),
-      ao,
-      this.bloom,
-      new SMAAPass(),
-      new OutputPass(),
-    ])
-      composer.addPass(p)
-    this.resize()
-    addEventListener('resize', () => this.resize())
+    composer.addPass(ao)
+    composer.addPass(this.bloom)
+    composer.addPass(new SMAAPass())
   }
   resize() {
-    const w = innerWidth,
-      h = innerHeight
+    const scale = this.lite
+      ? Math.min(1, Math.sqrt((this.software ? 480000 : 920000) / (innerWidth * innerHeight)))
+      : 1
+    const w = Math.max(1, Math.round(innerWidth * scale)),
+      h = Math.max(1, Math.round(innerHeight * scale))
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
     this.composer.setSize(w, h)
-    this.ao.setSize(Math.ceil(w * this.quality), Math.ceil(h * this.quality))
-    this.bloom.setSize(Math.ceil(w * 0.65), Math.ceil(h * 0.65))
+    this.ao?.setSize(Math.ceil(w * this.quality), Math.ceil(h * this.quality))
+    this.bloom?.setSize(Math.ceil(w * 0.65), Math.ceil(h * 0.65))
   }
   async load(progress) {
     const { scene, renderer, park, uniforms: u } = this
     const catalog = await (await fetch('./assets/catalog.json')).json()
-    const draco = new DRACOLoader().setDecoderPath('./draco/').setWorkerLimit(3)
+    const lite = this.lite
+    const draco = new DRACOLoader().setDecoderPath('./draco/').setWorkerLimit(lite ? 1 : 2)
     const loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder)
+    const small = lite && (this.compact || navigator.deviceMemory <= 2 || (this.software && innerWidth < 720))
+    const budget = installParkTextures(loader, lite, this.errors, small ? 256 : 512)
+    this.textureStats = budget.stats
+    const textureStats = this.textureStats
     const textures = new Map(),
       pending = [],
       tl = new T.TextureLoader()
@@ -355,7 +392,21 @@ export class Engine {
       if (!textures.has(key)) {
         const url = './assets/' + folder + '/' + name + '.webp'
         let map
-        if (channel === 1 && name.startsWith('ao_') && typeof OffscreenCanvas !== 'undefined') {
+        if (lite && typeof createImageBitmap === 'function') {
+          map = new T.Texture()
+          pending.push(budget.enqueue(async () => {
+            const sky = name.startsWith('jiangnan_sky')
+            try {
+              map.image = await smallBitmap(url, sky ? 1024 : small ? 256 : 512, !channel)
+              map.needsUpdate = true
+            } catch (error) {
+              // Baked light and AO are optional. Missing maps are detached below.
+              if (channel !== 1) throw error
+              textureStats.missingBakes = (textureStats.missingBakes || 0) + 1
+              console.warn('烘焙贴图暂不可用', url, error)
+            }
+          }))
+        } else if (channel === 1 && name.startsWith('ao_') && typeof OffscreenCanvas !== 'undefined') {
           map = loadOcclusion(url, pending)
         } else {
           let resolve
@@ -366,7 +417,7 @@ export class Engine {
         if (srgb) map.colorSpace = T.SRGBColorSpace
         if (!channel) map.wrapS = map.wrapT = T.RepeatWrapping
         if (name.startsWith('jiangnan_sky')) map.wrapT = T.ClampToEdgeWrapping
-        map.anisotropy = 4
+        map.anisotropy = lite ? 1 : 4
         map.channel = channel
         if (channel === 1) map.flipY = false
         textures.set(key, map)
@@ -375,16 +426,25 @@ export class Engine {
     }
     const ripple = texture('water_ripple_normal')
     const fallbackSky = texture('jiangnan_sky_4k', true)
+    if (lite) {
+      // Decode the shared lightmaps before Draco reaches its peak memory usage.
+      // The same texture keys are reused by bakedMaps during material setup.
+      for (const file of catalog.lightmaps || []) {
+        if (/^(ao|lm)_.+\.webp$/.test(file))
+          texture(file.slice(0, -5), file.startsWith('lm_'), 1, 'lightmaps')
+      }
+      await Promise.all(pending)
+    }
     this.skies = {}
     for (const id of Object.keys(presets)) {
       const key = 'jiangnan_sky_' + id
-      const hdr = catalog.probes?.includes(key + '_2k.hdr') ? key + '_2k' : null
-      const dome = catalog.probes?.includes(key + '_4k.hdr') ? key + '_4k' : null
-      const sky = !dome && catalog.textures.includes(key + '_4k.webp')
+      const hdr = !lite && catalog.probes?.includes(key + '_2k.hdr') ? key + '_2k' : null
+      const dome = !lite && catalog.probes?.includes(key + '_4k.hdr') ? key + '_4k' : null
+      const sky = !lite && !dome && catalog.textures.includes(key + '_4k.webp')
         ? texture(key + '_4k', true) : fallbackSky
       this.skies[id] = { sky, hdr, dome }
     }
-    if (catalog.lightmaps?.includes('gi_manifest.json')) {
+    if (!lite && catalog.lightmaps?.includes('gi_manifest.json')) {
       const manifest = await (await fetch('./assets/lightmaps/gi_manifest.json')).json()
       const zones = Object.values(manifest.zones).filter(
         (z) => !z.file.includes('yonglian_town') && catalog.lightmaps.includes(z.file),
@@ -421,24 +481,37 @@ export class Engine {
     const root = (this.root = new T.Group())
     this.models = []
     this.fallback = []
-    const missing = await Promise.all(
-      files.map(async (file) => {
+    const missing = []
+    const labels = ['河岸与桥梁', '作坊与戏台', '乐园设施', '水上乐园与林木', '永联小镇']
+    try {
+      // Let each GLB parser and its compressed buffers retire before reading
+      // the next one. Only the scene nodes and shared image Sources survive.
+      for (const [i, file] of files.entries()) {
+        progress('载入' + labels[i] + '　' + (i + 1) + ' / ' + files.length)
         if (catalog.models.includes(file)) {
           try {
-            const asset = await loader.loadAsync('./assets/models/' + file)
-            root.add(asset.scene)
+            const { scene: part } = await loader.loadAsync('./assets/models/' + file)
+            if (lite) compactAttributes(part)
+            root.add(part)
             this.models.push(file)
-            return false
+            missing.push(false)
+            continue
           } catch (e) {
             this.errors.push(file + ' ' + e.message)
           }
         }
         this.fallback.push(file)
-        return true
-      }),
-    )
-    draco.dispose()
+        missing.push(true)
+      }
+    } finally {
+      budget.clear()
+      draco.dispose()
+    }
     if (missing.slice(0, 4).some(Boolean)) root.add(preview(park, missing, texture))
+    if (lite) {
+      // Let the decoder worker finish terminating before building collision and render buffers.
+      await new Promise(resolve => setTimeout(resolve, 80))
+    }
     scene.add(root)
     root.updateMatrixWorld(true)
     this.imageReuse = shareImageSources(root)
@@ -470,6 +543,8 @@ export class Engine {
       const mats = [].concat(o.material)
       const label = classify(o, mats[0])
       classifyDetail(o, label, this.rooms)
+      if (lite && /Crown_Foliage|Pan_and_roll_tiles|roof_|tile_rim|eave_rafters|lantern|Skyline_|Tree_Crown|Flying_corners_and_drip_tiles/i.test(label))
+        o.userData.noCollision = true
       for (const r of this.rooms) {
         if (r.source || !label.includes(r.room.id)) continue
         if (/Cauldron_and_bamboo_steamers|Steamer_copper_condenser/i.test(label))
@@ -535,7 +610,7 @@ export class Engine {
           mat.clearcoatRoughness = Math.max(0.41, mat.clearcoatRoughness || 0)
           mat.clearcoat = Math.min(0.13, mat.clearcoat || 0)
         }
-        if (mat.map) mat.map.anisotropy = 4
+        if (mat.map) mat.map.anisotropy = lite ? 1 : 4
         patch(mat, wet, sway, u, grass)
         patched.set(hash, mat)
         return mat
@@ -547,7 +622,7 @@ export class Engine {
     this.batched = this.models.length ? leaves + batchStatic(root, this.motion) : 0
     this.updateCabins = batchCabins(this.motion)
     this.updateCabins()
-    this.updateDetail = await distanceDetail(root)
+    this.updateDetail = lite ? null : await distanceDetail(root)
     this.details = []
     root.traverseVisible((o) => {
       if (!o.isMesh) return
@@ -573,9 +648,9 @@ export class Engine {
       if (!entry.env) {
         if (!fallbackEnv) {
           const reduced = document.createElement('canvas')
-          reduced.width = 1024
-          reduced.height = 512
-          reduced.getContext('2d').drawImage(fallbackSky.image, 0, 0, 1024, 512)
+          reduced.width = lite ? 256 : 1024
+          reduced.height = reduced.width / 2
+          reduced.getContext('2d').drawImage(fallbackSky.image, 0, 0, reduced.width, reduced.height)
           const source = new T.CanvasTexture(reduced)
           source.colorSpace = T.SRGBColorSpace
           fallbackEnv = pmrem.fromEquirectangular(source).texture
@@ -615,10 +690,14 @@ export class Engine {
       base_ground_y_m: base,
     } = park.data.coordinate_system
     for (const [id, [x, z, height]] of Object.entries(outdoorProbes)) {
-      if (!catalog.probes?.includes(id + '.hdr') || this.probes.length >= 5) continue
+      if (lite || !catalog.probes?.includes(id + '.hdr') || this.probes.length >= 5) continue
       this.probes.push({ id, center: new V((x - ox) * scale, base + height, (z - oz) * scale) })
     }
     for (const p of this.probes) {
+      if (lite) {
+        p.texture = fallbackEnv
+        continue
+      }
       if (catalog.probes?.includes(p.id + '.hdr')) p.texture = await hdrEnvironment(pmrem, p.id)
       if (!p.texture) {
         const background = scene.background
@@ -635,28 +714,44 @@ export class Engine {
       }
     }
     pmrem.dispose()
-    this.water = makeWater(
-      renderer,
-      scene,
-      this.camera,
-      park.data.coordinate_system.water_level_y_m,
-      ripple,
-      u,
-    )
-    this.mirror = wetMirror(
-      scene,
-      renderer,
-      this.camera,
-      park.data.coordinate_system.base_ground_y_m + 0.05,
-      u,
-    )
+    if (lite) {
+      // A single animated normal-mapped surface avoids re-rendering the
+      // full town for the reflected camera and the shore depth map.
+      ripple.repeat.set(200, 200)
+      this.water = new T.Mesh(
+        new T.PlaneGeometry(2500, 2500),
+        new T.MeshStandardMaterial({
+          color: 0x477b75, roughness: 0.28, metalness: 0.16,
+          normalMap: ripple, normalScale: new T.Vector2(0.22, 0.22),
+        }),
+      )
+      this.water.rotation.x = -Math.PI / 2
+      this.water.position.y = park.data.coordinate_system.water_level_y_m
+      scene.add(this.water)
+    } else {
+      this.water = makeWater(
+        renderer,
+        scene,
+        this.camera,
+        park.data.coordinate_system.water_level_y_m,
+        ripple,
+        u,
+      )
+      this.mirror = wetMirror(
+        scene,
+        renderer,
+        this.camera,
+        park.data.coordinate_system.base_ground_y_m + 0.05,
+        u,
+      )
+    }
     this.rain = atmosphere(scene, park, u)
     this.suns = [43, 362].map((span, i) => {
       const light = new T.DirectionalLight(0xffffff, 1)
-      light.castShadow = true
+      light.castShadow = !this.software && (!lite || i === 1)
       light.shadow.autoUpdate = false
       light.shadow.needsUpdate = true
-      light.shadow.mapSize.setScalar(i ? 3072 : 2048)
+      light.shadow.mapSize.setScalar(lite ? 1024 : i ? 3072 : 2048)
       Object.assign(light.shadow.camera, {
         left: -span,
         right: span,
@@ -759,7 +854,7 @@ export class Engine {
     const daylight = u.uDay.value,
       night = 1 - daylight
     this.visitors(t, dt)
-    this.updateDetail(camera.position)
+    this.updateDetail?.(camera.position)
     const fixtureTarget = { day: 0, sunset: 0.48, rain: 0.22, night: 1 }[this.weather]
     this.fixturePower += (fixtureTarget - this.fixturePower) * k
     const lanterns = this.fixturePower
@@ -828,7 +923,8 @@ export class Engine {
       l.intensity = i % 2 ? 11 * lanterns : (28 + 10 * lanterns) * (1 + lanterns * 0.018 * Math.sin(t * 6.5))
       l.visible = camera.position.distanceToSquared(l.position) <= 62 * 62
     })
-    this.bloom.strength = 0.11 + night * 0.13
+    if (this.bloom) this.bloom.strength = 0.11 + night * 0.13
+    if (this.lite) this.water.material.normalMap.offset.set(t * 0.013, -t * 0.018)
     for (const [i, l] of this.suns.entries()) {
       const inTown = camera.position.x < -315
       const p = i
@@ -888,16 +984,18 @@ export class Engine {
     const { renderer, composer, ao } = this
     this.update(dt)
     renderer.info.reset()
-    this.mirror()
+    this.mirror?.()
     // The ping-pong read buffer changes every frame. Reuse opaque scene depth
     // for GTAO normals instead of drawing every asset again with an override.
-    const depth = composer.readBuffer.depthTexture
-    ao.gtaoMaterial.uniforms.tDepth.value = depth
-    ao.pdMaterial.uniforms.tDepth.value = depth
+    if (ao) {
+      const depth = composer.readBuffer.depthTexture
+      ao.gtaoMaterial.uniforms.tDepth.value = depth
+      ao.pdMaterial.uniforms.tDepth.value = depth
+    }
     composer.render(dt)
     this.frames++
     this.avg += (dt * 1000 - this.avg) * 0.085
-    if (this.frames % 60 === 0) {
+    if (ao && this.frames % 60 === 0) {
       const q = this.avg > 24 ? 0.38 : this.avg < 18 ? 0.5 : this.quality
       if (this.quality !== q) {
         this.quality = q
@@ -928,8 +1026,10 @@ export class Engine {
       height: this.renderer.domElement.height,
       webgl2: this.renderer.getContext() instanceof WebGL2RenderingContext,
       hdr: this.composer.readBuffer.texture.type === T.HalfFloatType,
-      passes: ['RenderPass', 'GTAOPass', 'UnrealBloomPass', 'SMAAPass', 'OutputPass'],
-      aoScale: this.quality,
+      lite: this.lite,
+      textureStats: this.textureStats,
+      passes: this.lite ? ['RenderPass', 'OutputPass'] : ['RenderPass', 'GTAOPass', 'UnrealBloomPass', 'SMAAPass', 'OutputPass'],
+      aoScale: this.lite ? 0 : this.quality,
       models: this.models,
       fallback: this.fallback,
       batched: this.batched,

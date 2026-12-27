@@ -18,6 +18,7 @@ function preferencesFor(park, prefs) {
   const text = String(prefs.text || '').trim().replace(/长辈/g, '长者')
   // Typed requests override form defaults, e.g. “从西门出发，90 分钟看非遗”.
   const d = text ? readDemand(park, text, base) : { ...base, pins: [], omit: [] }
+  if(Array.isArray(prefs.omit))d.omit=[...new Set([...d.omit,...prefs.omit.filter(id=>publicStop(park,id))])]
   validateRequest(d)
   d.interests = [...new Set(d.interests)]
   const pinned = prefs.pins ?? []

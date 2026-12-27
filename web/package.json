@@ -6,11 +6,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:vr": "node scripts/build-pure.mjs",
-    "start:vr": "node pure-server.mjs --open",
+    "start:vr": "node pure-server.mjs --port 8782 --open",
     "test:vr": "node --test scripts/pure.test.mjs",
     "test:vr:browser": "node scripts/accept-pure.mjs",
     "test:vr:fps": "node scripts/performance-pure.mjs",
-    "start": "node server.mjs",
+    "start": "node scripts/start-visitor.mjs --check",
     "test": "node --test scripts/*.test.mjs",
     "smoke": "node scripts/smoke.mjs"
   },

@@ -7,6 +7,10 @@
   <title>永联农耕园 · 实景导览</title>
   <link rel="stylesheet" href="/vr/style.css">
   <link rel="stylesheet" href="/vr/visitor.css">
+  <link rel="stylesheet" href="/vr/journey.css">
+  <link rel="stylesheet" href="/vr/field-link.css">
+  <link rel="stylesheet" href="/vr/explore.css">
+  <link rel="stylesheet" href="/vr/guide-memory.css">
   <link rel="preload" href="/vr/stream.json" as="fetch" crossorigin>
   <link rel="preload" href="/vr/site.json" as="fetch" crossorigin>
   <link rel="preload" href="/vr/cameras.json" as="fetch" crossorigin>
@@ -27,6 +31,7 @@
           <span><strong>永联农耕园</strong><small>苏州江南农耕文化园</small></span>
         </button>
         <div class="topActions">
+          <button class="engine-switch visit-main" data-act="journey"><span data-icon="calendar"></span>行程管家</button>
           <button class="engine-switch" data-act="myGuide"><span data-icon="route"></span><span>我的路线</span><b id="bagSize"></b></button>
           <div class="modes glass" role="group" aria-label="使用模式">
             <button data-act="guest" aria-pressed="true">游客导览</button>
@@ -62,6 +67,7 @@
           <button data-act="out" data-icon="minus" aria-label="拉远"></button>
           <button data-act="pins" data-icon="pin" aria-label="显示或隐藏地标" aria-pressed="true"></button>
         </div>
+        <button class="walk glass field-scan" data-act="scanSpot"><span data-icon="scan"></span><span>扫码</span></button>
         <button data-act="lift" class="walk glass"><span data-icon="walk"></span><span id="liftText">落地</span></button>
       </div>
       <nav class="dock glass" aria-label="导览工具" id="dock">
@@ -69,8 +75,10 @@
         <button data-act="shops"><span data-icon="house"></span>商户工坊</button>
         <button data-act="custom"><span data-icon="route"></span>旅行推荐</button>
         <button data-act="askPark"><span data-icon="voice"></span>AI 导游</button>
+        <button data-act="nearby"><span data-icon="pin"></span>附近服务</button>
+        <button data-act="photoSpots"><span data-icon="aperture"></span>拍照机位</button>
         <button data-act="yanxue"><span data-icon="leaf"></span>研学路线</button>
-        <button data-act="views"><span data-icon="aperture"></span>航拍机位</button>
+        <button data-act="views"><span data-icon="eye"></span>航拍机位</button>
       </nav>
       <section id="story-player" hidden aria-label="随导游听览"></section>
       <div id="stamp"><span id="source">实拍重建 · 3DGS</span><span id="altitude"></span></div>

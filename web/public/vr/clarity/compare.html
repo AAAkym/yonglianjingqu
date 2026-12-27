@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>永联农耕园 · 白拱桥实景对照</title>
+<style>
+*{box-sizing:border-box}
+html{background:#141a19;color:#f0f2ef;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0}
+main{width:min(960px,94vw,calc((100dvh - 186px)*1.574 + 5vw));min-width:min(94vw,480px);margin:0 auto;padding:clamp(14px,3vh,42px) 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+h1{font-weight:560;font-size:clamp(19px,2.5vw,25px);margin:0;letter-spacing:.07em}
+header small,footer{color:#b9c5bf;font-size:13px}
+nav{gap:9px;font-size:14px}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;text-decoration:none;color:inherit;background:transparent;border:1px solid #52625b;border-radius:7px;padding:5px 12px;font:inherit;cursor:pointer}
+a:hover,button:hover{border-color:white}
+a{background:#e3ede4;color:#16271a;border:0}
+figure{position:relative;margin:18px 0 12px;overflow:hidden;border-radius:8px;aspect-ratio:96/61;--cut:40%;isolation:isolate;cursor:ew-resize;touch-action:pan-y}
+img{display:block;position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+.before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.label{position:absolute;top:12px;display:block;background:rgb(12 20 19 / .8);padding:4px 12px;border-radius:5px;font-size:13px;pointer-events:none}
+.left{left:12px}.right{right:12px}
+.bar{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 3px #0006}
+.bar b{position:absolute;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;background:#fffffff5;border-radius:50%;font:22px Arial;color:#1a392f;box-shadow:0 1px 6px #0004}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid #f1fff4;outline-offset:3px}
+footer{line-height:1.7;gap:8px}
+footer strong{color:#f3f5f1;font-weight:500}
+footer p{margin:0}
+@media(max-width:640px){main{padding-top:22px}header{align-items:flex-end}nav{gap:6px}button,a{padding:4px 10px}.label{padding:3px 8px;top:8px}.bar b{width:33px;height:33px}figure{margin-top:14px}}
+</style>
+<main>
+<header>
+  <div><small>永联农耕园　/　实景对照</small><h1>牛岛与白拱桥</h1></div>
+  <nav><button data-to="100">看原图</button><button data-to="40">对照</button><button data-to="0">看新版</button><a href="/?view=scene">进入实景 ↗</a></nav>
+</header>
+<figure>
+  <img src="./detail.png" alt="精细层加入后的牛岛、摩天轮和白拱桥">
+  <img class="before" src="./overview.png" alt="仅总览层的相同画面">
+  <span class="label left">原总览</span><span class="label right">新版实景</span>
+  <div class="bar"><b>↔</b></div>
+  <input type="range" min="0" max="100" value="40" aria-label="原总览层画面所占百分比">
+</figure>
+<footer>
+<p><strong>拖动分界线</strong>，对比摩天轮辐条、桥栏与树冠。</p>
+<p>同机位 1325　·　960 × 610</p>
+<p>项目原始高斯数据，使用同一着色器在本机 GPU 离屏绘制。旧版约 30 万点，新版约 171 万点。窄屏与软件渲染时显示的细节量会有所不同。</p>
+</footer>
+</main>
+<script>
+const box=document.querySelector('figure'),slider=document.querySelector('input')
+function show(cut){
+  box.style.setProperty('--cut',cut+'%')
+  document.querySelector('.left').style.display=cut<25?'none':''
+  document.querySelector('.right').style.display=cut>75?'none':''
+  document.querySelector('.bar').style.display=cut==0||cut==100?'none':''
+}
+slider.oninput=()=>show(+slider.value)
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{slider.value=button.dataset.to;show(+slider.value)}
+show(+slider.value)
+</script>
+</html>

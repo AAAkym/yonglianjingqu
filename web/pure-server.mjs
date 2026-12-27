@@ -7,6 +7,7 @@ import { dirname, extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
 import { createGzip, constants as zlibConstants } from 'node:zlib'
+import { visitAccess, permitGuest } from './visit-access.mjs'
 import { guideHandler } from './tour-agent.mjs'
 import { handleYanxueSync } from './scripts/yanxue-sync.mjs'
 
@@ -28,17 +29,20 @@ function byteRange(value,size) {
   const end=match[1]&&match[2]?Math.min(size-1,Number(match[2])):size-1
   return start<=end&&start>=0?{start,end}:null
 }
-export function createPureServer({dataDir,guide}={}) {
-  const agent=guideHandler(guide)
-  return createServer(async (req,res)=>{
+export function createPureServer({dataDir,guide,guest,visitOptions}={}) {
+  const agent=guideHandler(guest?{guestOnly:true}:guide)
+  const access=guest?null:visitAccess(info=>createPureServer({guest:info}),visitOptions)
+  const server=createServer(async (req,res)=>{
     try {
       const url=new URL(req.url,'http://127.0.0.1')
       const file=decodeURIComponent(url.pathname)
+      if(guest&&!permitGuest(req,res,url,guest))return
+      if(access&&file.startsWith('/api/visit/'))return await access.handle(req,res,file)
       if(file.startsWith('/api/guide/'))return await agent(req,res,file)
       if(!['GET','HEAD'].includes(req.method))return res.writeHead(405).end()
       if(file==='/vr/yanxue-sync')return await handleYanxueSync(url,res)
       if(file==='/favicon.ico')return res.writeHead(204).end()
-      let target=file==='/'?'/pure.html':file
+      let target=file==='/'?(guest||url.searchParams.get('onsite')==='1'?'/vr/onsite.html':'/pure.html'):file
       if(target!=='/pure.html'&&!fieldResource(target)&&!/^\/(vr|draco)\//.test(target))throw Error('private')
       if(target.includes('..')||target.includes('\\'))throw Error('invalid path')
       const testData=dataDir&&/^\/vr\/(?:tiles\/|(?:stream|cameras|surface|site)\.json$|park_gs_collider\.(?:glb|bvh)$|(?:bridges|park)\.dem\.gz$)/.test(target)
@@ -81,11 +85,13 @@ export function createPureServer({dataDir,guide}={}) {
       }else stream.on('error',()=>res.destroy()).pipe(res)
     }catch{res.writeHead(404).end()}
   })
+  if(access)server.on('close',access.close)
+  return server
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2)
-  const port=Number(process.env.PORT??(args.includes('--port')?args[args.indexOf('--port')+1]:8772))
+  const port=Number(process.env.PORT??(args.includes('--port')?args[args.indexOf('--port')+1]:8782))
   const server=createPureServer()
   server.on('error',err=>{
     if(err.code==='EADDRINUSE'&&!args.includes('--port')&&!process.env.PORT)return server.listen(0,'127.0.0.1')

@@ -1,27 +1,31 @@
 import {spawn} from 'node:child_process'
 import {readFile} from 'node:fs/promises'
-import {createPureServer} from '../pure-server.mjs'
-import {warmPark} from './preload-park.mjs'
+import {server} from '../server.mjs'
+import {warmMesh} from './preload-mesh.mjs'
 
-const host='127.0.0.1',port=8772,url='http://'+host+':'+port+'/'
-const server=createPureServer()
+const host='127.0.0.1',port=Number(process.env.PORT||8772)
+const url='http://'+host+':'+port+'/'
 const listener=await new Promise((ok,fail)=>{
   server.once('error',e=>e.code==='EADDRINUSE'?ok(false):fail(e))
   server.listen(port,host,()=>ok(true))
 })
-if(!listener){
-  for(const asset of ['pure.html','vr/guide.js']){
-    const response=await fetch(url+asset,{signal:AbortSignal.timeout(5500)})
-    const local=await readFile(new URL('../public/'+asset,import.meta.url))
-    if(!response.ok||!Buffer.from(await response.arrayBuffer()).equals(local))
-      throw Error('端口 8772 已有其他页面，本次没有更改任何服务。')
+try {
+  if(!listener){
+    const response=await fetch(url,{signal:AbortSignal.timeout(5500)})
+    const local=await readFile(new URL('../public/index.html',import.meta.url))
+    if(!response.ok || response.headers.get('X-Yonglian-Scene')!=='mesh' ||
+        !Buffer.from(await response.arrayBuffer()).equals(local))
+      throw Error('端口 '+port+' 正在运行其他页面，请关闭原服务后重试。')
   }
-}
-console.log('永联实景导览　'+url)
-console.log(listener?'关闭当前窗口可停止预览。':'正在复用已有的融合版服务。')
-const stats=await warmPark()
-console.log('首屏已预读 '+stats.files+' 份本机资源。')
-if(!process.argv.includes('--check')){
-  const cmd=process.platform==='win32'?'explorer.exe':process.platform==='darwin'?'open':'xdg-open'
-  spawn(cmd,[url],{stdio:'ignore',windowsHide:true}).on('error',()=>console.log('请在浏览器打开 '+url)).unref()
+  console.log('永联小镇 · 3D 游园　'+url)
+  console.log(listener?'关闭窗口可停止预览。':'正在复用已有的 3D 服务。')
+  const stats=await warmMesh()
+  console.log('已预读 '+stats.models.length+' 组 3D 网格模型。')
+  if(!process.argv.includes('--check')){
+    const cmd=process.platform==='win32'?'explorer.exe':process.platform==='darwin'?'open':'xdg-open'
+    spawn(cmd,[url],{stdio:'ignore',windowsHide:true}).on('error',()=>console.log('请打开 '+url)).unref()
+  }
+} catch(error) {
+  if(listener)server.close()
+  throw error
 }

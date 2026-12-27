@@ -101,12 +101,21 @@ class Guide {
     })
     this.bind()
     this.postcard()
+    if(this.world.sceneOnly){
+      body.classList.add('clean')
+      $('restore').hidden=false
+      $('restore').title='打开游客导览 · H'
+      window.addEventListener('pagehide',()=>{
+        if(this.world.sceneOnly){this.world.dispose();this.world.renderer.forceContextLoss()}
+      },{once:true})
+      window.addEventListener('pageshow',e=>{if(e.persisted&&this.world.sceneOnly)location.reload()})
+    }
     this.world.init().catch(fail)
   }
   reveal(){
-    if(!this.world.live){$('progress').textContent='建立地表与碰撞索引';return}
+    if(!this.world.live&&!this.world.sceneOnly){$('progress').textContent='建立地表与碰撞索引';return}
     if(!this.world.firstDraw){$('progress').textContent='正在绘制首个实景机位';return}
-    if(!this.world.lite&&!this.world.field.stats.complete){
+    if(this.world.quality!=='overview'&&!this.world.field.stats.complete){
       this.preparingAt??=performance.now()
       if(performance.now()-this.preparingAt<2800){
         $('progress').textContent='正在预载首个机位的实景细节'
@@ -116,7 +125,10 @@ class Guide {
       }
     }
     if(!$('loading').classList.contains('fail'))$('loading').classList.add('done')
-    if(!this.ready&&this.visitor){this.ready=true;this.visitor.init()}
+    if(!this.ready&&this.visitor){
+      this.ready=true
+      this.visitor.init()
+    }
   }
   bind(){
     document.addEventListener('click',e=>{
@@ -180,6 +192,20 @@ class Guide {
     this.notifyTimer=setTimeout(()=>{$('snack').hidden=true},3700)
   }
   clean(){
+    if(this.world.sceneOnly){
+      if(this.openingGuide||!this.world.firstDraw)return
+      this.openingGuide=true
+      $('busy').textContent='正在载入园内导览…'
+      $('busy').hidden=false
+      this.world.enableNavigation().then(()=>{
+        const url=new URL(location.href)
+        url.searchParams.delete('view')
+        history.replaceState(history.state,'',url)
+        body.classList.remove('clean')
+        $('restore').hidden=true
+      }).catch(fail).finally(()=>{$('busy').hidden=true;this.openingGuide=false})
+      return
+    }
     const on=body.classList.toggle('clean')
     $('restore').hidden=!on
   }
@@ -190,6 +216,7 @@ class Guide {
     if(changed&&this.active==='askPark')this.visitor?.talk.stop()
     if(changed)$('snack').hidden=true
     this.active=key
+    el.dataset.view=key
     if(this.visitor)this.visitor.reframe()
     el.innerHTML='<header class="split"><div><div class="eyebrow '+(this.ops?'sim':'')+'">'+esc(kicker)+'</div><h2>'+esc(title)+'</h2></div>'+
       btn('close',icon('close'),'','close','aria-label="关闭面板"')+'</header><div class="scroller">'+html+'</div><footer>'+footer+'</footer>'
@@ -270,7 +297,10 @@ class Guide {
   }
   setRoute(route,source,frame=true){
     const w=this.world
-    if(this.visitor&&!['visitor','visitorLeg'].includes(source))this.visitor.trip=null
+    if(this.visitor&&!['visitor','visitorLeg'].includes(source)){
+      this.visitor.journey.record()
+      this.visitor.trip=null
+    }
     this.routing=source
     const track=w.setRoute(route)
     if(['yanxue','visitor','visitorLeg'].includes(source)&&route?.nodes?.length){
@@ -582,9 +612,9 @@ class Guide {
       section('票务与运营依据',fine('票价与免票口径参考园区资料 '+esc(f.audit_period)+'。'+esc(f.main_ticket.free_policy))+
        fine('客流与设施开关只用于演示模拟。真实运营状态待园方票务与物联网接口接入。'))+
       section('图形性能',fine(esc(this.world.gpu))+'<p id="perf"></p>'+
-       group([chip('quality','轻量','lite',this.world.lite),chip('quality','按需加载','auto',this.world.quality==='auto'),chip('quality','全精度','full',this.world.quality==='full')]))+
-       group([chip('hud','隐藏界面'),chip('shops','逛店与手作'),chip('yanxue','研学路线'),chip('plan','估算游览开支')])+
-       fine(this.world.afterWorkshop?'离开工坊后，近处优先保留精细层，远处使用中等精度。点击按需加载可重载全园。':'轻量模式只加载航拍总览层。切换轻量模式会重新打开页面。')
+       group([['lite','实景优先'],['auto','全园按需'],['full','全精度'],['overview','仅总览']].map(([k,n])=>chip('quality',n,k,this.world.quality===k))))+
+       '<p><a href="/vr/clarity/compare.html">同机位清晰度对照</a></p>'+group([chip('hud','隐藏界面'),chip('shops','逛店与手作'),chip('yanxue','研学路线'),chip('plan','估算游览开支')])+
+       fine(this.world.afterWorkshop?'离开工坊后，近处优先保留精细层，远处使用中等精度。点击按需加载可重载全园。':'实景优先会随镜头调入原始精细分块。仅总览适合内存不足时使用。全园按需和全精度需要更多内存。切换时可能重新载入页面。')
     this.panel('info','实景漫游','关于与操作',control+facts,
        pair(action('xr',icon('xr')+'立体 VR','',true),action('hud',icon('eye')+'隐藏工具','',true)))
     this.metrics(this.world.metrics)
@@ -634,8 +664,14 @@ class Guide {
     if(glyph.dataset.icon!==symbol){glyph.dataset.icon=symbol;glyph.innerHTML=icon(symbol)}
     $('needle').style.transform='rotate('+(-v.heading)+'deg)'
     $('altitude').textContent=street?'街景 · '+w.anchor.title:walking?'步行 · 视高 1.65 m':'高度 '+w.camera.position.y.toFixed(1)+' m'
-    if($('perf'))$('perf').textContent=w.canvas.width+' × '+w.canvas.height+' · '+(v.idle?'静止节能':v.fps.toFixed(1)+' FPS')+' · 绘制 '+((v.draw||0)/1e4).toFixed(1)+' 万点'
-    if(w.nav?.active)this.navbar()
+    if($('perf'))$('perf').textContent=w.canvas.width+' × '+w.canvas.height+' · '+(v.idle?'静止节能':v.fps.toFixed(1)+' FPS')+' · 绘制 '+((v.draw||0)/1e4).toFixed(1)+' 万点'+(w.field.stats.levels[2]?' · 精细层已加载':w.quality==='overview'?' · 总览层':' · 正在加载细节')
+    if(w.nav?.active){
+      this.navbar()
+      if(this.routing==='visitorLeg'&&performance.now()-(this.lastSaved||0)>4000){
+        this.lastSaved=performance.now()
+        this.visitor.journey.record()
+      }
+    }
     if(walking&&w.foot&&!w.nav?.active&&!w.tween){
       const here=w.nearest()
       if(here!==this.lastNode){
@@ -929,9 +965,10 @@ class Guide {
   async act(act,id,target){
     const w=this.world
     if(act==='reload')return location.reload()
+    if(w.sceneOnly&&act==='hud')return this.clean()
     if(!this.ready||w.busy)return
     if(!['next','prev','tour'].includes(act))this.stopTour()
-    if(!this.ops&&this.visitor?.action(act,id))return
+    if(!this.ops&&this.visitor?.action(act,id,target))return
     if(act==='close'){this.close();return}
     if(act==='hud'){this.clean();return}
     if(act==='info'){this.info();return}
@@ -947,10 +984,11 @@ class Guide {
     if(act==='pins'){this.pins=!this.pins;$('pins').hidden=!this.pins;target.setAttribute('aria-pressed',String(this.pins));return}
     if(act==='lift'){if(this.ops)this.mode(false);await w.lift();return}
     if(act==='quality'){
-      if(w.lite!==(id==='lite')||(w.afterWorkshop&&id!=='lite')){
+      if(!['overview','lite','auto','full'].includes(id))return
+      if((w.quality!==id&&(w.lite||id==='lite'||id==='overview'))||w.afterWorkshop){
         const url=new URL(location.href);url.searchParams.set('quality',id);location.assign(url);return
       }
-      w.quality=w.lite?'overview':id;this.info();$('perf').parentElement.open=true;return}
+      w.quality=id;w.resize();this.info();$('perf').parentElement.open=true;return}
     if(act==='prev'||act==='next'){this.stopTour();await this.go(this.index+(act==='prev'?-1:1));return}
     if(act==='capture'){this.close();await this.go(Number(id));return}
     if(act==='street'){
@@ -995,7 +1033,10 @@ class Guide {
       return
     }
     if(act==='comfort'||act==='variant'){this.comfort(act==='variant'?Number(id):1);return}
-    if(act==='navigate'){this.navigate(id);return}
+    if(act==='navigate'){
+      if(this.visitor?.journey.confirmed)this.start=this.park.pois[this.visitor.journey.confirmed]?.nearest_nav_node||this.visitor.journey.confirmed
+      this.navigate(id);return
+    }
     if(act==='routeStyle'){this.style=id;this.navigate(this.destination);return}
     if(act==='lead'||act==='fast'||act==='resume'){this.lead(act==='fast'||(act==='resume'&&w.nav?.speed>2));return}
     if(act==='pause'){w.interrupt();return}

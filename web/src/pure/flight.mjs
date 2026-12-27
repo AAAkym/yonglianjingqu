@@ -86,7 +86,8 @@ export class Envelope {
     // Zoom optically. Moving the eye far off the recorded trajectory reveals
     // the unseen rear of roofs and trees even with a well supported target.
     const dist=target.p.distanceTo(v)
-    const scale=clamp(preferred/dist,.68,1)
+    // Retain more of the calibrated capture on approach. Manual zoom is independent.
+    const scale=clamp(preferred/dist,this.views[index].height<=1080 ? .90:.85,1)
     target.fov=2*Math.atan(Math.tan(degToRad(src.fov/2))*scale)*180/Math.PI
     target.source=index
     return target

@@ -8,5 +8,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-node web\scripts\start-visitor.mjs %1
+node web\scripts\start-gaussian.mjs %1
 if errorlevel 1 pause

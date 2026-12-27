@@ -12,7 +12,10 @@ for(const file of ['draco_decoder.wasm','draco_wasm_wrapper.js','draco_decoder.j
   await copyFile('node_modules/three/examples/jsm/libs/draco/'+file,'public/draco/'+file)
 await copyFile('public/data/yanxue_routes.json','public/vr/yanxue_routes.json').catch(()=>{})
 const entryPoints={'sort-worker':'src/pure/worker.js','volume-worker':'src/pure/volume-worker.js'}
-if(!process.argv.includes('--field-only'))entryPoints.guide='src/pure/app.js'
+if(!process.argv.includes('--field-only')){
+  entryPoints.guide='src/pure/app.js'
+  entryPoints.onsite='src/pure/onsite.js'
+}
 await build({absWorkingDir:process.cwd(),entryPoints,bundle:true,minify:true,format:'esm',target:'es2022',outdir:'public/vr',legalComments:'eof',loader:{'.wasm':'binary'}})
 
 // Pre-bake SHA-256-bound indirect MeshBVH sidecar so cold starts skip the ~3.5s

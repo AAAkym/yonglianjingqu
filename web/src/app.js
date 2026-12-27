@@ -20,6 +20,11 @@ const examples = [
   '一大一小，儿童免票，100元玩3小时，推婴儿车去牛岛、豆腐坊',
   '研学半天，想参观传统工坊和永联美术馆',
 ]
+// Scene cameras use mesh coordinates. Walking still starts at a validated graph node.
+const parkViews = [
+  {id:'theatre', poi:'S09', name:'永联戏楼', eye:[97,10,-64], look:[113.4,4,-83.7], fov:48},
+  {id:'water', poi:'W07', name:'水上乐园 · 海浪池', eye:[192,36,-110], look:[230.64,1.14,-165.52], fov:47},
+]
 const townViews = [
   {
     id: 'TOWN_PANORAMA',
@@ -561,13 +566,40 @@ export class App {
       demoTag,
     )
   }
+  focusedView() {
+    if (this.walk.mode !== 'god' || this.walk.ops || this.walk.flight) return null
+    const point = this.walk.controls.target
+    return parkViews.find(v => v.poi === this.select &&
+      Math.hypot(point.x - v.look[0], point.z - v.look[2]) < 4 &&
+      this.engine.camera.position.distanceTo(point) < (v.id === 'water' ? 130 : 64))
+  }
+  sceneView(id, instant = false) {
+    const spot = parkViews.find(v => v.id === id)
+    const view = id === 'plaza' ? townViews.find(v => v.id === 'TOWN_GOLDEN_FINGER_PLAZA') : spot
+    if (!view || this.walk.ops) return false
+    this.close()
+    this.walk.demo = 0
+    this.walk.autowalk = false
+    this.select = spot?.poi
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const eye = vec(view.eye)
+    const look = vec(view.look)
+    if (this.engine.camera.aspect < 0.82) eye.sub(look).multiplyScalar(1.35).add(look)
+    this.walk.fly(eye, look, view.fov, instant || reduced || this.engine.lite ? 0 : 1.45)
+    this.sync()
+    if (!instant) toast(view.name)
+    return true
+  }
   demos() {
     this.open(
       'demos',
-      '游园演示',
-      `<p>点击画面或使用 WASD / 方向键随时接管。</p>${['百元亲子透明精算直飞领航', '万米俯冲推门步入豆腐坊室内', '窄桥潮汐拥堵驱动三维分流'].map((s, i) => btn('demo:' + (i + 1), '王炸' + '一二三'[i] + ' · ' + s, 'full')).join('')}
+      '切换场景',
+      `<div class="chips">${btn('home','全园鸟瞰')}${btn('scene:plaza','金手指广场')}</div>
+      ${parkViews.map(v => btn('scene:' + v.id, v.name + '　→', 'full')).join('')}
+      <p class="hint">选择视角查看模型。点景点标记可打开步行路线。</p>
+      <h3>游园演示</h3>${['亲子行程与路线领航','走进传统豆腐坊','桥梁客流与路线调整'].map((s, i) => btn('demo:' + (i + 1), s, 'full')).join('')}
       <h3>永联小镇联动视点</h3>${townViews.map((v, i) => btn('town:' + i, v.name, 'list')).join('')}
-      <h3>园区实景机位</h3>${this.park.data.benchmark_cameras.map((c, i) => btn('camera:' + i, c.name.split('（')[0], 'list')).join('')}`,
+      <h3>园区观察视角</h3>${this.park.data.benchmark_cameras.map((c, i) => btn('camera:' + i, c.name.split('（')[0], 'list')).join('')}`,
     )
   }
   flyToTownView(index, instant = false) {
@@ -765,7 +797,15 @@ export class App {
           if (w.mission && w.mission.route.mode === 'shade') w.reroute()
         } else $('weatherList').hidden = !$('weatherList').hidden
         break
+      case 'onsite':
+        location.assign('./?onsite=1')
+        break
+      case 'scene':
+        this.sceneView(arg)
+        break
       case 'home':
+        if (this.drawer === 'demos') this.close()
+        this.select = undefined
         w.demo = 0
         if (w.ops) w.operations()
         else w.home()
@@ -922,8 +962,10 @@ export class App {
       const bounds = this.drawer ? $('drawer').getBoundingClientRect() : null
       const limit = Math.min(w.ops ? 5 : 9, Math.max(2, Math.floor((width * height) / 146000)))
       const list = []
+      const focus = this.focusedView()
       for (const label of this.labels) {
         const { point, p, score } = label
+        if (focus && p.id !== focus.poi) continue
         const pos = point.clone().project(camera)
         const x = Math.round(((pos.x + 1) * width) / 2),
           y = Math.round(((1 - pos.y) * height) / 2)
@@ -964,7 +1006,7 @@ export class App {
     if (this.clean) return
     this.engine.camera.updateMatrixWorld()
     this.pins()
-    if (this.engine.frames % 6 !== 0) return
+    if (!this.engine.software && this.engine.frames % 6 !== 0) return
     this.sync()
     const m = w.mission
     const nav = $('nav')
@@ -990,9 +1032,10 @@ export class App {
     } else if (target.z < -340 && target.x > 60) {
       focusLabel = '永钢水岸 · 六干河大桥与工业天际线'
     }
+    focusLabel = this.focusedView()?.name ?? focusLabel
     const body = fp
       ? `<small>第一人称 · ${w.fpHeight} m</small><b>${this.park.name(w.start)}</b><small>${hint}</small>`
-      : `<small>漫游锚点站位 · ${this.park.name(w.start)}</small><b>当前鸟瞰视点区域 · ${focusLabel}</b><small>${hint}</small>`
+      : `<small>步行起点 · ${this.park.name(w.start)}</small><b>${focusLabel}</b><small>${hint}</small>`
     if ($('status').innerHTML !== body) $('status').innerHTML = body
     const dir = this.engine.camera.getWorldDirection(new V())
     $('compass').style.transform = `rotate(${Math.atan2(dir.x, -dir.z) * -1}rad)`
@@ -1037,6 +1080,7 @@ export class App {
       }),
       setViewMode: (mode) => w.setView(mode),
       setCameraPose: (eye, look, fov) => w.pose(eye, look, fov),
+      showScene: (id, instant = true) => this.sceneView(id, instant),
       flyToTownView: (index, instant = true) => this.flyToTownView(index, instant),
       getTownViews: () => townViews,
       teleportToNode: (id) => w.teleport(id),
